@@ -311,7 +311,7 @@ export interface paths {
         put?: never;
         /**
          * Duplicate an invoice
-         * @description Duplicate an invoice, creating a new draft invoice with the same items. <h3>OAuth</h3>Required scopes: <code>invoices</code>
+         * @description Duplicate an invoice, including an invoice of a subscription, into a new draft for the same customer. Every item of the draft is a custom item with the original's description, price, quantity and tax rate, and a subscription item keeps its period. The draft is not linked to the subscription, bookings, orders, event tickets or credit packages of the original. An item keeps its coupon when it still has uses left, and the copy counts one use of it; otherwise the item is at full price. A coupon that came with a promocode is copied without the promocode. <h3>OAuth</h3>Required scopes: <code>invoices</code>
          */
         post: operations["duplicateInvoice"];
         delete?: never;
@@ -10040,6 +10040,11 @@ export interface components {
                 setupFee: number;
                 /** @description Display name of the plan. */
                 title: string;
+                /** @description Plans a customer on this plan can upgrade to. */
+                upsells: {
+                    /** @description Plans offered as upgrades, in order. */
+                    plans: string[];
+                };
             }[];
             /** @description Search query parameters for the next page of results. Includes all filters used to fetch the current page. */
             searchQueryNext?: string;
@@ -10229,6 +10234,11 @@ export interface components {
             setupFee: number;
             /** @description Display name of the plan. */
             title: string;
+            /** @description Plans a customer on this plan can upgrade to. */
+            upsells: {
+                /** @description Plans offered as upgrades, in order. */
+                plans: string[];
+            };
         };
         createPlanMedia: {
             /** @description The created media upload. */
@@ -10458,6 +10468,11 @@ export interface components {
                 setupFee: number;
                 /** @description Display name of the plan. */
                 title: string;
+                /** @description Plans a customer on this plan can upgrade to. */
+                upsells: {
+                    /** @description Plans offered as upgrades, in order. */
+                    plans: string[];
+                };
             };
         };
         registration: {
@@ -26307,6 +26322,11 @@ export interface components {
                         setupFee?: number;
                         /** @description Display name of the plan. */
                         title: string;
+                        /** @description Plans a customer on this plan can upgrade to. */
+                        upsells?: {
+                            /** @description Plans of the same location and cycle, in the order they are offered. */
+                            plans: string[];
+                        };
                     };
                 };
             };
@@ -26461,6 +26481,11 @@ export interface components {
                         setupFee?: number;
                         /** @description Display name of the plan. */
                         title?: string;
+                        /** @description Plans a customer on this plan can upgrade to. Kept as stored when omitted. */
+                        upsells?: {
+                            /** @description Plans of the same location and cycle, in the order they are offered. */
+                            plans: string[];
+                        };
                     };
                 };
             };
