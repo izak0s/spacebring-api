@@ -1846,7 +1846,7 @@
           "Billing"
         ],
         "summary": "Duplicate an invoice",
-        "description": "Duplicate an invoice, creating a new draft invoice with the same items. <h3>OAuth</h3>Required scopes: <code>invoices</code>",
+        "description": "Duplicate an invoice, including an invoice of a subscription, into a new draft for the same customer. Every item of the draft is a custom item with the original's description, price, quantity and tax rate, and a subscription item keeps its period. The draft is not linked to the subscription, bookings, orders, event tickets or credit packages of the original. An item keeps its coupon when it still has uses left, and the copy counts one use of it; otherwise the item is at full price. A coupon that came with a promocode is copied without the promocode. <h3>OAuth</h3>Required scopes: <code>invoices</code>",
         "operationId": "duplicateInvoice",
         "parameters": [
           {
@@ -32620,6 +32620,25 @@
                 "title": {
                   "type": "string",
                   "description": "Display name of the plan."
+                },
+                "upsells": {
+                  "type": "object",
+                  "properties": {
+                    "plans": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "Plan id."
+                      },
+                      "description": "Plans offered as upgrades, in order."
+                    }
+                  },
+                  "required": [
+                    "plans"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Plans a customer on this plan can upgrade to."
                 }
               },
               "required": [
@@ -32643,7 +32662,8 @@
                 "selfCancellationType",
                 "selfSignup",
                 "setupFee",
-                "title"
+                "title",
+                "upsells"
               ],
               "additionalProperties": false
             },
@@ -33099,6 +33119,25 @@
           "title": {
             "type": "string",
             "description": "Display name of the plan."
+          },
+          "upsells": {
+            "type": "object",
+            "properties": {
+              "plans": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "Plan id."
+                },
+                "description": "Plans offered as upgrades, in order."
+              }
+            },
+            "required": [
+              "plans"
+            ],
+            "additionalProperties": false,
+            "description": "Plans a customer on this plan can upgrade to."
           }
         },
         "required": [
@@ -33122,7 +33161,8 @@
           "selfCancellationType",
           "selfSignup",
           "setupFee",
-          "title"
+          "title",
+          "upsells"
         ],
         "additionalProperties": false
       },
@@ -33669,6 +33709,25 @@
               "title": {
                 "type": "string",
                 "description": "Display name of the plan."
+              },
+              "upsells": {
+                "type": "object",
+                "properties": {
+                  "plans": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "description": "Plan id."
+                    },
+                    "description": "Plans offered as upgrades, in order."
+                  }
+                },
+                "required": [
+                  "plans"
+                ],
+                "additionalProperties": false,
+                "description": "Plans a customer on this plan can upgrade to."
               }
             },
             "required": [
@@ -33692,7 +33751,8 @@
               "selfCancellationType",
               "selfSignup",
               "setupFee",
-              "title"
+              "title",
+              "upsells"
             ],
             "additionalProperties": false,
             "description": "The plan."
@@ -67228,6 +67288,23 @@
                       "type": "string",
                       "minLength": 1,
                       "description": "Display name of the plan."
+                    },
+                    "upsells": {
+                      "description": "Plans a customer on this plan can upgrade to.",
+                      "type": "object",
+                      "properties": {
+                        "plans": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "description": "Plans of the same location and cycle, in the order they are offered."
+                        }
+                      },
+                      "required": [
+                        "plans"
+                      ]
                     }
                   },
                   "required": [
@@ -67632,6 +67709,23 @@
                       "description": "Display name of the plan.",
                       "type": "string",
                       "minLength": 1
+                    },
+                    "upsells": {
+                      "description": "Plans a customer on this plan can upgrade to. Kept as stored when omitted.",
+                      "type": "object",
+                      "properties": {
+                        "plans": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "description": "Plans of the same location and cycle, in the order they are offered."
+                        }
+                      },
+                      "required": [
+                        "plans"
+                      ]
                     }
                   },
                   "description": "Plan fields to change. Omitted fields keep their current values."

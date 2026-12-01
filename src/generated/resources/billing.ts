@@ -285,7 +285,7 @@ export function createBilling(client: Client<paths>, defaults: SpacebringDefault
       /**
        * Duplicate an invoice
        *
-       * Duplicate an invoice, creating a new draft invoice with the same items.
+       * Duplicate an invoice, including an invoice of a subscription, into a new draft for the same customer. Every item of the draft is a custom item with the original's description, price, quantity and tax rate, and a subscription item keeps its period. The draft is not linked to the subscription, bookings, orders, event tickets or credit packages of the original. An item keeps its coupon when it still has uses left, and the copy counts one use of it; otherwise the item is at full price. A coupon that came with a promocode is copied without the promocode.
        *
        * @param invoiceId The id of an invoice.
        * @param options Request options (abort signal).
