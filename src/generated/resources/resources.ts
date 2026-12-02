@@ -81,7 +81,7 @@ export interface GetBookingsQuery {
   startDate?: string;
   /** Booking statuses to filter by, e.g. `confirmed,canceled`. `requested` lists the booking requests waiting for an administrator, and `declined` the ones an administrator declined or nobody answered before they started. Defaults to tentative and confirmed, or to canceled when ordering by deleteDate. Comma-separated, one or more of: tentative, confirmed, canceled, requested, declined. */
   status?: string;
-  /** Resource types of the booked resources to filter by, e.g. `room,hotDesk`. Defaults to all bookable types. Comma-separated, one or more of: hotDesk, dedicatedDesk, office, parkingLot, room, conferenceRoom, eventSpace, meetingRoom, phoneBooth, studio, equipment, station. */
+  /** Resource types of the booked resources to filter by, e.g. `room,hotDesk`. Defaults to all bookable types. Comma-separated, one or more of: room, conferenceRoom, eventSpace, meetingRoom, phoneBooth, studio, dedicatedDesk, hotDesk, station, office, parkingLot, equipment. */
   type?: string;
   /** UUID of the user whose bookings to list, both made and attended. Without locationRef or resourceRef, lists the user's bookings across every location of the network. Cannot be combined with customerRef, companyRefOwner, or userRefOwner. */
   userRef?: string;
@@ -99,7 +99,7 @@ export interface GetResourcesQuery {
   locationRef?: string;
   /** Pagination token from nextPageToken in a previous response. Keep the same filters when fetching the next page. */
   nextPageToken?: string;
-  /** Resource types to filter by, e.g. `room,hotDesk`. Defaults to all bookable types. Comma-separated, one or more of: dedicatedDesk, equipment, hotDesk, office, parkingLot, room, station, conferenceRoom, eventSpace, meetingRoom, phoneBooth, studio. */
+  /** Resource types to filter by, e.g. `room,hotDesk`. Defaults to all bookable types. Comma-separated, one or more of: room, conferenceRoom, eventSpace, meetingRoom, phoneBooth, studio, dedicatedDesk, hotDesk, station, office, parkingLot, equipment. */
   type?: string;
   /** @deprecated Use type instead. */
   types?: string;
