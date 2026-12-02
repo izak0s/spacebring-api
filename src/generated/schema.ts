@@ -6625,9 +6625,9 @@ export interface components {
                     clicked: number;
                     /** @description Number of recipients who marked the email as spam. */
                     complained: number;
-                    /** @description Number of recipients whose mail server accepted the email. */
+                    /** @description Number of recipients whose mail server accepted the email, or who were sent the push notification on at least one device. */
                     delivered: number;
-                    /** @description Number of recipients who opened the email at least once. */
+                    /** @description Number of recipients who opened the email, or tapped the push notification in the member app, at least once. */
                     opened: number;
                     /** @description Number of people the campaign was sent to. Zero until sending starts. */
                     recipients: number;
@@ -6791,9 +6791,9 @@ export interface components {
                     clicked: number;
                     /** @description Number of recipients who marked the email as spam. */
                     complained: number;
-                    /** @description Number of recipients whose mail server accepted the email. */
+                    /** @description Number of recipients whose mail server accepted the email, or who were sent the push notification on at least one device. */
                     delivered: number;
-                    /** @description Number of recipients who opened the email at least once. */
+                    /** @description Number of recipients who opened the email, or tapped the push notification in the member app, at least once. */
                     opened: number;
                     /** @description Number of people the campaign was sent to. Zero until sending starts. */
                     recipients: number;
@@ -11438,7 +11438,7 @@ export interface components {
                  * @description Type of the resource.
                  * @enum {string}
                  */
-                type: "dedicatedDesk" | "equipment" | "hotDesk" | "office" | "parkingLot" | "room" | "station" | "conferenceRoom" | "eventSpace" | "meetingRoom" | "phoneBooth" | "studio";
+                type: "room" | "conferenceRoom" | "eventSpace" | "meetingRoom" | "phoneBooth" | "studio" | "dedicatedDesk" | "hotDesk" | "station" | "office" | "parkingLot" | "equipment";
                 /** @description UniFi Access policy reference. */
                 unifiAccessGroupRef?: string | null;
                 /**
@@ -12224,7 +12224,7 @@ export interface components {
                  * @description Type of the resource.
                  * @enum {string}
                  */
-                type: "dedicatedDesk" | "equipment" | "hotDesk" | "office" | "parkingLot" | "room" | "station" | "conferenceRoom" | "eventSpace" | "meetingRoom" | "phoneBooth" | "studio";
+                type: "room" | "conferenceRoom" | "eventSpace" | "meetingRoom" | "phoneBooth" | "studio" | "dedicatedDesk" | "hotDesk" | "station" | "office" | "parkingLot" | "equipment";
                 /** @description UniFi Access policy reference. */
                 unifiAccessGroupRef?: string | null;
                 /**
@@ -13693,12 +13693,17 @@ export interface components {
                     /** @description Shorthand for the payment method: the gateway slug for `paymentGateway` payments, otherwise `method.type`. */
                     type?: string;
                 }[];
+                /** @description Quantity reserved, counted in the resource type's unit: seats, parking spaces or items. Omitted when the booking takes the whole resource. */
+                quantity?: number;
                 /**
                  * Format: uuid
                  * @description ID of the booked resource.
                  */
                 resourceRef: string;
-                /** @description Number of seats reserved. */
+                /**
+                 * @deprecated
+                 * @description Deprecated. Use `quantity` instead.
+                 */
                 seats?: number;
                 /** @description Where the booking was created. Visible to admins only. Absent on bookings made before it was recorded. */
                 source?: {
@@ -14796,12 +14801,17 @@ export interface components {
                     /** @description Shorthand for the payment method: the gateway slug for `paymentGateway` payments, otherwise `method.type`. */
                     type?: string;
                 }[];
+                /** @description Quantity reserved, counted in the resource type's unit: seats, parking spaces or items. Omitted when the booking takes the whole resource. */
+                quantity?: number;
                 /**
                  * Format: uuid
                  * @description ID of the booked resource.
                  */
                 resourceRef: string;
-                /** @description Number of seats reserved. */
+                /**
+                 * @deprecated
+                 * @description Deprecated. Use `quantity` instead.
+                 */
                 seats?: number;
                 /** @description Where the booking was created. Visible to admins only. Absent on bookings made before it was recorded. */
                 source?: {
@@ -26975,7 +26985,7 @@ export interface components {
                          * @description Type of the resource.
                          * @enum {string}
                          */
-                        type: "dedicatedDesk" | "equipment" | "hotDesk" | "office" | "parkingLot" | "room" | "station" | "conferenceRoom" | "eventSpace" | "meetingRoom" | "phoneBooth" | "studio";
+                        type: "room" | "conferenceRoom" | "eventSpace" | "meetingRoom" | "phoneBooth" | "studio" | "dedicatedDesk" | "hotDesk" | "station" | "office" | "parkingLot" | "equipment";
                         /**
                          * @description Who can see this resource in listings.
                          * @enum {string}
@@ -27540,7 +27550,7 @@ export interface components {
                          * @description Type of the resource.
                          * @enum {string}
                          */
-                        type?: "dedicatedDesk" | "equipment" | "hotDesk" | "office" | "parkingLot" | "room" | "station" | "conferenceRoom" | "eventSpace" | "meetingRoom" | "phoneBooth" | "studio";
+                        type?: "room" | "conferenceRoom" | "eventSpace" | "meetingRoom" | "phoneBooth" | "studio" | "dedicatedDesk" | "hotDesk" | "station" | "office" | "parkingLot" | "equipment";
                         /**
                          * @description Who can see this resource in listings.
                          * @enum {string}
@@ -27560,7 +27570,7 @@ export interface components {
                     endDate: string;
                     /** @description Set to true to check the entire resource instead of individual seats. Supported for office resources. */
                     entire?: boolean;
-                    /** @description The number of seats to check. Required for seat-based resources such as hot desks, unless entire is true. */
+                    /** @description The quantity to check, counted in the resource type's unit: seats, parking spaces or items. Required unless the slot takes the whole resource. */
                     quantity?: number;
                     /** @description RRULE lines describing a repeating slot, e.g. `RRULE:FREQ=WEEKLY;COUNT=10`. The DTSTART line is derived from startDate. The slot is unavailable as soon as any occurrence is. */
                     recurrence?: string[];
@@ -27624,6 +27634,8 @@ export interface components {
                         metadata?: {
                             [key: string]: unknown;
                         };
+                        /** @description Quantity to reserve, counted in the resource type's unit: seats, parking spaces or items. Required unless the booking takes the whole resource: for a desk, a parking lot or equipment, and for an office the owner of the booking rents. */
+                        quantity?: number;
                         /** @description RRULE lines that make the booking repeat, e.g. `RRULE:FREQ=WEEKLY;COUNT=10`. The DTSTART line is derived from startDate. Only a free booking can repeat. */
                         recurrence?: string[];
                         /**
@@ -27631,7 +27643,10 @@ export interface components {
                          * @description ID of the resource to book.
                          */
                         resourceRef: string;
-                        /** @description Number of seats, spaces or items to reserve. Required unless the booking takes the whole resource: for a desk, a parking lot or equipment, and for an office the owner of the booking rents. */
+                        /**
+                         * @deprecated
+                         * @description Deprecated. Use `booking.quantity` instead.
+                         */
                         seats?: number;
                         /**
                          * @description Whether to notify the owner and the attendees about the booking. Defaults to `all`.
@@ -27710,6 +27725,8 @@ export interface components {
                         metadata?: {
                             [key: string]: unknown;
                         };
+                        /** @description Quantity to reserve, counted in the resource type's unit: seats, parking spaces or items. Not supported when the booking takes the whole resource. */
+                        quantity?: number;
                         /** @description RRULE lines that replace how the booking repeats, e.g. `RRULE:FREQ=WEEKLY;COUNT=10`. The DTSTART line is derived from the booking start, and the occurrences already detached from the series stay excluded. Only supported for a repeating booking, and only with updateRepeatingScope set to `thisAndNext`. */
                         recurrence?: string[];
                         /**
@@ -27717,7 +27734,10 @@ export interface components {
                          * @description ID of the resource to move the booking to. The target must belong to the same location, be of an interchangeable type, and accept the booking's payment method. A booking paid by card or externally can't move to a resource with a lower price, and a move to a pricier one charges the difference as a separate transaction. Not supported for repeating bookings.
                          */
                         resourceRef?: string;
-                        /** @description Number of seats to reserve. Supported for desk and office resources. */
+                        /**
+                         * @deprecated
+                         * @description Deprecated. Use `booking.quantity` instead.
+                         */
                         seats?: number;
                         /**
                          * @description Whether to notify the owner and the attendees about the update. Defaults to the value stored on the booking.
@@ -29157,7 +29177,7 @@ export interface components {
                         /** @description Custom item currency code. */
                         currencyCode: string;
                         /** @description Custom item description. */
-                        description?: string;
+                        description: string;
                         /** @description Tax details. Required when the location has tax enabled. */
                         tax?: {
                             /** @description Tax rate. */
@@ -35619,7 +35639,7 @@ export interface operations {
                 locationRef?: string;
                 /** @description Pagination token from nextPageToken in a previous response. Keep the same filters when fetching the next page. */
                 nextPageToken?: string;
-                /** @description Resource types to filter by, e.g. `room,hotDesk`. Defaults to all bookable types. Comma-separated, one or more of: dedicatedDesk, equipment, hotDesk, office, parkingLot, room, station, conferenceRoom, eventSpace, meetingRoom, phoneBooth, studio. */
+                /** @description Resource types to filter by, e.g. `room,hotDesk`. Defaults to all bookable types. Comma-separated, one or more of: room, conferenceRoom, eventSpace, meetingRoom, phoneBooth, studio, dedicatedDesk, hotDesk, station, office, parkingLot, equipment. */
                 type?: string;
                 /** @description Deprecated. Use type instead. */
                 types?: string;
@@ -36222,7 +36242,7 @@ export interface operations {
                 startDate?: string;
                 /** @description Booking statuses to filter by, e.g. `confirmed,canceled`. `requested` lists the booking requests waiting for an administrator, and `declined` the ones an administrator declined or nobody answered before they started. Defaults to tentative and confirmed, or to canceled when ordering by deleteDate. Comma-separated, one or more of: tentative, confirmed, canceled, requested, declined. */
                 status?: string;
-                /** @description Resource types of the booked resources to filter by, e.g. `room,hotDesk`. Defaults to all bookable types. Comma-separated, one or more of: hotDesk, dedicatedDesk, office, parkingLot, room, conferenceRoom, eventSpace, meetingRoom, phoneBooth, studio, equipment, station. */
+                /** @description Resource types of the booked resources to filter by, e.g. `room,hotDesk`. Defaults to all bookable types. Comma-separated, one or more of: room, conferenceRoom, eventSpace, meetingRoom, phoneBooth, studio, dedicatedDesk, hotDesk, station, office, parkingLot, equipment. */
                 type?: string;
                 /** @description UUID of the user whose bookings to list, both made and attended. Without locationRef or resourceRef, lists the user's bookings across every location of the network. Cannot be combined with customerRef, companyRefOwner, or userRefOwner. */
                 userRef?: string;

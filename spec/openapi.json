@@ -11694,7 +11694,7 @@
             "in": "query",
             "name": "type",
             "required": false,
-            "description": "Resource types to filter by, e.g. `room,hotDesk`. Defaults to all bookable types. Comma-separated, one or more of: dedicatedDesk, equipment, hotDesk, office, parkingLot, room, station, conferenceRoom, eventSpace, meetingRoom, phoneBooth, studio.",
+            "description": "Resource types to filter by, e.g. `room,hotDesk`. Defaults to all bookable types. Comma-separated, one or more of: room, conferenceRoom, eventSpace, meetingRoom, phoneBooth, studio, dedicatedDesk, hotDesk, station, office, parkingLot, equipment.",
             "schema": {
               "type": "string"
             }
@@ -12840,7 +12840,7 @@
             "in": "query",
             "name": "type",
             "required": false,
-            "description": "Resource types of the booked resources to filter by, e.g. `room,hotDesk`. Defaults to all bookable types. Comma-separated, one or more of: hotDesk, dedicatedDesk, office, parkingLot, room, conferenceRoom, eventSpace, meetingRoom, phoneBooth, studio, equipment, station.",
+            "description": "Resource types of the booked resources to filter by, e.g. `room,hotDesk`. Defaults to all bookable types. Comma-separated, one or more of: room, conferenceRoom, eventSpace, meetingRoom, phoneBooth, studio, dedicatedDesk, hotDesk, station, office, parkingLot, equipment.",
             "schema": {
               "type": "string"
             }
@@ -25260,13 +25260,13 @@
                       "type": "integer",
                       "minimum": -9007199254740991,
                       "maximum": 9007199254740991,
-                      "description": "Number of recipients whose mail server accepted the email."
+                      "description": "Number of recipients whose mail server accepted the email, or who were sent the push notification on at least one device."
                     },
                     "opened": {
                       "type": "integer",
                       "minimum": -9007199254740991,
                       "maximum": 9007199254740991,
-                      "description": "Number of recipients who opened the email at least once."
+                      "description": "Number of recipients who opened the email, or tapped the push notification in the member app, at least once."
                     },
                     "recipients": {
                       "type": "integer",
@@ -25710,13 +25710,13 @@
                     "type": "integer",
                     "minimum": -9007199254740991,
                     "maximum": 9007199254740991,
-                    "description": "Number of recipients whose mail server accepted the email."
+                    "description": "Number of recipients whose mail server accepted the email, or who were sent the push notification on at least one device."
                   },
                   "opened": {
                     "type": "integer",
                     "minimum": -9007199254740991,
                     "maximum": 9007199254740991,
-                    "description": "Number of recipients who opened the email at least once."
+                    "description": "Number of recipients who opened the email, or tapped the push notification in the member app, at least once."
                   },
                   "recipients": {
                     "type": "integer",
@@ -36098,18 +36098,18 @@
                 "type": {
                   "type": "string",
                   "enum": [
-                    "dedicatedDesk",
-                    "equipment",
-                    "hotDesk",
-                    "office",
-                    "parkingLot",
                     "room",
-                    "station",
                     "conferenceRoom",
                     "eventSpace",
                     "meetingRoom",
                     "phoneBooth",
-                    "studio"
+                    "studio",
+                    "dedicatedDesk",
+                    "hotDesk",
+                    "station",
+                    "office",
+                    "parkingLot",
+                    "equipment"
                   ],
                   "description": "Type of the resource."
                 },
@@ -38117,18 +38117,18 @@
               "type": {
                 "type": "string",
                 "enum": [
-                  "dedicatedDesk",
-                  "equipment",
-                  "hotDesk",
-                  "office",
-                  "parkingLot",
                   "room",
-                  "station",
                   "conferenceRoom",
                   "eventSpace",
                   "meetingRoom",
                   "phoneBooth",
-                  "studio"
+                  "studio",
+                  "dedicatedDesk",
+                  "hotDesk",
+                  "station",
+                  "office",
+                  "parkingLot",
+                  "equipment"
                 ],
                 "description": "Type of the resource."
               },
@@ -41179,13 +41179,20 @@
                     "additionalProperties": false
                   }
                 },
+                "quantity": {
+                  "description": "Quantity reserved, counted in the resource type's unit: seats, parking spaces or items. Omitted when the booking takes the whole resource.",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
                 "resourceRef": {
                   "type": "string",
                   "format": "uuid",
                   "description": "ID of the booked resource."
                 },
                 "seats": {
-                  "description": "Number of seats reserved.",
+                  "deprecated": true,
+                  "description": "Deprecated. Use `quantity` instead.",
                   "type": "integer",
                   "minimum": -9007199254740991,
                   "maximum": 9007199254740991
@@ -43483,13 +43490,20 @@
                   "additionalProperties": false
                 }
               },
+              "quantity": {
+                "description": "Quantity reserved, counted in the resource type's unit: seats, parking spaces or items. Omitted when the booking takes the whole resource.",
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
               "resourceRef": {
                 "type": "string",
                 "format": "uuid",
                 "description": "ID of the booked resource."
               },
               "seats": {
-                "description": "Number of seats reserved.",
+                "deprecated": true,
+                "description": "Deprecated. Use `quantity` instead.",
                 "type": "integer",
                 "minimum": -9007199254740991,
                 "maximum": 9007199254740991
@@ -69004,18 +69018,18 @@
                     "type": {
                       "type": "string",
                       "enum": [
-                        "dedicatedDesk",
-                        "equipment",
-                        "hotDesk",
-                        "office",
-                        "parkingLot",
                         "room",
-                        "station",
                         "conferenceRoom",
                         "eventSpace",
                         "meetingRoom",
                         "phoneBooth",
-                        "studio"
+                        "studio",
+                        "dedicatedDesk",
+                        "hotDesk",
+                        "station",
+                        "office",
+                        "parkingLot",
+                        "equipment"
                       ],
                       "description": "Type of the resource."
                     },
@@ -70451,18 +70465,18 @@
                     "type": {
                       "type": "string",
                       "enum": [
-                        "dedicatedDesk",
-                        "equipment",
-                        "hotDesk",
-                        "office",
-                        "parkingLot",
                         "room",
-                        "station",
                         "conferenceRoom",
                         "eventSpace",
                         "meetingRoom",
                         "phoneBooth",
-                        "studio"
+                        "studio",
+                        "dedicatedDesk",
+                        "hotDesk",
+                        "station",
+                        "office",
+                        "parkingLot",
+                        "equipment"
                       ],
                       "description": "Type of the resource."
                     },
@@ -70504,7 +70518,7 @@
                   "type": "boolean"
                 },
                 "quantity": {
-                  "description": "The number of seats to check. Required for seat-based resources such as hot desks, unless entire is true.",
+                  "description": "The quantity to check, counted in the resource type's unit: seats, parking spaces or items. Required unless the slot takes the whole resource.",
                   "type": "integer",
                   "minimum": 1,
                   "maximum": 9007199254740991
@@ -70658,6 +70672,12 @@
                       "additionalProperties": {},
                       "description": "Key-value data attached to the booking. Values cannot be objects or arrays. Available only for admins."
                     },
+                    "quantity": {
+                      "description": "Quantity to reserve, counted in the resource type's unit: seats, parking spaces or items. Required unless the booking takes the whole resource: for a desk, a parking lot or equipment, and for an office the owner of the booking rents.",
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
                     "recurrence": {
                       "description": "RRULE lines that make the booking repeat, e.g. `RRULE:FREQ=WEEKLY;COUNT=10`. The DTSTART line is derived from startDate. Only a free booking can repeat.",
                       "type": "array",
@@ -70671,7 +70691,8 @@
                       "description": "ID of the resource to book."
                     },
                     "seats": {
-                      "description": "Number of seats, spaces or items to reserve. Required unless the booking takes the whole resource: for a desk, a parking lot or equipment, and for an office the owner of the booking rents.",
+                      "deprecated": true,
+                      "description": "Deprecated. Use `booking.quantity` instead.",
                       "type": "integer",
                       "minimum": -9007199254740991,
                       "maximum": 9007199254740991
@@ -70835,6 +70856,12 @@
                       "additionalProperties": {},
                       "description": "Key-value data to merge into the booking metadata. Keys left out keep their value, and a key set to `null` is removed. Values cannot be objects or arrays. Available only for admins."
                     },
+                    "quantity": {
+                      "description": "Quantity to reserve, counted in the resource type's unit: seats, parking spaces or items. Not supported when the booking takes the whole resource.",
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
                     "recurrence": {
                       "description": "RRULE lines that replace how the booking repeats, e.g. `RRULE:FREQ=WEEKLY;COUNT=10`. The DTSTART line is derived from the booking start, and the occurrences already detached from the series stay excluded. Only supported for a repeating booking, and only with updateRepeatingScope set to `thisAndNext`.",
                       "type": "array",
@@ -70848,7 +70875,8 @@
                       "format": "uuid"
                     },
                     "seats": {
-                      "description": "Number of seats to reserve. Supported for desk and office resources.",
+                      "deprecated": true,
+                      "description": "Deprecated. Use `booking.quantity` instead.",
                       "type": "integer",
                       "minimum": 1,
                       "maximum": 9007199254740991
@@ -73720,6 +73748,7 @@
                   },
                   "required": [
                     "currencyCode",
+                    "description",
                     "unitAmount",
                     "unitQuantity"
                   ],
@@ -73889,9 +73918,9 @@
                       "type": "object",
                       "properties": {
                         "email": {
+                          "description": "Visitor email address.",
                           "type": "string",
-                          "minLength": 1,
-                          "description": "Visitor email address."
+                          "minLength": 1
                         },
                         "name": {
                           "type": "string",
@@ -73952,9 +73981,9 @@
                       "type": "object",
                       "properties": {
                         "email": {
+                          "description": "Visitor email address.",
                           "type": "string",
-                          "minLength": 1,
-                          "description": "Visitor email address."
+                          "minLength": 1
                         },
                         "name": {
                           "type": "string",
