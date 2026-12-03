@@ -1731,7 +1731,7 @@ export interface paths {
         };
         /**
          * Get floors
-         * @description Get floors. <h3>OAuth</h3>Required scopes: <code>floors.readonly</code> or <code>floors</code>
+         * @description Get floors. <h3>OAuth</h3>Required scopes: <code>locations.readonly</code> or <code>locations</code>
          */
         get: operations["getFloors"];
         put?: never;
@@ -1771,7 +1771,7 @@ export interface paths {
         };
         /**
          * Retrieve guides
-         * @description Retrieve all guides for an organization. Requires locationRef. When using bearer token (non-basic auth), results are filtered by the user's access. <h3>OAuth</h3>Required scopes: <code>support.readonly</code> or <code>support</code>
+         * @description Retrieve all guides for an organization. Requires locationRef. When using bearer token (non-basic auth), results are filtered by the user's access. <h3>OAuth</h3>Required scopes: <code>locations.readonly</code>, <code>locations</code>, <code>support.readonly</code> or <code>support</code>
          */
         get: operations["getGuides"];
         put?: never;
@@ -1795,7 +1795,7 @@ export interface paths {
         };
         /**
          * Retrieve a guide
-         * @description Retrieve a guide by id. <h3>OAuth</h3>Required scopes: <code>support.readonly</code> or <code>support</code>
+         * @description Retrieve a guide by id. <h3>OAuth</h3>Required scopes: <code>locations.readonly</code>, <code>locations</code>, <code>support.readonly</code> or <code>support</code>
          */
         get: operations["getGuide"];
         put?: never;
@@ -6813,7 +6813,10 @@ export interface components {
         getCheckIns: {
             /** @description List of check-ins. */
             checkIns: {
-                /** @description Booking this check-in was created for, if any. */
+                /**
+                 * @deprecated
+                 * @description Deprecated. Use the booking reason in reasons.
+                 */
                 booking?: {
                     /**
                      * Format: uuid
@@ -6858,13 +6861,16 @@ export interface components {
                  * @description ISO timestamp of when the check-in expires. Absent when it was opened under a schedule without an end date, or for a subscription.
                  */
                 endDate?: string;
-                /** @description Event ticket this check-in was created for, if any. */
+                /**
+                 * @deprecated
+                 * @description Deprecated. Use the eventTicket reason in reasons.
+                 */
                 eventTicket?: {
                     /**
                      * Format: uuid
-                     * @description ID of the event.
+                     * @description ID of the event. Only on check-ins made before reasons were introduced.
                      */
-                    eventRef: string;
+                    eventRef?: string;
                     /**
                      * Format: uuid
                      * @description ID of the event ticket.
@@ -6891,16 +6897,59 @@ export interface components {
                  * @enum {string}
                  */
                 status: "checkedIn" | "checkedOut" | "scheduled" | "expired";
+                /** @description What covers the check-in. */
+                reasons: {
+                    /** @description For a visit, the company the host belongs to, read from the customers service so the name is current. */
+                    companyHost?: {
+                        /**
+                         * Format: uuid
+                         * @description Unique identifier of the host's company.
+                         */
+                        id: string;
+                        /** @description Name of the host's company. */
+                        title: string;
+                    };
+                    /**
+                     * Format: date-time
+                     * @description ISO timestamp of when the reason was added to the check-in.
+                     */
+                    date: string;
+                    /**
+                     * Format: uuid
+                     * @description ID of the booking for a booking reason, of the event ticket for an eventTicket reason, of the visit for a visit reason, or of the member for a subscription reason.
+                     */
+                    id: string;
+                    /**
+                     * @description What covers the check-in: 'booking' a booking, 'eventTicket' an event ticket, 'subscription' an active subscription of the member or their company, 'visit' a visit. An event ticket or a visit is always the only reason.
+                     * @enum {string}
+                     */
+                    type: "booking" | "eventTicket" | "subscription" | "visit";
+                    /** @description For a visit, the host the visit is with, read from the users service so the details are current. */
+                    userHost?: {
+                        /** @description Email address of the host. */
+                        email?: string | null;
+                        /**
+                         * Format: uuid
+                         * @description Unique identifier of the host.
+                         */
+                        id: string;
+                        /** @description First name of the host. */
+                        name?: string | null;
+                        /** @description Surname of the host. */
+                        surname?: string | null;
+                    };
+                }[];
                 /**
                  * Format: date-time
                  * @description ISO timestamp of when the check-in starts.
                  */
                 startDate: string;
                 /**
-                 * @description What the check-in was created for.
+                 * @deprecated
+                 * @description Deprecated. Use reasons. 'visit' for a visit, 'eventTicket' for an event ticket, 'deskBooking' or 'roomBooking' for a booking, 'subscription' for a subscription.
                  * @enum {string}
                  */
-                type: "deskBooking" | "roomBooking" | "eventTicket" | "visit" | "subscription";
+                type?: "deskBooking" | "roomBooking" | "eventTicket" | "visit" | "subscription";
                 /** @description The user this check-in is for, read from the users service so the details are current. */
                 user?: {
                     /**
@@ -6924,7 +6973,10 @@ export interface components {
                     /** @description Surname of the user. */
                     surname?: string | null;
                 };
-                /** @description Visit this check-in was created for, if any. */
+                /**
+                 * @deprecated
+                 * @description Deprecated. Use the visit reason in reasons.
+                 */
                 visit?: {
                     /** @description The company the host belongs to, read from the customers service so the name is current. */
                     companyHost?: {
@@ -6965,7 +7017,10 @@ export interface components {
         getCheckIn: {
             /** @description The check-in. */
             checkIn: {
-                /** @description Booking this check-in was created for, if any. */
+                /**
+                 * @deprecated
+                 * @description Deprecated. Use the booking reason in reasons.
+                 */
                 booking?: {
                     /**
                      * Format: uuid
@@ -7010,13 +7065,16 @@ export interface components {
                  * @description ISO timestamp of when the check-in expires. Absent when it was opened under a schedule without an end date, or for a subscription.
                  */
                 endDate?: string;
-                /** @description Event ticket this check-in was created for, if any. */
+                /**
+                 * @deprecated
+                 * @description Deprecated. Use the eventTicket reason in reasons.
+                 */
                 eventTicket?: {
                     /**
                      * Format: uuid
-                     * @description ID of the event.
+                     * @description ID of the event. Only on check-ins made before reasons were introduced.
                      */
-                    eventRef: string;
+                    eventRef?: string;
                     /**
                      * Format: uuid
                      * @description ID of the event ticket.
@@ -7043,16 +7101,59 @@ export interface components {
                  * @enum {string}
                  */
                 status: "checkedIn" | "checkedOut" | "scheduled" | "expired";
+                /** @description What covers the check-in. */
+                reasons: {
+                    /** @description For a visit, the company the host belongs to, read from the customers service so the name is current. */
+                    companyHost?: {
+                        /**
+                         * Format: uuid
+                         * @description Unique identifier of the host's company.
+                         */
+                        id: string;
+                        /** @description Name of the host's company. */
+                        title: string;
+                    };
+                    /**
+                     * Format: date-time
+                     * @description ISO timestamp of when the reason was added to the check-in.
+                     */
+                    date: string;
+                    /**
+                     * Format: uuid
+                     * @description ID of the booking for a booking reason, of the event ticket for an eventTicket reason, of the visit for a visit reason, or of the member for a subscription reason.
+                     */
+                    id: string;
+                    /**
+                     * @description What covers the check-in: 'booking' a booking, 'eventTicket' an event ticket, 'subscription' an active subscription of the member or their company, 'visit' a visit. An event ticket or a visit is always the only reason.
+                     * @enum {string}
+                     */
+                    type: "booking" | "eventTicket" | "subscription" | "visit";
+                    /** @description For a visit, the host the visit is with, read from the users service so the details are current. */
+                    userHost?: {
+                        /** @description Email address of the host. */
+                        email?: string | null;
+                        /**
+                         * Format: uuid
+                         * @description Unique identifier of the host.
+                         */
+                        id: string;
+                        /** @description First name of the host. */
+                        name?: string | null;
+                        /** @description Surname of the host. */
+                        surname?: string | null;
+                    };
+                }[];
                 /**
                  * Format: date-time
                  * @description ISO timestamp of when the check-in starts.
                  */
                 startDate: string;
                 /**
-                 * @description What the check-in was created for.
+                 * @deprecated
+                 * @description Deprecated. Use reasons. 'visit' for a visit, 'eventTicket' for an event ticket, 'deskBooking' or 'roomBooking' for a booking, 'subscription' for a subscription.
                  * @enum {string}
                  */
-                type: "deskBooking" | "roomBooking" | "eventTicket" | "visit" | "subscription";
+                type?: "deskBooking" | "roomBooking" | "eventTicket" | "visit" | "subscription";
                 /** @description The user this check-in is for, read from the users service so the details are current. */
                 user?: {
                     /**
@@ -7076,7 +7177,10 @@ export interface components {
                     /** @description Surname of the user. */
                     surname?: string | null;
                 };
-                /** @description Visit this check-in was created for, if any. */
+                /**
+                 * @deprecated
+                 * @description Deprecated. Use the visit reason in reasons.
+                 */
                 visit?: {
                     /** @description The company the host belongs to, read from the customers service so the name is current. */
                     companyHost?: {
@@ -8168,7 +8272,15 @@ export interface components {
              * @description ISO timestamp of when the promocode was created.
              */
             createDate: string;
-            /** @description Promocode expiration settings. */
+            /**
+             * Format: date-time
+             * @description ISO timestamp until which the promocode can be redeemed. Absent when it never ends.
+             */
+            endDate?: string;
+            /**
+             * @deprecated
+             * @description Deprecated. Use endDate instead. Promocode expiration settings, equal to endDate.
+             */
             expiration: {
                 /**
                  * Format: date-time
@@ -8204,6 +8316,11 @@ export interface components {
              * @description ID of the network this promocode belongs to.
              */
             networkRef: string;
+            /**
+             * Format: date-time
+             * @description ISO timestamp from which the promocode can be redeemed. Absent when it can be redeemed from its creation.
+             */
+            startDate?: string;
         };
         discountRedemption: {
             /** @description Coupon that was redeemed. */
@@ -9787,6 +9904,11 @@ export interface components {
                  * @description Discounted price visible to members. Deprecated: equals price since 4.8.15.
                  */
                 priceDiscounted: number;
+                /**
+                 * @description Who can see and buy this package. public: everyone, including nonmembers and visitors who are not signed in. networkMembers: members of any location in the network. members: members of the package's location. admins: administrators only.
+                 * @enum {string}
+                 */
+                visibility: "public" | "admins" | "members" | "networkMembers";
             }[];
             /** @description Search query parameters for the next page of results. Includes all filters used to fetch the current page. */
             searchQueryNext?: string;
@@ -9849,6 +9971,11 @@ export interface components {
                  * @description Discounted price visible to members. Deprecated: equals price since 4.8.15.
                  */
                 priceDiscounted: number;
+                /**
+                 * @description Who can see and buy this package. public: everyone, including nonmembers and visitors who are not signed in. networkMembers: members of any location in the network. members: members of the package's location. admins: administrators only.
+                 * @enum {string}
+                 */
+                visibility: "public" | "admins" | "members" | "networkMembers";
             };
         };
         getPlans: {
@@ -9900,6 +10027,8 @@ export interface components {
                 };
                 /** @description Number of day passes included in the plan. */
                 dayPasses: number;
+                /** @description Security deposit in major units, charged once when the subscription starts and held until it ends. */
+                deposit: number;
                 /** @description Description of the plan. */
                 description: string;
                 /**
@@ -10094,6 +10223,8 @@ export interface components {
             };
             /** @description Number of day passes included in the plan. */
             dayPasses: number;
+            /** @description Security deposit in major units, charged once when the subscription starts and held until it ends. */
+            deposit: number;
             /** @description Description of the plan. */
             description: string;
             /**
@@ -10328,6 +10459,8 @@ export interface components {
                 };
                 /** @description Number of day passes included in the plan. */
                 dayPasses: number;
+                /** @description Security deposit in major units, charged once when the subscription starts and held until it ends. */
+                deposit: number;
                 /** @description Description of the plan. */
                 description: string;
                 /**
@@ -11039,6 +11172,8 @@ export interface components {
                         };
                         /** @description Day passes included in the tier. */
                         dayPasses?: number;
+                        /** @description Security deposit in major units, charged once when the subscription starts and held until it ends. */
+                        deposit: number;
                         /** @description Description of the tier. */
                         description?: string;
                         /**
@@ -11825,6 +11960,8 @@ export interface components {
                         };
                         /** @description Day passes included in the tier. */
                         dayPasses?: number;
+                        /** @description Security deposit in major units, charged once when the subscription starts and held until it ends. */
+                        deposit: number;
                         /** @description Description of the tier. */
                         description?: string;
                         /**
@@ -16756,6 +16893,8 @@ export interface components {
                     };
                     /** @description Day passes included per billing cycle. */
                     dayPasses: number;
+                    /** @description Security deposit in major units, charged once when the subscription starts and held until it ends. */
+                    deposit: number;
                     /**
                      * @deprecated
                      * @description Synthetic discount percentages by product type.
@@ -17348,6 +17487,8 @@ export interface components {
                 };
                 /** @description Day passes included per billing cycle. */
                 dayPasses: number;
+                /** @description Security deposit in major units, charged once when the subscription starts and held until it ends. */
+                deposit: number;
                 /**
                  * @deprecated
                  * @description Synthetic discount percentages by product type.
@@ -17941,6 +18082,8 @@ export interface components {
                     };
                     /** @description Day passes included per billing cycle. */
                     dayPasses: number;
+                    /** @description Security deposit in major units, charged once when the subscription starts and held until it ends. */
+                    deposit: number;
                     /**
                      * @deprecated
                      * @description Synthetic discount percentages by product type.
@@ -24559,7 +24702,7 @@ export interface components {
                         audience: {
                             /** @description IDs of the locations whose active members the rules choose from. */
                             locationRefs: string[];
-                            /** @description Rules a member or nonmember of the locations has to match at least one of. Defaults to none, which reaches every active member of the locations. */
+                            /** @description Rules a member or nonmember of the locations has to match at least one of, holding at most 5000 IDs together. Defaults to none, which reaches every active member of the locations. */
                             rules?: ({
                                 /** @description IDs of the companies whose people match. */
                                 companyRefs: string[];
@@ -24686,7 +24829,7 @@ export interface components {
                         audience?: {
                             /** @description IDs of the locations whose active members the rules choose from. */
                             locationRefs: string[];
-                            /** @description Rules a member or nonmember of the locations has to match at least one of. Defaults to none, which reaches every active member of the locations. */
+                            /** @description Rules a member or nonmember of the locations has to match at least one of, holding at most 5000 IDs together. Defaults to none, which reaches every active member of the locations. */
                             rules?: ({
                                 /** @description IDs of the companies whose people match. */
                                 companyRefs: string[];
@@ -25443,8 +25586,16 @@ export interface components {
                          * @description ID of the coupon this promocode applies to.
                          */
                         couponRef: string;
-                        /** @description Promocode expiration settings. */
-                        expiration: {
+                        /**
+                         * Format: date-time
+                         * @description Date until which the promocode can be redeemed. Omit for a promocode that never ends.
+                         */
+                        endDate?: string;
+                        /**
+                         * @deprecated
+                         * @description Deprecated. Use endDate instead. Used as the end date when endDate is omitted.
+                         */
+                        expiration?: {
                             /** @description Expiration date. Required when expiration is enabled. */
                             date?: string;
                             /** @description Whether the promocode has an expiration date. */
@@ -25459,6 +25610,11 @@ export interface components {
                             /** @description Maximum redemption count. */
                             value: number;
                         };
+                        /**
+                         * Format: date-time
+                         * @description Date from which the promocode can be redeemed. Omit to make it redeemable right away. Must be before the end date.
+                         */
+                        startDate?: string;
                     };
                 };
             };
@@ -26086,6 +26242,12 @@ export interface components {
                         locationRef: string;
                         /** @description Package price in major units. */
                         price: number;
+                        /**
+                         * @description Who can see and buy this package. public: everyone, including nonmembers and visitors who are not signed in. networkMembers: members of any location in the network. members: members of the package's location. admins: administrators only.
+                         * @default members
+                         * @enum {string}
+                         */
+                        visibility?: "public" | "admins" | "members" | "networkMembers";
                     };
                 };
             };
@@ -26109,6 +26271,11 @@ export interface components {
                         }[];
                         /** @description Package price in major units. */
                         price?: number;
+                        /**
+                         * @description Who can see and buy this package. public: everyone, including nonmembers and visitors who are not signed in. networkMembers: members of any location in the network. members: members of the package's location. admins: administrators only.
+                         * @enum {string}
+                         */
+                        visibility?: "public" | "admins" | "members" | "networkMembers";
                     };
                 };
             };
@@ -26178,6 +26345,11 @@ export interface components {
                          * @default 0
                          */
                         dayPasses?: number;
+                        /**
+                         * @description Security deposit in major units, charged once when the subscription starts and held until it ends.
+                         * @default 0
+                         */
+                        deposit?: number;
                         /**
                          * @description Description of the plan.
                          * @default
@@ -26401,6 +26573,8 @@ export interface components {
                         };
                         /** @description Number of day passes included in the plan. */
                         dayPasses?: number;
+                        /** @description Security deposit in major units, charged once when the subscription starts and held until it ends. */
+                        deposit?: number;
                         /** @description Description of the plan. */
                         description?: string;
                         /**
@@ -26714,6 +26888,8 @@ export interface components {
                                 };
                                 /** @description Optional number of day passes bundled with the tier. */
                                 dayPasses?: number;
+                                /** @description Security deposit in major units, charged once when the subscription starts and held until it ends. */
+                                deposit?: number;
                                 /** @description Marketing or internal description of the tier. */
                                 description?: string;
                                 /**
@@ -27279,6 +27455,8 @@ export interface components {
                                 };
                                 /** @description Optional number of day passes bundled with the tier. */
                                 dayPasses?: number;
+                                /** @description Security deposit in major units, charged once when the subscription starts and held until it ends. */
+                                deposit?: number;
                                 /** @description Marketing or internal description of the tier. */
                                 description?: string;
                                 /**
@@ -28241,6 +28419,8 @@ export interface components {
                             };
                             /** @description Day passes included per billing cycle. */
                             dayPasses?: number;
+                            /** @description Security deposit in major units, charged once when the subscription starts and held until it ends. */
+                            deposit?: number;
                             /**
                              * @deprecated
                              * @description Synthetic discount percentages by product type.
@@ -28452,6 +28632,8 @@ export interface components {
                             };
                             /** @description Day passes included per billing cycle. */
                             dayPasses?: number;
+                            /** @description Security deposit in major units, charged once when the subscription starts and held until it ends. */
+                            deposit?: number;
                             /**
                              * @deprecated
                              * @description Synthetic discount percentages by product type.
@@ -28660,6 +28842,8 @@ export interface components {
                         };
                         /** @description Day passes included per billing cycle. */
                         dayPasses?: number;
+                        /** @description Security deposit in major units, charged once when the subscription starts and held until it ends. */
+                        deposit?: number;
                         /**
                          * @deprecated
                          * @description Synthetic discount percentages by product type.
@@ -28814,6 +28998,8 @@ export interface components {
                         };
                         /** @description Day passes included per billing cycle. */
                         dayPasses?: number;
+                        /** @description Security deposit in major units, charged once when the subscription starts and held until it ends. */
+                        deposit?: number;
                         /**
                          * @deprecated
                          * @description Synthetic discount percentages by product type.
