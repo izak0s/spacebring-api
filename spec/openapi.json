@@ -9992,7 +9992,7 @@
           "Floors"
         ],
         "summary": "Get floors",
-        "description": "Get floors. <h3>OAuth</h3>Required scopes: <code>floors.readonly</code> or <code>floors</code>",
+        "description": "Get floors. <h3>OAuth</h3>Required scopes: <code>locations.readonly</code> or <code>locations</code>",
         "operationId": "getFloors",
         "parameters": [
           {
@@ -10031,8 +10031,8 @@
           },
           {
             "OAuth2": [
-              "floors.readonly",
-              "floors"
+              "locations.readonly",
+              "locations"
             ]
           }
         ],
@@ -10124,7 +10124,7 @@
           "Guides"
         ],
         "summary": "Retrieve guides",
-        "description": "Retrieve all guides for an organization. Requires locationRef. When using bearer token (non-basic auth), results are filtered by the user's access. <h3>OAuth</h3>Required scopes: <code>support.readonly</code> or <code>support</code>",
+        "description": "Retrieve all guides for an organization. Requires locationRef. When using bearer token (non-basic auth), results are filtered by the user's access. <h3>OAuth</h3>Required scopes: <code>locations.readonly</code>, <code>locations</code>, <code>support.readonly</code> or <code>support</code>",
         "operationId": "getGuides",
         "parameters": [
           {
@@ -10175,7 +10175,9 @@
           {
             "OAuth2": [
               "support",
-              "support.readonly"
+              "support.readonly",
+              "locations",
+              "locations.readonly"
             ]
           }
         ],
@@ -10299,7 +10301,7 @@
           "Guides"
         ],
         "summary": "Retrieve a guide",
-        "description": "Retrieve a guide by id. <h3>OAuth</h3>Required scopes: <code>support.readonly</code> or <code>support</code>",
+        "description": "Retrieve a guide by id. <h3>OAuth</h3>Required scopes: <code>locations.readonly</code>, <code>locations</code>, <code>support.readonly</code> or <code>support</code>",
         "operationId": "getGuide",
         "parameters": [
           {
@@ -10330,7 +10332,9 @@
           {
             "OAuth2": [
               "support",
-              "support.readonly"
+              "support.readonly",
+              "locations",
+              "locations.readonly"
             ]
           }
         ],
@@ -25782,7 +25786,8 @@
               "type": "object",
               "properties": {
                 "booking": {
-                  "description": "Booking this check-in was created for, if any.",
+                  "deprecated": true,
+                  "description": "Deprecated. Use the booking reason in reasons.",
                   "type": "object",
                   "properties": {
                     "id": {
@@ -25851,13 +25856,14 @@
                   "format": "date-time"
                 },
                 "eventTicket": {
-                  "description": "Event ticket this check-in was created for, if any.",
+                  "deprecated": true,
+                  "description": "Deprecated. Use the eventTicket reason in reasons.",
                   "type": "object",
                   "properties": {
                     "eventRef": {
+                      "description": "ID of the event. Only on check-ins made before reasons were introduced.",
                       "type": "string",
-                      "format": "uuid",
-                      "description": "ID of the event."
+                      "format": "uuid"
                     },
                     "id": {
                       "type": "string",
@@ -25866,7 +25872,6 @@
                     }
                   },
                   "required": [
-                    "eventRef",
                     "id"
                   ],
                   "additionalProperties": false
@@ -25896,12 +25901,99 @@
                   ],
                   "description": "Status of the check-in."
                 },
+                "reasons": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "companyHost": {
+                        "description": "For a visit, the company the host belongs to, read from the customers service so the name is current.",
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid",
+                            "description": "Unique identifier of the host's company."
+                          },
+                          "title": {
+                            "type": "string",
+                            "description": "Name of the host's company."
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "date": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "ISO timestamp of when the reason was added to the check-in."
+                      },
+                      "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "ID of the booking for a booking reason, of the event ticket for an eventTicket reason, of the visit for a visit reason, or of the member for a subscription reason."
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "booking",
+                          "eventTicket",
+                          "subscription",
+                          "visit"
+                        ],
+                        "description": "What covers the check-in: 'booking' a booking, 'eventTicket' an event ticket, 'subscription' an active subscription of the member or their company, 'visit' a visit. An event ticket or a visit is always the only reason."
+                      },
+                      "userHost": {
+                        "description": "For a visit, the host the visit is with, read from the users service so the details are current.",
+                        "type": "object",
+                        "properties": {
+                          "email": {
+                            "description": "Email address of the host.",
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "id": {
+                            "type": "string",
+                            "format": "uuid",
+                            "description": "Unique identifier of the host."
+                          },
+                          "name": {
+                            "description": "First name of the host.",
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "surname": {
+                            "description": "Surname of the host.",
+                            "nullable": true,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "date",
+                      "id",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "description": "What covers the check-in."
+                },
                 "startDate": {
                   "type": "string",
                   "format": "date-time",
                   "description": "ISO timestamp of when the check-in starts."
                 },
                 "type": {
+                  "deprecated": true,
+                  "description": "Deprecated. Use reasons. 'visit' for a visit, 'eventTicket' for an event ticket, 'deskBooking' or 'roomBooking' for a booking, 'subscription' for a subscription.",
                   "type": "string",
                   "enum": [
                     "deskBooking",
@@ -25909,8 +26001,7 @@
                     "eventTicket",
                     "visit",
                     "subscription"
-                  ],
-                  "description": "What the check-in was created for."
+                  ]
                 },
                 "user": {
                   "description": "The user this check-in is for, read from the users service so the details are current.",
@@ -25958,7 +26049,8 @@
                   "additionalProperties": false
                 },
                 "visit": {
-                  "description": "Visit this check-in was created for, if any.",
+                  "deprecated": true,
+                  "description": "Deprecated. Use the visit reason in reasons.",
                   "type": "object",
                   "properties": {
                     "companyHost": {
@@ -26029,8 +26121,8 @@
                 "networkRef",
                 "locationRef",
                 "status",
-                "startDate",
-                "type"
+                "reasons",
+                "startDate"
               ],
               "additionalProperties": false
             },
@@ -26057,7 +26149,8 @@
             "type": "object",
             "properties": {
               "booking": {
-                "description": "Booking this check-in was created for, if any.",
+                "deprecated": true,
+                "description": "Deprecated. Use the booking reason in reasons.",
                 "type": "object",
                 "properties": {
                   "id": {
@@ -26126,13 +26219,14 @@
                 "format": "date-time"
               },
               "eventTicket": {
-                "description": "Event ticket this check-in was created for, if any.",
+                "deprecated": true,
+                "description": "Deprecated. Use the eventTicket reason in reasons.",
                 "type": "object",
                 "properties": {
                   "eventRef": {
+                    "description": "ID of the event. Only on check-ins made before reasons were introduced.",
                     "type": "string",
-                    "format": "uuid",
-                    "description": "ID of the event."
+                    "format": "uuid"
                   },
                   "id": {
                     "type": "string",
@@ -26141,7 +26235,6 @@
                   }
                 },
                 "required": [
-                  "eventRef",
                   "id"
                 ],
                 "additionalProperties": false
@@ -26171,12 +26264,99 @@
                 ],
                 "description": "Status of the check-in."
               },
+              "reasons": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "companyHost": {
+                      "description": "For a visit, the company the host belongs to, read from the customers service so the name is current.",
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "description": "Unique identifier of the host's company."
+                        },
+                        "title": {
+                          "type": "string",
+                          "description": "Name of the host's company."
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "title"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "date": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "ISO timestamp of when the reason was added to the check-in."
+                    },
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "description": "ID of the booking for a booking reason, of the event ticket for an eventTicket reason, of the visit for a visit reason, or of the member for a subscription reason."
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "booking",
+                        "eventTicket",
+                        "subscription",
+                        "visit"
+                      ],
+                      "description": "What covers the check-in: 'booking' a booking, 'eventTicket' an event ticket, 'subscription' an active subscription of the member or their company, 'visit' a visit. An event ticket or a visit is always the only reason."
+                    },
+                    "userHost": {
+                      "description": "For a visit, the host the visit is with, read from the users service so the details are current.",
+                      "type": "object",
+                      "properties": {
+                        "email": {
+                          "description": "Email address of the host.",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "description": "Unique identifier of the host."
+                        },
+                        "name": {
+                          "description": "First name of the host.",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "surname": {
+                          "description": "Surname of the host.",
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "date",
+                    "id",
+                    "type"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "What covers the check-in."
+              },
               "startDate": {
                 "type": "string",
                 "format": "date-time",
                 "description": "ISO timestamp of when the check-in starts."
               },
               "type": {
+                "deprecated": true,
+                "description": "Deprecated. Use reasons. 'visit' for a visit, 'eventTicket' for an event ticket, 'deskBooking' or 'roomBooking' for a booking, 'subscription' for a subscription.",
                 "type": "string",
                 "enum": [
                   "deskBooking",
@@ -26184,8 +26364,7 @@
                   "eventTicket",
                   "visit",
                   "subscription"
-                ],
-                "description": "What the check-in was created for."
+                ]
               },
               "user": {
                 "description": "The user this check-in is for, read from the users service so the details are current.",
@@ -26233,7 +26412,8 @@
                 "additionalProperties": false
               },
               "visit": {
-                "description": "Visit this check-in was created for, if any.",
+                "deprecated": true,
+                "description": "Deprecated. Use the visit reason in reasons.",
                 "type": "object",
                 "properties": {
                   "companyHost": {
@@ -26304,8 +26484,8 @@
               "networkRef",
               "locationRef",
               "status",
-              "startDate",
-              "type"
+              "reasons",
+              "startDate"
             ],
             "additionalProperties": false,
             "description": "The check-in."
@@ -28512,6 +28692,11 @@
             "format": "date-time",
             "description": "ISO timestamp of when the promocode was created."
           },
+          "endDate": {
+            "description": "ISO timestamp until which the promocode can be redeemed. Absent when it never ends.",
+            "type": "string",
+            "format": "date-time"
+          },
           "expiration": {
             "type": "object",
             "properties": {
@@ -28529,7 +28714,8 @@
               "enabled"
             ],
             "additionalProperties": false,
-            "description": "Promocode expiration settings."
+            "description": "Deprecated. Use endDate instead. Promocode expiration settings, equal to endDate.",
+            "deprecated": true
           },
           "id": {
             "type": "string",
@@ -28573,6 +28759,11 @@
             "type": "string",
             "format": "uuid",
             "description": "ID of the network this promocode belongs to."
+          },
+          "startDate": {
+            "description": "ISO timestamp from which the promocode can be redeemed. Absent when it can be redeemed from its creation.",
+            "type": "string",
+            "format": "date-time"
           }
         },
         "required": [
@@ -32040,6 +32231,16 @@
                   "type": "number",
                   "deprecated": true,
                   "description": "Discounted price visible to members. Deprecated: equals price since 4.8.15."
+                },
+                "visibility": {
+                  "type": "string",
+                  "enum": [
+                    "public",
+                    "admins",
+                    "members",
+                    "networkMembers"
+                  ],
+                  "description": "Who can see and buy this package. public: everyone, including nonmembers and visitors who are not signed in. networkMembers: members of any location in the network. members: members of the package's location. admins: administrators only."
                 }
               },
               "required": [
@@ -32050,7 +32251,8 @@
                 "networkRef",
                 "organizationRef",
                 "price",
-                "priceDiscounted"
+                "priceDiscounted",
+                "visibility"
               ],
               "additionalProperties": false
             },
@@ -32150,6 +32352,16 @@
                 "type": "number",
                 "deprecated": true,
                 "description": "Discounted price visible to members. Deprecated: equals price since 4.8.15."
+              },
+              "visibility": {
+                "type": "string",
+                "enum": [
+                  "public",
+                  "admins",
+                  "members",
+                  "networkMembers"
+                ],
+                "description": "Who can see and buy this package. public: everyone, including nonmembers and visitors who are not signed in. networkMembers: members of any location in the network. members: members of the package's location. admins: administrators only."
               }
             },
             "required": [
@@ -32160,7 +32372,8 @@
               "networkRef",
               "organizationRef",
               "price",
-              "priceDiscounted"
+              "priceDiscounted",
+              "visibility"
             ],
             "additionalProperties": false,
             "description": "The package."
@@ -32270,6 +32483,10 @@
                 "dayPasses": {
                   "type": "number",
                   "description": "Number of day passes included in the plan."
+                },
+                "deposit": {
+                  "type": "number",
+                  "description": "Security deposit in major units, charged once when the subscription starts and held until it ends."
                 },
                 "description": {
                   "type": "string",
@@ -32648,6 +32865,7 @@
                 "crossSells",
                 "customTax",
                 "dayPasses",
+                "deposit",
                 "description",
                 "discounts",
                 "exclusiveAccess",
@@ -32769,6 +32987,10 @@
           "dayPasses": {
             "type": "number",
             "description": "Number of day passes included in the plan."
+          },
+          "deposit": {
+            "type": "number",
+            "description": "Security deposit in major units, charged once when the subscription starts and held until it ends."
           },
           "description": {
             "type": "string",
@@ -33147,6 +33369,7 @@
           "crossSells",
           "customTax",
           "dayPasses",
+          "deposit",
           "description",
           "discounts",
           "exclusiveAccess",
@@ -33359,6 +33582,10 @@
               "dayPasses": {
                 "type": "number",
                 "description": "Number of day passes included in the plan."
+              },
+              "deposit": {
+                "type": "number",
+                "description": "Security deposit in major units, charged once when the subscription starts and held until it ends."
               },
               "description": {
                 "type": "string",
@@ -33737,6 +33964,7 @@
               "crossSells",
               "customTax",
               "dayPasses",
+              "deposit",
               "description",
               "discounts",
               "exclusiveAccess",
@@ -34995,6 +35223,10 @@
                             "description": "Day passes included in the tier.",
                             "type": "number"
                           },
+                          "deposit": {
+                            "type": "number",
+                            "description": "Security deposit in major units, charged once when the subscription starts and held until it ends."
+                          },
                           "description": {
                             "description": "Description of the tier.",
                             "type": "string"
@@ -35514,6 +35746,7 @@
                           "commitmentCycles",
                           "credits",
                           "crossSells",
+                          "deposit",
                           "entire",
                           "grantedDiscounts",
                           "id",
@@ -37014,6 +37247,10 @@
                           "description": "Day passes included in the tier.",
                           "type": "number"
                         },
+                        "deposit": {
+                          "type": "number",
+                          "description": "Security deposit in major units, charged once when the subscription starts and held until it ends."
+                        },
                         "description": {
                           "description": "Description of the tier.",
                           "type": "string"
@@ -37533,6 +37770,7 @@
                         "commitmentCycles",
                         "credits",
                         "crossSells",
+                        "deposit",
                         "entire",
                         "grantedDiscounts",
                         "id",
@@ -47704,6 +47942,10 @@
                         "type": "number",
                         "description": "Day passes included per billing cycle."
                       },
+                      "deposit": {
+                        "type": "number",
+                        "description": "Security deposit in major units, charged once when the subscription starts and held until it ends."
+                      },
                       "discounts": {
                         "description": "Synthetic discount percentages by product type.",
                         "deprecated": true,
@@ -48114,6 +48356,7 @@
                       "customStart",
                       "customTax",
                       "dayPasses",
+                      "deposit",
                       "endFixed",
                       "grantedDiscounts",
                       "id",
@@ -48933,6 +49176,10 @@
                   "type": "number",
                   "description": "Day passes included per billing cycle."
                 },
+                "deposit": {
+                  "type": "number",
+                  "description": "Security deposit in major units, charged once when the subscription starts and held until it ends."
+                },
                 "discounts": {
                   "description": "Synthetic discount percentages by product type.",
                   "deprecated": true,
@@ -49343,6 +49590,7 @@
                 "customStart",
                 "customTax",
                 "dayPasses",
+                "deposit",
                 "endFixed",
                 "grantedDiscounts",
                 "id",
@@ -50158,6 +50406,10 @@
                       "type": "number",
                       "description": "Day passes included per billing cycle."
                     },
+                    "deposit": {
+                      "type": "number",
+                      "description": "Security deposit in major units, charged once when the subscription starts and held until it ends."
+                    },
                     "discounts": {
                       "description": "Synthetic discount percentages by product type.",
                       "deprecated": true,
@@ -50568,6 +50820,7 @@
                     "customStart",
                     "customTax",
                     "dayPasses",
+                    "deposit",
                     "endFixed",
                     "grantedDiscounts",
                     "id",
@@ -63381,7 +63634,7 @@
                           }
                         },
                         "rules": {
-                          "description": "Rules a member or nonmember of the locations has to match at least one of. Defaults to none, which reaches every active member of the locations.",
+                          "description": "Rules a member or nonmember of the locations has to match at least one of, holding at most 5000 IDs together. Defaults to none, which reaches every active member of the locations.",
                           "maxItems": 20,
                           "type": "array",
                           "items": {
@@ -63392,7 +63645,6 @@
                                   "companyRefs": {
                                     "description": "IDs of the companies whose people match.",
                                     "minItems": 1,
-                                    "maxItems": 500,
                                     "type": "array",
                                     "items": {
                                       "type": "string",
@@ -63418,7 +63670,6 @@
                                   "eventRefs": {
                                     "description": "IDs of the events whose attendees match.",
                                     "minItems": 1,
-                                    "maxItems": 500,
                                     "type": "array",
                                     "items": {
                                       "type": "string",
@@ -63509,7 +63760,6 @@
                                   "userRefs": {
                                     "description": "IDs of the users who match, the user IDs of user customers.",
                                     "minItems": 1,
-                                    "maxItems": 500,
                                     "type": "array",
                                     "items": {
                                       "type": "string",
@@ -63528,7 +63778,6 @@
                                   "planRefs": {
                                     "description": "IDs of the plans whose holders match.",
                                     "minItems": 1,
-                                    "maxItems": 500,
                                     "type": "array",
                                     "items": {
                                       "type": "string",
@@ -63554,7 +63803,6 @@
                                   "tierRefs": {
                                     "description": "IDs of the resource tiers whose holders match.",
                                     "minItems": 1,
-                                    "maxItems": 500,
                                     "type": "array",
                                     "items": {
                                       "type": "string",
@@ -63705,7 +63953,7 @@
                           }
                         },
                         "rules": {
-                          "description": "Rules a member or nonmember of the locations has to match at least one of. Defaults to none, which reaches every active member of the locations.",
+                          "description": "Rules a member or nonmember of the locations has to match at least one of, holding at most 5000 IDs together. Defaults to none, which reaches every active member of the locations.",
                           "maxItems": 20,
                           "type": "array",
                           "items": {
@@ -63716,7 +63964,6 @@
                                   "companyRefs": {
                                     "description": "IDs of the companies whose people match.",
                                     "minItems": 1,
-                                    "maxItems": 500,
                                     "type": "array",
                                     "items": {
                                       "type": "string",
@@ -63742,7 +63989,6 @@
                                   "eventRefs": {
                                     "description": "IDs of the events whose attendees match.",
                                     "minItems": 1,
-                                    "maxItems": 500,
                                     "type": "array",
                                     "items": {
                                       "type": "string",
@@ -63833,7 +64079,6 @@
                                   "userRefs": {
                                     "description": "IDs of the users who match, the user IDs of user customers.",
                                     "minItems": 1,
-                                    "maxItems": 500,
                                     "type": "array",
                                     "items": {
                                       "type": "string",
@@ -63852,7 +64097,6 @@
                                   "planRefs": {
                                     "description": "IDs of the plans whose holders match.",
                                     "minItems": 1,
-                                    "maxItems": 500,
                                     "type": "array",
                                     "items": {
                                       "type": "string",
@@ -63878,7 +64122,6 @@
                                   "tierRefs": {
                                     "description": "IDs of the resource tiers whose holders match.",
                                     "minItems": 1,
-                                    "maxItems": 500,
                                     "type": "array",
                                     "items": {
                                       "type": "string",
@@ -65308,7 +65551,14 @@
                       "format": "uuid",
                       "description": "ID of the coupon this promocode applies to."
                     },
+                    "endDate": {
+                      "description": "Date until which the promocode can be redeemed. Omit for a promocode that never ends.",
+                      "type": "string",
+                      "format": "date-time"
+                    },
                     "expiration": {
+                      "deprecated": true,
+                      "description": "Deprecated. Use endDate instead. Used as the end date when endDate is omitted.",
                       "type": "object",
                       "properties": {
                         "date": {
@@ -65322,8 +65572,7 @@
                       },
                       "required": [
                         "enabled"
-                      ],
-                      "description": "Promocode expiration settings."
+                      ]
                     },
                     "limitByFirstPurchase": {
                       "type": "boolean",
@@ -65348,12 +65597,16 @@
                         "value"
                       ],
                       "description": "Redemption limits for the promocode."
+                    },
+                    "startDate": {
+                      "description": "Date from which the promocode can be redeemed. Omit to make it redeemable right away. Must be before the end date.",
+                      "type": "string",
+                      "format": "date-time"
                     }
                   },
                   "required": [
                     "code",
                     "couponRef",
-                    "expiration",
                     "limitByFirstPurchase",
                     "limitedRedemption"
                   ],
@@ -66846,6 +67099,17 @@
                       "exclusiveMinimum": true,
                       "maximum": 9007199254740991,
                       "description": "Package price in major units."
+                    },
+                    "visibility": {
+                      "default": "members",
+                      "type": "string",
+                      "enum": [
+                        "public",
+                        "admins",
+                        "members",
+                        "networkMembers"
+                      ],
+                      "description": "Who can see and buy this package. public: everyone, including nonmembers and visitors who are not signed in. networkMembers: members of any location in the network. members: members of the package's location. admins: administrators only."
                     }
                   },
                   "required": [
@@ -66914,6 +67178,16 @@
                       "minimum": 0,
                       "exclusiveMinimum": true,
                       "maximum": 9007199254740991
+                    },
+                    "visibility": {
+                      "type": "string",
+                      "enum": [
+                        "public",
+                        "admins",
+                        "members",
+                        "networkMembers"
+                      ],
+                      "description": "Who can see and buy this package. public: everyone, including nonmembers and visitors who are not signed in. networkMembers: members of any location in the network. members: members of the package's location. admins: administrators only."
                     }
                   },
                   "description": "Package fields to update."
@@ -67028,6 +67302,12 @@
                       "type": "integer",
                       "minimum": 0,
                       "maximum": 9007199254740991
+                    },
+                    "deposit": {
+                      "default": 0,
+                      "description": "Security deposit in major units, charged once when the subscription starts and held until it ends.",
+                      "type": "number",
+                      "minimum": 0
                     },
                     "description": {
                       "default": "",
@@ -67482,6 +67762,11 @@
                       "type": "integer",
                       "minimum": 0,
                       "maximum": 9007199254740991
+                    },
+                    "deposit": {
+                      "description": "Security deposit in major units, charged once when the subscription starts and held until it ends.",
+                      "type": "number",
+                      "minimum": 0
                     },
                     "description": {
                       "description": "Description of the plan.",
@@ -68282,6 +68567,11 @@
                               "dayPasses": {
                                 "description": "Optional number of day passes bundled with the tier.",
                                 "type": "number"
+                              },
+                              "deposit": {
+                                "description": "Security deposit in major units, charged once when the subscription starts and held until it ends.",
+                                "type": "number",
+                                "minimum": 0
                               },
                               "description": {
                                 "description": "Marketing or internal description of the tier.",
@@ -69729,6 +70019,11 @@
                               "dayPasses": {
                                 "description": "Optional number of day passes bundled with the tier.",
                                 "type": "number"
+                              },
+                              "deposit": {
+                                "description": "Security deposit in major units, charged once when the subscription starts and held until it ends.",
+                                "type": "number",
+                                "minimum": 0
                               },
                               "description": {
                                 "description": "Marketing or internal description of the tier.",
@@ -71771,6 +72066,10 @@
                                 "description": "Day passes included per billing cycle.",
                                 "type": "number"
                               },
+                              "deposit": {
+                                "description": "Security deposit in major units, charged once when the subscription starts and held until it ends.",
+                                "type": "number"
+                              },
                               "discounts": {
                                 "deprecated": true,
                                 "description": "Synthetic discount percentages by product type.",
@@ -72219,6 +72518,10 @@
                             "description": "Day passes included per billing cycle.",
                             "type": "number"
                           },
+                          "deposit": {
+                            "description": "Security deposit in major units, charged once when the subscription starts and held until it ends.",
+                            "type": "number"
+                          },
                           "discounts": {
                             "deprecated": true,
                             "description": "Synthetic discount percentages by product type.",
@@ -72637,6 +72940,10 @@
                       "description": "Day passes included per billing cycle.",
                       "type": "number"
                     },
+                    "deposit": {
+                      "description": "Security deposit in major units, charged once when the subscription starts and held until it ends.",
+                      "type": "number"
+                    },
                     "discounts": {
                       "deprecated": true,
                       "description": "Synthetic discount percentages by product type.",
@@ -72952,6 +73259,10 @@
                     },
                     "dayPasses": {
                       "description": "Day passes included per billing cycle.",
+                      "type": "number"
+                    },
+                    "deposit": {
+                      "description": "Security deposit in major units, charged once when the subscription starts and held until it ends.",
                       "type": "number"
                     },
                     "discounts": {
