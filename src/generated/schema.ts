@@ -9839,9 +9839,34 @@ export interface components {
             timezoneId?: components["schemas"]["timezoneId"];
             title?: string;
         };
+        resourcePage: {
+            /**
+             * @description Preset name whose glyph the apps show next to the page name.
+             * @enum {string}
+             */
+            icon: "desks" | "dayPasses" | "hotDesks" | "dedicatedDesks" | "coworking" | "openSpace" | "flexDesks" | "loungeSeating" | "stations" | "studentDesks" | "equipment" | "monitors" | "audioEquipment" | "lockers" | "whiteboards" | "accessories" | "projectors" | "cameras" | "tools" | "laptops" | "printers" | "offices" | "privateOffices" | "suites" | "studioOffices" | "executiveOffices" | "parking" | "parkingSpaces" | "garages" | "rooms" | "meetingRooms" | "conferenceRooms" | "phoneBooths" | "studios" | "eventSpaces" | "halls" | "boardrooms" | "lounges" | "podcastStudios" | "trainingRooms" | "focusRooms" | "recordingStudios" | "wellnessRooms" | "terraces" | "huddleRooms" | "pods" | "kitchens" | "gameRooms";
+            /** @description Id of the page. A default page uses its slug. */
+            id: string;
+            /** @description Name of the page, one of the preset names the apps translate. */
+            name: {
+                /**
+                 * @description Pre-translated name of the page.
+                 * @enum {string}
+                 */
+                preset: "desks" | "dayPasses" | "hotDesks" | "dedicatedDesks" | "coworking" | "openSpace" | "flexDesks" | "loungeSeating" | "stations" | "studentDesks" | "equipment" | "monitors" | "audioEquipment" | "lockers" | "whiteboards" | "accessories" | "projectors" | "cameras" | "tools" | "laptops" | "printers" | "offices" | "privateOffices" | "suites" | "studioOffices" | "executiveOffices" | "parking" | "parkingSpaces" | "garages" | "rooms" | "meetingRooms" | "conferenceRooms" | "phoneBooths" | "studios" | "eventSpaces" | "halls" | "boardrooms" | "lounges" | "podcastStudios" | "trainingRooms" | "focusRooms" | "recordingStudios" | "wellnessRooms" | "terraces" | "huddleRooms" | "pods" | "kitchens" | "gameRooms";
+            };
+            /** @description Path segment of the page in the member app, after the location. */
+            slug: string;
+            /** @description Resource types whose resources the page lists. */
+            types: ("room" | "conferenceRoom" | "eventSpace" | "meetingRoom" | "phoneBooth" | "studio" | "dedicatedDesk" | "hotDesk" | "station" | "office" | "parkingLot" | "equipment")[];
+            /** @description Ways the page can show its resources. It opens with the first one. */
+            views: ("calendar" | "list")[];
+        };
         network: {
             /** Format: uuid */
             id?: string;
+            /** @description Resource pages of the network, in the order members see them. Each resource is on the page that lists its type. */
+            resourcePages?: components["schemas"]["resourcePage"][];
             title?: string;
         };
         getPackages: {
