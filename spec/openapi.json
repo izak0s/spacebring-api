@@ -2742,6 +2742,325 @@
         }
       }
     },
+    "/billing/deposits/v1": {
+      "get": {
+        "tags": [
+          "Billing"
+        ],
+        "summary": "Retrieve deposits",
+        "description": "Retrieve the security deposits of a customer, a location, or the whole network when neither customerRef nor locationRef is set. A deposit is charged together with the first invoice of a subscription, held while it lasts, and settled at move-out. An administrator limited to some locations needs locationRef. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>",
+        "operationId": "getDeposits",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "createDate[gte]",
+            "required": false,
+            "description": "Filter deposits created on or after this date (ISO 8601). Use with createDate[lte] for a range.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "createDate[lte]",
+            "required": false,
+            "description": "Filter deposits created on or before this date (ISO 8601). Use with createDate[gte] for a range.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "customerRef",
+            "required": false,
+            "description": "UUID of the customer (company or user) whose deposits to list. Combine with locationRef to list only one location's.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "description": "Maximum number of deposits per page. Defaults to 25 when omitted or invalid; values above 100 are capped at 100.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "in": "query",
+            "name": "locationRef",
+            "required": false,
+            "description": "UUID of the location whose deposits to list. Without customerRef or locationRef, lists the deposits of the whole network.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "nextPageToken",
+            "required": false,
+            "description": "Pagination token from nextPageToken in a previous response. Keep the same filters when fetching the next page.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "description": "Filter by deposit status: requested (asked for and not paid yet), held (paid and held), released (settled to the money balance) or void (its invoice was voided before it was paid). Comma-separated, one or more of: requested, held, released, void.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The id of the network. Required when using bearer token authentication",
+            "in": "header",
+            "name": "spacebring-network-id",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "BasicAuth": []
+          },
+          {
+            "OAuth2": [
+              "invoices.readonly",
+              "invoices"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/getDeposits"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/responseError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - User lacks permissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/responseError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found - Location not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/responseError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/billing/deposits/v1/{depositId}": {
+      "get": {
+        "tags": [
+          "Billing"
+        ],
+        "summary": "Retrieve a deposit",
+        "description": "Retrieve a security deposit. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>",
+        "operationId": "getDeposit",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "depositId",
+            "required": true,
+            "description": "The id of the deposit.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "description": "The id of the network. Required when using bearer token authentication",
+            "in": "header",
+            "name": "spacebring-network-id",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "BasicAuth": []
+          },
+          {
+            "OAuth2": [
+              "invoices.readonly",
+              "invoices"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/getDeposit"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/responseError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - User lacks permissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/responseError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found - Deposit not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/responseError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/billing/deposits/v1/{depositId}/settle": {
+      "post": {
+        "tags": [
+          "Billing"
+        ],
+        "summary": "Settle a deposit",
+        "description": "Settle a held deposit at move-out: everything it holds goes to the customer's money balance, and the deductions, if any, are charged on one invoice (one custom item each) that is issued and paid from that balance. A deduction's amount is what leaves the deposit, tax included, and together the deductions cannot be more than the deposit holds. Settling cannot be undone. <h3>OAuth</h3>Required scopes: <code>invoices</code>",
+        "operationId": "settleDeposit",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "depositId",
+            "required": true,
+            "description": "The id of the deposit.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "description": "The id of the network. Required when using bearer token authentication",
+            "in": "header",
+            "name": "spacebring-network-id",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/settleDeposit"
+        },
+        "security": [
+          {
+            "BasicAuth": []
+          },
+          {
+            "OAuth2": [
+              "invoices"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deposit": {
+                      "$ref": "#/components/schemas/deposit"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/responseError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - User lacks permissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/responseError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found - Deposit not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/responseError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/billing/credit_notes/v1": {
       "get": {
         "tags": [
@@ -6618,7 +6937,7 @@
           "Deliveries"
         ],
         "summary": "Create a delivery",
-        "description": "Record a delivery that arrived at a location for one of its customers, a person or a company. The delivery starts out <code>pending</code>, and the customer is notified about it and reminded to pick it up. To attach a photo, create a media upload first and pass its key as <code>media[0].key</code>. With bearer token authentication, the user must be an administrator who can manage deliveries in the location. <h3>OAuth</h3>Required scopes: <code>deliveries</code>",
+        "description": "Record a delivery that arrived at a location for one of its customers, a person or a company. The delivery starts out <code>pending</code>, and the customer is notified about it and, unless the location turned pickup reminders off, reminded to pick it up. To attach a photo, create a media upload first and pass its key as <code>media[0].key</code>. With bearer token authentication, the user must be an administrator who can manage deliveries in the location. <h3>OAuth</h3>Required scopes: <code>deliveries</code>",
         "operationId": "createDelivery",
         "parameters": [
           {
@@ -17946,8 +18265,8 @@
               "events": "Read and write events and tickets",
               "feed.readonly": "Read feed posts",
               "feed": "Read and write feed posts",
-              "invoices.readonly": "Read contracts, credit notes, discounts and invoices",
-              "invoices": "Read and write contract, credit notes, discounts and invoices",
+              "invoices.readonly": "Read contracts, credit notes, deposits, discounts and invoices",
+              "invoices": "Read and write contract, credit notes, deposits, discounts and invoices",
               "locations.readonly": "Read locations",
               "locations": "Read and write locations",
               "plans.readonly": "Read plans",
@@ -19427,6 +19746,14 @@
                       "type": "string",
                       "description": "ISO currency code."
                     },
+                    "depositAmount": {
+                      "description": "Deposit paid together with this invoice in major units, if it carries one.",
+                      "type": "number"
+                    },
+                    "depositAmountRemaining": {
+                      "description": "Part of the deposit still to be paid with this invoice in major units, if it carries one.",
+                      "type": "number"
+                    },
                     "postPaymentCreditNotesAmount": {
                       "type": "number",
                       "description": "Post-payment credit notes amount in major units."
@@ -19653,6 +19980,23 @@
                   "description": "ISO timestamp of when the invoice was deleted.",
                   "type": "string",
                   "format": "date-time"
+                },
+                "depositAmount": {
+                  "description": "Deposit paid together with this invoice in major units (from base or alt currency), if it carries one; amountDue and totalAmount leave it out.",
+                  "type": "number"
+                },
+                "depositAmountRemaining": {
+                  "description": "Part of the deposit still to be paid with this invoice, in major units of the invoice's currency. Present when the invoice carries a deposit; amountDue and amountRemaining cover only the invoice's own items.",
+                  "type": "number"
+                },
+                "depositReceiptPdfUrl": {
+                  "description": "URL to download the receipt PDF of the deposit paid together with this invoice (paid invoices that carry a deposit only).",
+                  "type": "string"
+                },
+                "depositRef": {
+                  "description": "ID of the deposit paid together with this invoice, if it carries one.",
+                  "type": "string",
+                  "format": "uuid"
                 },
                 "dueDate": {
                   "description": "Payment due date.",
@@ -20337,6 +20681,14 @@
                 "type": "string",
                 "description": "ISO currency code."
               },
+              "depositAmount": {
+                "description": "Deposit paid together with this invoice in major units, if it carries one.",
+                "type": "number"
+              },
+              "depositAmountRemaining": {
+                "description": "Part of the deposit still to be paid with this invoice in major units, if it carries one.",
+                "type": "number"
+              },
               "postPaymentCreditNotesAmount": {
                 "type": "number",
                 "description": "Post-payment credit notes amount in major units."
@@ -20563,6 +20915,23 @@
             "description": "ISO timestamp of when the invoice was deleted.",
             "type": "string",
             "format": "date-time"
+          },
+          "depositAmount": {
+            "description": "Deposit paid together with this invoice in major units (from base or alt currency), if it carries one; amountDue and totalAmount leave it out.",
+            "type": "number"
+          },
+          "depositAmountRemaining": {
+            "description": "Part of the deposit still to be paid with this invoice, in major units of the invoice's currency. Present when the invoice carries a deposit; amountDue and amountRemaining cover only the invoice's own items.",
+            "type": "number"
+          },
+          "depositReceiptPdfUrl": {
+            "description": "URL to download the receipt PDF of the deposit paid together with this invoice (paid invoices that carry a deposit only).",
+            "type": "string"
+          },
+          "depositRef": {
+            "description": "ID of the deposit paid together with this invoice, if it carries one.",
+            "type": "string",
+            "format": "uuid"
           },
           "dueDate": {
             "description": "Payment due date.",
@@ -21235,6 +21604,14 @@
                     "type": "string",
                     "description": "ISO currency code."
                   },
+                  "depositAmount": {
+                    "description": "Deposit paid together with this invoice in major units, if it carries one.",
+                    "type": "number"
+                  },
+                  "depositAmountRemaining": {
+                    "description": "Part of the deposit still to be paid with this invoice in major units, if it carries one.",
+                    "type": "number"
+                  },
                   "postPaymentCreditNotesAmount": {
                     "type": "number",
                     "description": "Post-payment credit notes amount in major units."
@@ -21461,6 +21838,23 @@
                 "description": "ISO timestamp of when the invoice was deleted.",
                 "type": "string",
                 "format": "date-time"
+              },
+              "depositAmount": {
+                "description": "Deposit paid together with this invoice in major units (from base or alt currency), if it carries one; amountDue and totalAmount leave it out.",
+                "type": "number"
+              },
+              "depositAmountRemaining": {
+                "description": "Part of the deposit still to be paid with this invoice, in major units of the invoice's currency. Present when the invoice carries a deposit; amountDue and amountRemaining cover only the invoice's own items.",
+                "type": "number"
+              },
+              "depositReceiptPdfUrl": {
+                "description": "URL to download the receipt PDF of the deposit paid together with this invoice (paid invoices that carry a deposit only).",
+                "type": "string"
+              },
+              "depositRef": {
+                "description": "ID of the deposit paid together with this invoice, if it carries one.",
+                "type": "string",
+                "format": "uuid"
               },
               "dueDate": {
                 "description": "Payment due date.",
@@ -23476,6 +23870,641 @@
         },
         "required": [
           "invoiceItems"
+        ],
+        "additionalProperties": false
+      },
+      "getDeposits": {
+        "type": "object",
+        "properties": {
+          "deposits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "baseAmounts": {
+                  "type": "object",
+                  "properties": {
+                    "currencyCode": {
+                      "type": "string",
+                      "description": "ISO currency code."
+                    },
+                    "heldAmount": {
+                      "type": "number",
+                      "description": "Part of the deposit still held in major units: 0 until it is paid."
+                    },
+                    "totalAmount": {
+                      "type": "number",
+                      "description": "Deposit total in major units."
+                    }
+                  },
+                  "required": [
+                    "currencyCode",
+                    "heldAmount",
+                    "totalAmount"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Amounts in the base currency."
+                },
+                "contractRef": {
+                  "description": "ID of the contract that asked for the deposit.",
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "createDate": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "ISO timestamp of deposit creation."
+                },
+                "currencyCode": {
+                  "type": "string",
+                  "description": "ISO currency code of the invoice."
+                },
+                "customer": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "description": "ID of the company or user."
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "company",
+                        "user"
+                      ],
+                      "description": "Whether the customer is a company or a user."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "type"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Customer who paid the deposit."
+                },
+                "deductionInvoiceRef": {
+                  "description": "ID of the invoice for what was deducted when the deposit was settled, if anything was.",
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "heldAmount": {
+                  "type": "number",
+                  "description": "Part of the deposit still held in major units, in the invoice's currency: 0 until it is paid."
+                },
+                "heldDate": {
+                  "description": "ISO timestamp of when the deposit was paid and became held.",
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "Unique identifier."
+                },
+                "invoiceRef": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "ID of the subscription's first invoice, paid together with the deposit."
+                },
+                "lines": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "baseAmounts": {
+                        "type": "object",
+                        "properties": {
+                          "totalAmount": {
+                            "type": "number",
+                            "description": "Deposit for the line in major units."
+                          },
+                          "unitAmount": {
+                            "type": "number",
+                            "description": "Deposit for one unit of the item in major units."
+                          }
+                        },
+                        "required": [
+                          "totalAmount",
+                          "unitAmount"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Amounts in the base currency."
+                      },
+                      "quantity": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991,
+                        "description": "Number of units the deposit covers."
+                      },
+                      "subscriptionItemRef": {
+                        "description": "ID of the subscription item the line covers.",
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "title": {
+                        "type": "string",
+                        "description": "Title of the item the line covers."
+                      },
+                      "totalAmount": {
+                        "type": "number",
+                        "description": "Deposit for the line in major units, in the invoice's currency."
+                      },
+                      "unitAmount": {
+                        "type": "number",
+                        "description": "Deposit for one unit of the item in major units, in the invoice's currency."
+                      }
+                    },
+                    "required": [
+                      "baseAmounts",
+                      "quantity",
+                      "title",
+                      "totalAmount",
+                      "unitAmount"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "description": "One line per subscription item that carries a deposit."
+                },
+                "locationRef": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "ID of the location."
+                },
+                "releasedDate": {
+                  "description": "ISO timestamp of when the deposit was released to the money balance.",
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "requested",
+                    "held",
+                    "released",
+                    "void"
+                  ],
+                  "description": "requested (asked for and not paid yet), held (paid and held), released (moved to the money balance) or void (its invoice was voided before it was paid)."
+                },
+                "subscriptionRef": {
+                  "description": "ID of the subscription the deposit belongs to.",
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Deposit number shown to the customer."
+                },
+                "totalAmount": {
+                  "type": "number",
+                  "description": "Deposit total in major units, in the invoice's currency."
+                },
+                "voidDate": {
+                  "description": "ISO timestamp of when the deposit was voided.",
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "baseAmounts",
+                "createDate",
+                "currencyCode",
+                "customer",
+                "heldAmount",
+                "id",
+                "invoiceRef",
+                "lines",
+                "locationRef",
+                "status",
+                "title",
+                "totalAmount"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Deposits, newest first."
+          },
+          "nextPageToken": {
+            "description": "Token for the next page, when there is one.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "deposits"
+        ],
+        "additionalProperties": false
+      },
+      "getDeposit": {
+        "type": "object",
+        "properties": {
+          "deposit": {
+            "type": "object",
+            "properties": {
+              "baseAmounts": {
+                "type": "object",
+                "properties": {
+                  "currencyCode": {
+                    "type": "string",
+                    "description": "ISO currency code."
+                  },
+                  "heldAmount": {
+                    "type": "number",
+                    "description": "Part of the deposit still held in major units: 0 until it is paid."
+                  },
+                  "totalAmount": {
+                    "type": "number",
+                    "description": "Deposit total in major units."
+                  }
+                },
+                "required": [
+                  "currencyCode",
+                  "heldAmount",
+                  "totalAmount"
+                ],
+                "additionalProperties": false,
+                "description": "Amounts in the base currency."
+              },
+              "contractRef": {
+                "description": "ID of the contract that asked for the deposit.",
+                "type": "string",
+                "format": "uuid"
+              },
+              "createDate": {
+                "type": "string",
+                "format": "date-time",
+                "description": "ISO timestamp of deposit creation."
+              },
+              "currencyCode": {
+                "type": "string",
+                "description": "ISO currency code of the invoice."
+              },
+              "customer": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "ID of the company or user."
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "company",
+                      "user"
+                    ],
+                    "description": "Whether the customer is a company or a user."
+                  }
+                },
+                "required": [
+                  "id",
+                  "type"
+                ],
+                "additionalProperties": false,
+                "description": "Customer who paid the deposit."
+              },
+              "deductionInvoiceRef": {
+                "description": "ID of the invoice for what was deducted when the deposit was settled, if anything was.",
+                "type": "string",
+                "format": "uuid"
+              },
+              "heldAmount": {
+                "type": "number",
+                "description": "Part of the deposit still held in major units, in the invoice's currency: 0 until it is paid."
+              },
+              "heldDate": {
+                "description": "ISO timestamp of when the deposit was paid and became held.",
+                "type": "string",
+                "format": "date-time"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "Unique identifier."
+              },
+              "invoiceRef": {
+                "type": "string",
+                "format": "uuid",
+                "description": "ID of the subscription's first invoice, paid together with the deposit."
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "baseAmounts": {
+                      "type": "object",
+                      "properties": {
+                        "totalAmount": {
+                          "type": "number",
+                          "description": "Deposit for the line in major units."
+                        },
+                        "unitAmount": {
+                          "type": "number",
+                          "description": "Deposit for one unit of the item in major units."
+                        }
+                      },
+                      "required": [
+                        "totalAmount",
+                        "unitAmount"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Amounts in the base currency."
+                    },
+                    "quantity": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "Number of units the deposit covers."
+                    },
+                    "subscriptionItemRef": {
+                      "description": "ID of the subscription item the line covers.",
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Title of the item the line covers."
+                    },
+                    "totalAmount": {
+                      "type": "number",
+                      "description": "Deposit for the line in major units, in the invoice's currency."
+                    },
+                    "unitAmount": {
+                      "type": "number",
+                      "description": "Deposit for one unit of the item in major units, in the invoice's currency."
+                    }
+                  },
+                  "required": [
+                    "baseAmounts",
+                    "quantity",
+                    "title",
+                    "totalAmount",
+                    "unitAmount"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "One line per subscription item that carries a deposit."
+              },
+              "locationRef": {
+                "type": "string",
+                "format": "uuid",
+                "description": "ID of the location."
+              },
+              "releasedDate": {
+                "description": "ISO timestamp of when the deposit was released to the money balance.",
+                "type": "string",
+                "format": "date-time"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "requested",
+                  "held",
+                  "released",
+                  "void"
+                ],
+                "description": "requested (asked for and not paid yet), held (paid and held), released (moved to the money balance) or void (its invoice was voided before it was paid)."
+              },
+              "subscriptionRef": {
+                "description": "ID of the subscription the deposit belongs to.",
+                "type": "string",
+                "format": "uuid"
+              },
+              "title": {
+                "type": "string",
+                "description": "Deposit number shown to the customer."
+              },
+              "totalAmount": {
+                "type": "number",
+                "description": "Deposit total in major units, in the invoice's currency."
+              },
+              "voidDate": {
+                "description": "ISO timestamp of when the deposit was voided.",
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "baseAmounts",
+              "createDate",
+              "currencyCode",
+              "customer",
+              "heldAmount",
+              "id",
+              "invoiceRef",
+              "lines",
+              "locationRef",
+              "status",
+              "title",
+              "totalAmount"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "deposit"
+        ],
+        "additionalProperties": false
+      },
+      "deposit": {
+        "type": "object",
+        "properties": {
+          "baseAmounts": {
+            "type": "object",
+            "properties": {
+              "currencyCode": {
+                "type": "string",
+                "description": "ISO currency code."
+              },
+              "heldAmount": {
+                "type": "number",
+                "description": "Part of the deposit still held in major units: 0 until it is paid."
+              },
+              "totalAmount": {
+                "type": "number",
+                "description": "Deposit total in major units."
+              }
+            },
+            "required": [
+              "currencyCode",
+              "heldAmount",
+              "totalAmount"
+            ],
+            "additionalProperties": false,
+            "description": "Amounts in the base currency."
+          },
+          "contractRef": {
+            "description": "ID of the contract that asked for the deposit.",
+            "type": "string",
+            "format": "uuid"
+          },
+          "createDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "ISO timestamp of deposit creation."
+          },
+          "currencyCode": {
+            "type": "string",
+            "description": "ISO currency code of the invoice."
+          },
+          "customer": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "ID of the company or user."
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "company",
+                  "user"
+                ],
+                "description": "Whether the customer is a company or a user."
+              }
+            },
+            "required": [
+              "id",
+              "type"
+            ],
+            "additionalProperties": false,
+            "description": "Customer who paid the deposit."
+          },
+          "deductionInvoiceRef": {
+            "description": "ID of the invoice for what was deducted when the deposit was settled, if anything was.",
+            "type": "string",
+            "format": "uuid"
+          },
+          "heldAmount": {
+            "type": "number",
+            "description": "Part of the deposit still held in major units, in the invoice's currency: 0 until it is paid."
+          },
+          "heldDate": {
+            "description": "ISO timestamp of when the deposit was paid and became held.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier."
+          },
+          "invoiceRef": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID of the subscription's first invoice, paid together with the deposit."
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "baseAmounts": {
+                  "type": "object",
+                  "properties": {
+                    "totalAmount": {
+                      "type": "number",
+                      "description": "Deposit for the line in major units."
+                    },
+                    "unitAmount": {
+                      "type": "number",
+                      "description": "Deposit for one unit of the item in major units."
+                    }
+                  },
+                  "required": [
+                    "totalAmount",
+                    "unitAmount"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Amounts in the base currency."
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "Number of units the deposit covers."
+                },
+                "subscriptionItemRef": {
+                  "description": "ID of the subscription item the line covers.",
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Title of the item the line covers."
+                },
+                "totalAmount": {
+                  "type": "number",
+                  "description": "Deposit for the line in major units, in the invoice's currency."
+                },
+                "unitAmount": {
+                  "type": "number",
+                  "description": "Deposit for one unit of the item in major units, in the invoice's currency."
+                }
+              },
+              "required": [
+                "baseAmounts",
+                "quantity",
+                "title",
+                "totalAmount",
+                "unitAmount"
+              ],
+              "additionalProperties": false
+            },
+            "description": "One line per subscription item that carries a deposit."
+          },
+          "locationRef": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID of the location."
+          },
+          "releasedDate": {
+            "description": "ISO timestamp of when the deposit was released to the money balance.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "requested",
+              "held",
+              "released",
+              "void"
+            ],
+            "description": "requested (asked for and not paid yet), held (paid and held), released (moved to the money balance) or void (its invoice was voided before it was paid)."
+          },
+          "subscriptionRef": {
+            "description": "ID of the subscription the deposit belongs to.",
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "description": "Deposit number shown to the customer."
+          },
+          "totalAmount": {
+            "type": "number",
+            "description": "Deposit total in major units, in the invoice's currency."
+          },
+          "voidDate": {
+            "description": "ISO timestamp of when the deposit was voided.",
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "baseAmounts",
+          "createDate",
+          "currencyCode",
+          "customer",
+          "heldAmount",
+          "id",
+          "invoiceRef",
+          "lines",
+          "locationRef",
+          "status",
+          "title",
+          "totalAmount"
         ],
         "additionalProperties": false
       },
@@ -63539,6 +64568,58 @@
         },
         "required": true
       },
+      "settleDeposit": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "deductions": {
+                  "default": [],
+                  "description": "What to charge before the rest goes back: one invoice item each, on one invoice paid from the money balance. Together they can't be more than the deposit holds.",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "amount": {
+                        "type": "number",
+                        "minimum": 0,
+                        "exclusiveMinimum": true,
+                        "description": "Amount to take from the deposit in major units of the location's currency, tax included: billing works out the tax inside it."
+                      },
+                      "note": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "What is charged, used as the title of the invoice item."
+                      },
+                      "tax": {
+                        "description": "The tax of the invoice item. Without it the location's tax rate applies.",
+                        "type": "object",
+                        "properties": {
+                          "rate": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 100,
+                            "description": "Tax rate in percent. 0 takes no tax."
+                          }
+                        },
+                        "required": [
+                          "rate"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "amount",
+                      "note"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "required": false
+      },
       "createCreditNote": {
         "content": {
           "application/json": {
@@ -71153,7 +72234,7 @@
                       "maximum": 9007199254740991
                     },
                     "recurrence": {
-                      "description": "RRULE lines that make the booking repeat, e.g. `RRULE:FREQ=WEEKLY;COUNT=10`. The DTSTART line is derived from startDate. Only a free booking can repeat.",
+                      "description": "RRULE lines that make the booking repeat, e.g. `RRULE:FREQ=WEEKLY;COUNT=10`. The DTSTART line is derived from startDate. A paid booking can repeat only with a method that can be charged while nobody is at checkout: credits, day passes, an invoice, a saved card, or `external`. Nothing is charged when the booking is created: each occurrence is charged once it can no longer be canceled for free. With `external`, each occurrence gets an external payment of its own, with the status the method was sent with. With `pending`, the booking stays tentative, and each occurrence is confirmed once its payment is marked as paid.",
                       "type": "array",
                       "items": {
                         "type": "string"

@@ -79,6 +79,7 @@ export function createBenefits(client: Client<paths>, defaults: SpacebringDefaul
 
 // billing.ts
 export type CreditNote = NonNullable<components["schemas"]["creditNote"]>;
+export type Deposit = NonNullable<components["schemas"]["deposit"]>;
 export type Invoice = NonNullable<components["schemas"]["invoice"]>;
 export type InvoiceItem = NonNullable<components["schemas"]["invoiceItem"]>;
 export type Payment = NonNullable<components["schemas"]["invoicePayment"]>;
@@ -87,6 +88,15 @@ export interface GetCreditNotesQuery {
   "createDate[gte]"?: string;
   "createDate[lte]"?: string;
   invoiceRef?: string;
+  limit?: number;
+  locationRef?: string;
+  nextPageToken?: string;
+  status?: string;
+}
+export interface GetDepositsQuery {
+  "createDate[gte]"?: string;
+  "createDate[lte]"?: string;
+  customerRef?: string;
   limit?: number;
   locationRef?: string;
   nextPageToken?: string;
@@ -134,6 +144,7 @@ export type CreateInvoiceItemBody = NonNullable<NonNullable<operations["createIn
 export type IssueInvoiceBody = NonNullable<NonNullable<operations["issueInvoice"]["requestBody"]>["content"]["application/json"]["skipAutoCharge"]>;
 export type PayInvoiceBody = NonNullable<operations["payInvoice"]["requestBody"]>["content"]["application/json"];
 export type PreviewCreditNoteBody = NonNullable<NonNullable<operations["previewCreditNote"]["requestBody"]>["content"]["application/json"]["creditNote"]>;
+export type SettleDepositBody = NonNullable<NonNullable<operations["settleDeposit"]["requestBody"]>["content"]["application/json"]["deductions"]>;
 export type UpdateCreditNoteBody = NonNullable<NonNullable<operations["updateCreditNote"]["requestBody"]>["content"]["application/json"]["creditNote"]>;
 export type UpdateInvoiceBody = NonNullable<NonNullable<operations["updateInvoice"]["requestBody"]>["content"]["application/json"]["invoice"]>;
 export type UpdateInvoiceItemBody = NonNullable<NonNullable<operations["updateInvoiceItem"]["requestBody"]>["content"]["application/json"]["invoiceItem"]>;
@@ -147,6 +158,12 @@ export function createBilling(client: Client<paths>, defaults: SpacebringDefault
       async update(id: string, creditNote: UpdateCreditNoteBody, options?: SpacebringRequestOptions): Promise<undefined>
       async preview(creditNote: PreviewCreditNoteBody, options?: SpacebringRequestOptions): Promise<CreditNote>
       async void(id: string, options?: SpacebringRequestOptions): Promise<CreditNote>
+    },
+    deposits: {
+      async list(query?: GetDepositsQuery, options?: SpacebringRequestOptions): Promise<{ deposits: Deposit[]; nextPageToken?: string }>
+      iterate(query?: Omit<GetDepositsQuery, "nextPageToken">, options?: SpacebringRequestOptions): AsyncGenerator<Deposit, void, undefined>
+      async get(depositId: string, options?: SpacebringRequestOptions): Promise<Deposit>
+      async settle(depositId: string, deductions?: SettleDepositBody, options?: SpacebringRequestOptions): Promise<Deposit>
     },
     invoices: {
       async list(query?: GetInvoicesQuery, options?: SpacebringRequestOptions): Promise<{ invoices: Invoice[]; nextPageToken?: string; searchQueryNext?: string }>
