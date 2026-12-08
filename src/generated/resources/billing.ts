@@ -7,6 +7,9 @@ import type { components, operations, paths } from "../schema.js";
 /** A CreditNote entity as returned by the Spacebring API. */
 export type CreditNote = NonNullable<components["schemas"]["creditNote"]>;
 
+/** A Deposit entity as returned by the Spacebring API. */
+export type Deposit = NonNullable<components["schemas"]["deposit"]>;
+
 /** A Invoice entity as returned by the Spacebring API. */
 export type Invoice = NonNullable<components["schemas"]["invoice"]>;
 
@@ -34,6 +37,24 @@ export interface GetCreditNotesQuery {
   /** Pagination token from nextPageToken in a previous response. Keep the same filters when fetching the next page. */
   nextPageToken?: string;
   /** Filter by credit note status: issued (in effect) or voided (cancelled and no longer valid). Comma-separated, one or more of: issued, voided. */
+  status?: string;
+}
+
+/** Query parameters for `sb.billing.deposits.list()`. */
+export interface GetDepositsQuery {
+  /** Filter deposits created on or after this date (ISO 8601). Use with createDate[lte] for a range. */
+  "createDate[gte]"?: string;
+  /** Filter deposits created on or before this date (ISO 8601). Use with createDate[gte] for a range. */
+  "createDate[lte]"?: string;
+  /** UUID of the customer (company or user) whose deposits to list. Combine with locationRef to list only one location's. */
+  customerRef?: string;
+  /** Maximum number of deposits per page. Defaults to 25 when omitted or invalid; values above 100 are capped at 100. */
+  limit?: number;
+  /** UUID of the location whose deposits to list. Without customerRef or locationRef, lists the deposits of the whole network. */
+  locationRef?: string;
+  /** Pagination token from nextPageToken in a previous response. Keep the same filters when fetching the next page. */
+  nextPageToken?: string;
+  /** Filter by deposit status: requested (asked for and not paid yet), held (paid and held), released (settled to the money balance) or void (its invoice was voided before it was paid). Comma-separated, one or more of: requested, held, released, void. */
   status?: string;
 }
 
@@ -127,6 +148,9 @@ export type PayInvoiceBody = NonNullable<operations["payInvoice"]["requestBody"]
 /** Request body for `sb.billing.creditNotes.preview()`. */
 export type PreviewCreditNoteBody = NonNullable<NonNullable<operations["previewCreditNote"]["requestBody"]>["content"]["application/json"]["creditNote"]>;
 
+/** Request body for `sb.billing.deposits.settle()`. */
+export type SettleDepositBody = NonNullable<NonNullable<operations["settleDeposit"]["requestBody"]>["content"]["application/json"]["deductions"]>;
+
 /** Request body for `sb.billing.creditNotes.update()`. */
 export type UpdateCreditNoteBody = NonNullable<NonNullable<operations["updateCreditNote"]["requestBody"]>["content"]["application/json"]["creditNote"]>;
 
@@ -206,6 +230,51 @@ export function createBilling(client: Client<paths>, defaults: SpacebringDefault
        */
       async void(id: string, options?: SpacebringRequestOptions): Promise<CreditNote> {
         return unwrapProp(await client.PUT("/billing/credit_notes/v1/{id}/void", { params: { path: { id } }, signal: options?.signal }), "creditNote", "PUT /billing/credit_notes/v1/{id}/void");
+      },
+    },
+    deposits: {
+      /**
+       * Retrieve deposits
+       *
+       * Retrieve the security deposits of a customer, a location, or the whole network when neither customerRef nor locationRef is set. A deposit is charged together with the first invoice of a subscription, held while it lasts, and settled at move-out. An administrator limited to some locations needs locationRef.
+       */
+      async list(query?: GetDepositsQuery, options?: SpacebringRequestOptions): Promise<{ deposits: Deposit[]; nextPageToken?: string }> {
+        return unwrap(await client.GET("/billing/deposits/v1", { params: { query }, signal: options?.signal }), "GET /billing/deposits/v1");
+      },
+      /**
+       * Retrieve deposits — iterates every item across all pages.
+       *
+       * Retrieve the security deposits of a customer, a location, or the whole network when neither customerRef nor locationRef is set. A deposit is charged together with the first invoice of a subscription, held while it lasts, and settled at move-out. An administrator limited to some locations needs locationRef.
+       */
+      iterate(query?: Omit<GetDepositsQuery, "nextPageToken">, options?: SpacebringRequestOptions): AsyncGenerator<Deposit, void, undefined> {
+        return paginate(
+          async (nextPageToken: string | undefined) =>
+            unwrap(await client.GET("/billing/deposits/v1", { params: { query: { ...query, nextPageToken } }, signal: options?.signal }), "GET /billing/deposits/v1"),
+          "deposits",
+        );
+      },
+      /**
+       * Retrieve a deposit
+       *
+       * Retrieve a security deposit.
+       *
+       * @param depositId The id of the deposit.
+       * @param options Request options (abort signal).
+       */
+      async get(depositId: string, options?: SpacebringRequestOptions): Promise<Deposit> {
+        return unwrapProp(await client.GET("/billing/deposits/v1/{depositId}", { params: { path: { depositId } }, signal: options?.signal }), "deposit", "GET /billing/deposits/v1/{depositId}");
+      },
+      /**
+       * Settle a deposit
+       *
+       * Settle a held deposit at move-out: everything it holds goes to the customer's money balance, and the deductions, if any, are charged on one invoice (one custom item each) that is issued and paid from that balance. A deduction's amount is what leaves the deposit, tax included, and together the deductions cannot be more than the deposit holds. Settling cannot be undone.
+       *
+       * @param depositId The id of the deposit.
+       * @param deductions The `deductions` payload.
+       * @param options Request options (abort signal).
+       */
+      async settle(depositId: string, deductions?: SettleDepositBody, options?: SpacebringRequestOptions): Promise<Deposit> {
+        return unwrapProp(await client.POST("/billing/deposits/v1/{depositId}/settle", { params: { path: { depositId } }, body: deductions === undefined ? undefined : { deductions }, signal: options?.signal }), "deposit", "POST /billing/deposits/v1/{depositId}/settle");
       },
     },
     invoices: {

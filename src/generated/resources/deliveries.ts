@@ -75,7 +75,7 @@ export function createDeliveries(client: Client<paths>, defaults: SpacebringDefa
     /**
      * Create a delivery
      *
-     * Record a delivery that arrived at a location for one of its customers, a person or a company. The delivery starts out `pending`, and the customer is notified about it and reminded to pick it up. To attach a photo, create a media upload first and pass its key as `media[0].key`. With bearer token authentication, the user must be an administrator who can manage deliveries in the location.
+     * Record a delivery that arrived at a location for one of its customers, a person or a company. The delivery starts out `pending`, and the customer is notified about it and, unless the location turned pickup reminders off, reminded to pick it up. To attach a photo, create a media upload first and pass its key as `media[0].key`. With bearer token authentication, the user must be an administrator who can manage deliveries in the location.
      */
     async create(delivery: CreateDeliveryBody, options?: SpacebringRequestOptions): Promise<Delivery> {
       return unwrapProp(await client.POST("/deliveries/v1", { body: { delivery }, signal: options?.signal }), "delivery", "POST /deliveries/v1");
