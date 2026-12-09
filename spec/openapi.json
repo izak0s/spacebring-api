@@ -35737,6 +35737,7 @@
                       "resource": {
                         "description": "Resource the assignment belongs to. Present when assignments are listed on their own.",
                         "type": "object",
+                        "additionalProperties": false,
                         "properties": {
                           "id": {
                             "type": "string",
@@ -35766,8 +35767,7 @@
                           "locationRef",
                           "title",
                           "type"
-                        ],
-                        "additionalProperties": false
+                        ]
                       },
                       "resourceRef": {
                         "type": "string",
@@ -37761,6 +37761,7 @@
                     "resource": {
                       "description": "Resource the assignment belongs to. Present when assignments are listed on their own.",
                       "type": "object",
+                      "additionalProperties": false,
                       "properties": {
                         "id": {
                           "type": "string",
@@ -37790,8 +37791,7 @@
                         "locationRef",
                         "title",
                         "type"
-                      ],
-                      "additionalProperties": false
+                      ]
                     },
                     "resourceRef": {
                       "type": "string",
@@ -39774,6 +39774,7 @@
                 "resource": {
                   "description": "Resource the assignment belongs to. Present when assignments are listed on their own.",
                   "type": "object",
+                  "additionalProperties": false,
                   "properties": {
                     "id": {
                       "type": "string",
@@ -39803,8 +39804,7 @@
                     "locationRef",
                     "title",
                     "type"
-                  ],
-                  "additionalProperties": false
+                  ]
                 },
                 "resourceRef": {
                   "type": "string",
@@ -40036,6 +40036,7 @@
               "resource": {
                 "description": "Resource the assignment belongs to. Present when assignments are listed on their own.",
                 "type": "object",
+                "additionalProperties": false,
                 "properties": {
                   "id": {
                     "type": "string",
@@ -40065,8 +40066,7 @@
                   "locationRef",
                   "title",
                   "type"
-                ],
-                "additionalProperties": false
+                ]
               },
               "resourceRef": {
                 "type": "string",
@@ -40289,6 +40289,7 @@
               "resource": {
                 "description": "Resource the assignment belongs to. Present when assignments are listed on their own.",
                 "type": "object",
+                "additionalProperties": false,
                 "properties": {
                   "id": {
                     "type": "string",
@@ -40318,8 +40319,7 @@
                   "locationRef",
                   "title",
                   "type"
-                ],
-                "additionalProperties": false
+                ]
               },
               "resourceRef": {
                 "type": "string",
