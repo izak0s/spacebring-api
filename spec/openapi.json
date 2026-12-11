@@ -40774,6 +40774,62 @@
                   ],
                   "additionalProperties": false
                 },
+                "customPrice": {
+                  "type": "object",
+                  "properties": {
+                    "credits": {
+                      "description": "Set for a booking paid with credits.",
+                      "type": "object",
+                      "properties": {
+                        "amount": {
+                          "type": "number",
+                          "description": "Credits charged for the whole booking, for all its seats and its whole duration."
+                        }
+                      },
+                      "required": [
+                        "amount"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "dayPasses": {
+                      "description": "Set for a booking paid with day passes.",
+                      "type": "object",
+                      "properties": {
+                        "amount": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "description": "Day passes charged for the whole booking, for all its seats and its whole duration."
+                        }
+                      },
+                      "required": [
+                        "amount"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "money": {
+                      "description": "Set for a booking paid by card, externally or by invoice.",
+                      "type": "object",
+                      "properties": {
+                        "amount": {
+                          "type": "number",
+                          "description": "Price of the whole booking, for all its seats and its whole duration."
+                        },
+                        "currencyCode": {
+                          "type": "string",
+                          "description": "Currency of the amount: the currency of the booked resource's location."
+                        }
+                      },
+                      "required": [
+                        "amount",
+                        "currencyCode"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Price an administrator set for the booking in place of the price the resource's rates give it, in the unit its payment method charges. Omitted when the booking is priced by the resource or the caller has no access."
+                },
                 "deleteDate": {
                   "description": "ISO timestamp when the booking was cancelled.",
                   "type": "string",
@@ -43084,6 +43140,62 @@
                   "id"
                 ],
                 "additionalProperties": false
+              },
+              "customPrice": {
+                "type": "object",
+                "properties": {
+                  "credits": {
+                    "description": "Set for a booking paid with credits.",
+                    "type": "object",
+                    "properties": {
+                      "amount": {
+                        "type": "number",
+                        "description": "Credits charged for the whole booking, for all its seats and its whole duration."
+                      }
+                    },
+                    "required": [
+                      "amount"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "dayPasses": {
+                    "description": "Set for a booking paid with day passes.",
+                    "type": "object",
+                    "properties": {
+                      "amount": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991,
+                        "description": "Day passes charged for the whole booking, for all its seats and its whole duration."
+                      }
+                    },
+                    "required": [
+                      "amount"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "money": {
+                    "description": "Set for a booking paid by card, externally or by invoice.",
+                    "type": "object",
+                    "properties": {
+                      "amount": {
+                        "type": "number",
+                        "description": "Price of the whole booking, for all its seats and its whole duration."
+                      },
+                      "currencyCode": {
+                        "type": "string",
+                        "description": "Currency of the amount: the currency of the booked resource's location."
+                      }
+                    },
+                    "required": [
+                      "amount",
+                      "currencyCode"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Price an administrator set for the booking in place of the price the resource's rates give it, in the unit its payment method charges. Omitted when the booking is priced by the resource or the caller has no access."
               },
               "deleteDate": {
                 "description": "ISO timestamp when the booking was cancelled.",
@@ -72203,6 +72315,63 @@
                         ]
                       }
                     },
+                    "customPrice": {
+                      "type": "object",
+                      "properties": {
+                        "credits": {
+                          "description": "Price of a booking paid with credits.",
+                          "type": "object",
+                          "properties": {
+                            "amount": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "description": "Credits for the whole booking, for all its seats and its whole duration."
+                            }
+                          },
+                          "required": [
+                            "amount"
+                          ]
+                        },
+                        "dayPasses": {
+                          "description": "Price of a booking paid with day passes.",
+                          "type": "object",
+                          "properties": {
+                            "amount": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 9007199254740991,
+                              "description": "Day passes for the whole booking, for all its seats and its whole duration."
+                            }
+                          },
+                          "required": [
+                            "amount"
+                          ]
+                        },
+                        "money": {
+                          "description": "Price of a booking paid by card, externally or by invoice.",
+                          "type": "object",
+                          "properties": {
+                            "amount": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "description": "Price of the whole booking, for all its seats and its whole duration: before tax when the location adds tax to its prices, or with tax included when its prices include it."
+                            },
+                            "currencyCode": {
+                              "type": "string",
+                              "description": "Currency of the amount, which must be the currency of the booked resource's location."
+                            }
+                          },
+                          "required": [
+                            "amount",
+                            "currencyCode"
+                          ]
+                        }
+                      },
+                      "description": "Price agreed for the booking, which replaces the price the resource's rates give it. No discount applies to it. Set it in the unit the booking is paid with: money for a card, an external payment or an invoice, credits or dayPasses for those balances. Only admins and API keys can set it, on a booking that doesn't repeat and has no products. Once it is set, only admins can change the booking's time, quantity or resource, and those changes keep the price."
+                    },
                     "endDate": {
                       "type": "string",
                       "format": "date-time",
@@ -72365,6 +72534,11 @@
             "schema": {
               "type": "object",
               "properties": {
+                "autoRefund": {
+                  "default": true,
+                  "description": "Whether to refund the difference when booking.customPrice lowers the price of a booking that was already paid. Ignored for any other change.",
+                  "type": "boolean"
+                },
                 "booking": {
                   "type": "object",
                   "properties": {
@@ -72391,6 +72565,63 @@
                         "required": [
                           "user"
                         ]
+                      }
+                    },
+                    "customPrice": {
+                      "description": "Price agreed for the booking, which replaces the price the resource's rates give it and every discount, in the unit the booking is paid with: money for a card, an external payment or an invoice, credits or dayPasses for those balances. Only admins and API keys can set it, on a booking that doesn't repeat and has no products. The difference from what the booking was charged is settled with its payment method: a pending external payment, an invoice item not yet issued or a charge scheduled for later takes the new price, a higher price is charged as a separate transaction (to the saved card for a card booking, from the balance for credits and day passes) or invoice item, and a lower one is refunded unless autoRefund is false. The price can't change while a card payment is pending or for a booking paid with Tap to Pay, and a lower price can't be set once the booking's invoice is issued: issue a credit note for the difference instead. Once it is set, only admins can change the booking's time, quantity or resource, and those changes keep the price.",
+                      "type": "object",
+                      "properties": {
+                        "credits": {
+                          "description": "Price of a booking paid with credits.",
+                          "type": "object",
+                          "properties": {
+                            "amount": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "description": "Credits for the whole booking, for all its seats and its whole duration."
+                            }
+                          },
+                          "required": [
+                            "amount"
+                          ]
+                        },
+                        "dayPasses": {
+                          "description": "Price of a booking paid with day passes.",
+                          "type": "object",
+                          "properties": {
+                            "amount": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 9007199254740991,
+                              "description": "Day passes for the whole booking, for all its seats and its whole duration."
+                            }
+                          },
+                          "required": [
+                            "amount"
+                          ]
+                        },
+                        "money": {
+                          "description": "Price of a booking paid by card, externally or by invoice.",
+                          "type": "object",
+                          "properties": {
+                            "amount": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "description": "Price of the whole booking, for all its seats and its whole duration: before tax when the location adds tax to its prices, or with tax included when its prices include it."
+                            },
+                            "currencyCode": {
+                              "type": "string",
+                              "description": "Currency of the amount, which must be the currency of the booked resource's location."
+                            }
+                          },
+                          "required": [
+                            "amount",
+                            "currencyCode"
+                          ]
+                        }
                       }
                     },
                     "endDate": {

@@ -13394,6 +13394,26 @@ export interface components {
                         surname?: string | null;
                     };
                 };
+                /** @description Price an administrator set for the booking in place of the price the resource's rates give it, in the unit its payment method charges. Omitted when the booking is priced by the resource or the caller has no access. */
+                customPrice?: {
+                    /** @description Set for a booking paid with credits. */
+                    credits?: {
+                        /** @description Credits charged for the whole booking, for all its seats and its whole duration. */
+                        amount: number;
+                    };
+                    /** @description Set for a booking paid with day passes. */
+                    dayPasses?: {
+                        /** @description Day passes charged for the whole booking, for all its seats and its whole duration. */
+                        amount: number;
+                    };
+                    /** @description Set for a booking paid by card, externally or by invoice. */
+                    money?: {
+                        /** @description Price of the whole booking, for all its seats and its whole duration. */
+                        amount: number;
+                        /** @description Currency of the amount: the currency of the booked resource's location. */
+                        currencyCode: string;
+                    };
+                };
                 /**
                  * Format: date-time
                  * @description ISO timestamp when the booking was cancelled.
@@ -14500,6 +14520,26 @@ export interface components {
                         photoUrl?: string | null;
                         /** @description Last name of the user. */
                         surname?: string | null;
+                    };
+                };
+                /** @description Price an administrator set for the booking in place of the price the resource's rates give it, in the unit its payment method charges. Omitted when the booking is priced by the resource or the caller has no access. */
+                customPrice?: {
+                    /** @description Set for a booking paid with credits. */
+                    credits?: {
+                        /** @description Credits charged for the whole booking, for all its seats and its whole duration. */
+                        amount: number;
+                    };
+                    /** @description Set for a booking paid with day passes. */
+                    dayPasses?: {
+                        /** @description Day passes charged for the whole booking, for all its seats and its whole duration. */
+                        amount: number;
+                    };
+                    /** @description Set for a booking paid by card, externally or by invoice. */
+                    money?: {
+                        /** @description Price of the whole booking, for all its seats and its whole duration. */
+                        amount: number;
+                        /** @description Currency of the amount: the currency of the booked resource's location. */
+                        currencyCode: string;
                     };
                 };
                 /**
@@ -28281,6 +28321,26 @@ export interface components {
                             /** @description Value of the field: text for a text field, a number for a number field, true or false for a checkbox, one of the options for a select field, and a list of options for a multiSelect field. */
                             value: string | number | boolean | string[];
                         }[];
+                        /** @description Price agreed for the booking, which replaces the price the resource's rates give it. No discount applies to it. Set it in the unit the booking is paid with: money for a card, an external payment or an invoice, credits or dayPasses for those balances. Only admins and API keys can set it, on a booking that doesn't repeat and has no products. Once it is set, only admins can change the booking's time, quantity or resource, and those changes keep the price. */
+                        customPrice?: {
+                            /** @description Price of a booking paid with credits. */
+                            credits?: {
+                                /** @description Credits for the whole booking, for all its seats and its whole duration. */
+                                amount: number;
+                            };
+                            /** @description Price of a booking paid with day passes. */
+                            dayPasses?: {
+                                /** @description Day passes for the whole booking, for all its seats and its whole duration. */
+                                amount: number;
+                            };
+                            /** @description Price of a booking paid by card, externally or by invoice. */
+                            money?: {
+                                /** @description Price of the whole booking, for all its seats and its whole duration: before tax when the location adds tax to its prices, or with tax included when its prices include it. */
+                                amount: number;
+                                /** @description Currency of the amount, which must be the currency of the booked resource's location. */
+                                currencyCode: string;
+                            };
+                        };
                         /**
                          * Format: date-time
                          * @description ISO timestamp when the booking ends.
@@ -28366,6 +28426,11 @@ export interface components {
         patchBooking: {
             content: {
                 "application/json": {
+                    /**
+                     * @description Whether to refund the difference when booking.customPrice lowers the price of a booking that was already paid. Ignored for any other change.
+                     * @default true
+                     */
+                    autoRefund?: boolean;
                     /** @description Booking fields to update. Fields left out keep their current value. */
                     booking: {
                         /** @description Full list of attendees to keep on the booking. Attendees left out are removed. Supported for room resources. */
@@ -28378,6 +28443,26 @@ export interface components {
                                 id: string;
                             };
                         }[];
+                        /** @description Price agreed for the booking, which replaces the price the resource's rates give it and every discount, in the unit the booking is paid with: money for a card, an external payment or an invoice, credits or dayPasses for those balances. Only admins and API keys can set it, on a booking that doesn't repeat and has no products. The difference from what the booking was charged is settled with its payment method: a pending external payment, an invoice item not yet issued or a charge scheduled for later takes the new price, a higher price is charged as a separate transaction (to the saved card for a card booking, from the balance for credits and day passes) or invoice item, and a lower one is refunded unless autoRefund is false. The price can't change while a card payment is pending or for a booking paid with Tap to Pay, and a lower price can't be set once the booking's invoice is issued: issue a credit note for the difference instead. Once it is set, only admins can change the booking's time, quantity or resource, and those changes keep the price. */
+                        customPrice?: {
+                            /** @description Price of a booking paid with credits. */
+                            credits?: {
+                                /** @description Credits for the whole booking, for all its seats and its whole duration. */
+                                amount: number;
+                            };
+                            /** @description Price of a booking paid with day passes. */
+                            dayPasses?: {
+                                /** @description Day passes for the whole booking, for all its seats and its whole duration. */
+                                amount: number;
+                            };
+                            /** @description Price of a booking paid by card, externally or by invoice. */
+                            money?: {
+                                /** @description Price of the whole booking, for all its seats and its whole duration: before tax when the location adds tax to its prices, or with tax included when its prices include it. */
+                                amount: number;
+                                /** @description Currency of the amount, which must be the currency of the booked resource's location. */
+                                currencyCode: string;
+                            };
+                        };
                         /**
                          * Format: date-time
                          * @description ISO timestamp when the booking ends.
