@@ -84,7 +84,7 @@ export function createCheckins(client: Client<paths>, defaults: SpacebringDefaul
     /**
      * Check in
      *
-     * Record an arrival for a booking, an event ticket, a visit, or a member's subscription. Identify what to check in with its check-in id, with the location and a six-digit code, or with the location and a customer ref to check a member in without a code. Add a past check-in date to a customer ref to record an arrival nobody checked the member in for: the member stays checked in until they check out, or, with a check-out date too, the check-in is created as checked out, without the events and webhooks of a live arrival. With bearer token authentication, the user must be an administrator of the location.
+     * Record an arrival for a booking, an event ticket, a visit, or a member's subscription. Identify what to check in with its check-in id, with the location and a six-digit code, or with the location and a customer ref to check a member in without a code. A personal code or a customer ref checks the person in on what covers them at the location: an active subscription of their own or of their company, and every booking they own or are invited to there that has started and not ended, or starts within an hour. Bookings of parking lots and equipment, requested bookings, bookings imported from a calendar, and bookings with a pending payment don't count. When nothing covers the person, it returns 400 with the code subscriptionNotActive, and while they are already checked in at the location, 400 with alreadyCheckedIn. Add a past check-in date to a customer ref to record an arrival nobody checked the member in for: the member stays checked in until they check out, or, with a check-out date too, the check-in is created as checked out, without the events and webhooks of a live arrival. With bearer token authentication, the user must be an administrator of the location.
      */
     async checkIn(body: CheckInBody, options?: SpacebringRequestOptions): Promise<CheckIn> {
       return unwrapProp(await client.POST("/check_ins/v1/checkin", { body, signal: options?.signal }), "checkIn", "POST /check_ins/v1/checkin");
@@ -92,7 +92,7 @@ export function createCheckins(client: Client<paths>, defaults: SpacebringDefaul
     /**
      * Check out
      *
-     * Record a departure on an open check-in. Identify it with its check-in id, or with the location and the six-digit code it was opened with. With bearer token authentication, the user must be an administrator of the location.
+     * Record a departure on an open check-in. Identify it with its check-in id, or with the location and the six-digit code it was opened with. A personal code closes the person's open check-in at the location, whatever covers it. With bearer token authentication, the user must be an administrator of the location.
      */
     async checkOut(body: CheckOutBody, options?: SpacebringRequestOptions): Promise<CheckIn> {
       return unwrapProp(await client.POST("/check_ins/v1/checkout", { body, signal: options?.signal }), "checkIn", "POST /check_ins/v1/checkout");

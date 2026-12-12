@@ -16,6 +16,9 @@ export type Invoice = NonNullable<components["schemas"]["invoice"]>;
 /** A InvoiceItem entity as returned by the Spacebring API. */
 export type InvoiceItem = NonNullable<components["schemas"]["invoiceItem"]>;
 
+/** A MoneyBalance entity as returned by the Spacebring API. */
+export type MoneyBalance = NonNullable<operations["getMoneyBalance"]["responses"][200]["content"]["application/json"]["moneyBalance"]>;
+
 /** A Payment entity as returned by the Spacebring API. */
 export type Payment = NonNullable<components["schemas"]["invoicePayment"]>;
 
@@ -84,6 +87,12 @@ export interface GetInvoicesQuery {
   q?: string;
   /** Filter by invoice status: draft (created but not sent), issued (sent to the customer but unpaid), paid (fully paid) or voided (cancelled and no longer valid). Comma-separated, one or more of: draft, issued, paid, voided. */
   status?: string;
+}
+
+/** Query parameters for `sb.billing.balance.list()`. */
+export interface GetMoneyBalanceQuery {
+  /** The id of the company or member whose money balance to retrieve. */
+  customerRef: string;
 }
 
 /** Query parameters for `sb.billing.invoices.items.getUpcoming()`. */
@@ -162,6 +171,16 @@ export type UpdateInvoiceItemBody = NonNullable<NonNullable<operations["updateIn
 
 export function createBilling(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
+    balance: {
+      /**
+       * Retrieve a money balance
+       *
+       * Retrieve the money balance of a company or member, which is applied to their next issued invoice.
+       */
+      async list(query: GetMoneyBalanceQuery, options?: SpacebringRequestOptions): Promise<MoneyBalance> {
+        return unwrapProp(await client.GET("/billing/balance/v1", { params: { query }, signal: options?.signal }), "moneyBalance", "GET /billing/balance/v1");
+      },
+    },
     creditNotes: {
       /**
        * Retrieve credit notes

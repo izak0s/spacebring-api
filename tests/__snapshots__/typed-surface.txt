@@ -82,6 +82,7 @@ export type CreditNote = NonNullable<components["schemas"]["creditNote"]>;
 export type Deposit = NonNullable<components["schemas"]["deposit"]>;
 export type Invoice = NonNullable<components["schemas"]["invoice"]>;
 export type InvoiceItem = NonNullable<components["schemas"]["invoiceItem"]>;
+export type MoneyBalance = NonNullable<operations["getMoneyBalance"]["responses"][200]["content"]["application/json"]["moneyBalance"]>;
 export type Payment = NonNullable<components["schemas"]["invoicePayment"]>;
 export type UpcomingItem = NonNullable<components["schemas"]["invoiceItem"]>;
 export interface GetCreditNotesQuery {
@@ -115,6 +116,9 @@ export interface GetInvoicesQuery {
   nextPageToken?: string;
   q?: string;
   status?: string;
+}
+export interface GetMoneyBalanceQuery {
+  customerRef: string;
 }
 export interface GetUpcomingInvoiceItemsQuery {
   companyRef?: string;
@@ -150,6 +154,9 @@ export type UpdateInvoiceBody = NonNullable<NonNullable<operations["updateInvoic
 export type UpdateInvoiceItemBody = NonNullable<NonNullable<operations["updateInvoiceItem"]["requestBody"]>["content"]["application/json"]["invoiceItem"]>;
 export function createBilling(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
+    balance: {
+      async list(query: GetMoneyBalanceQuery, options?: SpacebringRequestOptions): Promise<MoneyBalance>
+    },
     creditNotes: {
       async list(query?: GetCreditNotesQuery, options?: SpacebringRequestOptions): Promise<{ creditNotes: CreditNote[]; nextPageToken?: string; searchQueryNext?: string }>
       iterate(query?: Omit<GetCreditNotesQuery, "nextPageToken">, options?: SpacebringRequestOptions): AsyncGenerator<CreditNote, void, undefined>
