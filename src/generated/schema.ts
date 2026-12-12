@@ -553,6 +553,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/billing/balance/v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Retrieve a money balance
+         * @description Retrieve the money balance of a company or member, which is applied to their next issued invoice. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>
+         */
+        get: operations["getMoneyBalance"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/billing/credit_notes/v1": {
         parameters: {
             query?: never;
@@ -768,7 +788,7 @@ export interface paths {
         put?: never;
         /**
          * Check in
-         * @description Record an arrival for a booking, an event ticket, a visit, or a member's subscription. Identify what to check in with its check-in id, with the location and a six-digit code, or with the location and a customer ref to check a member in without a code. Add a past check-in date to a customer ref to record an arrival nobody checked the member in for: the member stays checked in until they check out, or, with a check-out date too, the check-in is created as checked out, without the events and webhooks of a live arrival. With bearer token authentication, the user must be an administrator of the location. <h3>OAuth</h3>Required scopes: <code>checkIns</code>
+         * @description Record an arrival for a booking, an event ticket, a visit, or a member's subscription. Identify what to check in with its check-in id, with the location and a six-digit code, or with the location and a customer ref to check a member in without a code. A personal code or a customer ref checks the person in on what covers them at the location: an active subscription of their own or of their company, and every booking they own or are invited to there that has started and not ended, or starts within an hour. Bookings of parking lots and equipment, requested bookings, bookings imported from a calendar, and bookings with a pending payment don't count. When nothing covers the person, it returns 400 with the code subscriptionNotActive, and while they are already checked in at the location, 400 with alreadyCheckedIn. Add a past check-in date to a customer ref to record an arrival nobody checked the member in for: the member stays checked in until they check out, or, with a check-out date too, the check-in is created as checked out, without the events and webhooks of a live arrival. With bearer token authentication, the user must be an administrator of the location. <h3>OAuth</h3>Required scopes: <code>checkIns</code>
          */
         post: operations["checkIn"];
         delete?: never;
@@ -788,7 +808,7 @@ export interface paths {
         put?: never;
         /**
          * Check out
-         * @description Record a departure on an open check-in. Identify it with its check-in id, or with the location and the six-digit code it was opened with. With bearer token authentication, the user must be an administrator of the location. <h3>OAuth</h3>Required scopes: <code>checkIns</code>
+         * @description Record a departure on an open check-in. Identify it with its check-in id, or with the location and the six-digit code it was opened with. A personal code closes the person's open check-in at the location, whatever covers it. With bearer token authentication, the user must be an administrator of the location. <h3>OAuth</h3>Required scopes: <code>checkIns</code>
          */
         post: operations["checkOut"];
         delete?: never;
@@ -6257,6 +6277,14 @@ export interface components {
              */
             voidDate?: string;
         };
+        getMoneyBalance: {
+            moneyBalance: {
+                /** @description Balance in major units of currencyCode, applied to the customer's next issued invoice: positive when the customer has a credit, negative when the customer owes money, 0 when the customer has no balance. */
+                amount: number;
+                /** @description ISO 4217 currency code of the customer's location. */
+                currencyCode: string;
+            };
+        };
         getCreditNotes: {
             /** @description List of credit notes. */
             creditNotes: {
@@ -7257,13 +7285,10 @@ export interface components {
             checkIns: {
                 /**
                  * @deprecated
-                 * @description Deprecated. Use the booking reason in reasons.
+                 * @description Deprecated. Use the booking or bookingInvitee reason in reasons.
                  */
                 booking?: {
-                    /**
-                     * Format: uuid
-                     * @description ID of the booking.
-                     */
+                    /** @description ID of the booking. For an occurrence of a repeating booking, the ID of the booking followed by the occurrence's start: `<bookingId>_<ISO date>`. */
                     id: string;
                 };
                 /**
@@ -7356,16 +7381,13 @@ export interface components {
                      * @description ISO timestamp of when the reason was added to the check-in.
                      */
                     date: string;
-                    /**
-                     * Format: uuid
-                     * @description ID of the booking for a booking reason, of the event ticket for an eventTicket reason, of the visit for a visit reason, or of the member for a subscription reason.
-                     */
+                    /** @description ID of the booking for a booking or bookingInvitee reason, of the event ticket for an eventTicket reason, of the visit for a visit reason, or of the member for a subscription reason. For an occurrence of a repeating booking, the ID of the booking followed by the occurrence's start, `<bookingId>_<ISO date>`, as retrieve bookings returns it. */
                     id: string;
                     /**
-                     * @description What covers the check-in: 'booking' a booking, 'eventTicket' an event ticket, 'subscription' an active subscription of the member or their company, 'visit' a visit. An event ticket or a visit is always the only reason.
+                     * @description What covers the check-in: 'booking' a booking the person made, 'bookingInvitee' a booking the person is invited to, 'eventTicket' an event ticket, 'subscription' an active subscription of the member or their company, 'visit' a visit. An event ticket or a visit is always the only reason.
                      * @enum {string}
                      */
-                    type: "booking" | "eventTicket" | "subscription" | "visit";
+                    type: "booking" | "bookingInvitee" | "eventTicket" | "subscription" | "visit";
                     /** @description For a visit, the host the visit is with, read from the users service so the details are current. */
                     userHost?: {
                         /** @description Email address of the host. */
@@ -7461,13 +7483,10 @@ export interface components {
             checkIn: {
                 /**
                  * @deprecated
-                 * @description Deprecated. Use the booking reason in reasons.
+                 * @description Deprecated. Use the booking or bookingInvitee reason in reasons.
                  */
                 booking?: {
-                    /**
-                     * Format: uuid
-                     * @description ID of the booking.
-                     */
+                    /** @description ID of the booking. For an occurrence of a repeating booking, the ID of the booking followed by the occurrence's start: `<bookingId>_<ISO date>`. */
                     id: string;
                 };
                 /**
@@ -7560,16 +7579,13 @@ export interface components {
                      * @description ISO timestamp of when the reason was added to the check-in.
                      */
                     date: string;
-                    /**
-                     * Format: uuid
-                     * @description ID of the booking for a booking reason, of the event ticket for an eventTicket reason, of the visit for a visit reason, or of the member for a subscription reason.
-                     */
+                    /** @description ID of the booking for a booking or bookingInvitee reason, of the event ticket for an eventTicket reason, of the visit for a visit reason, or of the member for a subscription reason. For an occurrence of a repeating booking, the ID of the booking followed by the occurrence's start, `<bookingId>_<ISO date>`, as retrieve bookings returns it. */
                     id: string;
                     /**
-                     * @description What covers the check-in: 'booking' a booking, 'eventTicket' an event ticket, 'subscription' an active subscription of the member or their company, 'visit' a visit. An event ticket or a visit is always the only reason.
+                     * @description What covers the check-in: 'booking' a booking the person made, 'bookingInvitee' a booking the person is invited to, 'eventTicket' an event ticket, 'subscription' an active subscription of the member or their company, 'visit' a visit. An event ticket or a visit is always the only reason.
                      * @enum {string}
                      */
-                    type: "booking" | "eventTicket" | "subscription" | "visit";
+                    type: "booking" | "bookingInvitee" | "eventTicket" | "subscription" | "visit";
                     /** @description For a visit, the host the visit is with, read from the users service so the details are current. */
                     userHost?: {
                         /** @description Email address of the host. */
@@ -25502,7 +25518,7 @@ export interface components {
                      * @description The ID of the check-in.
                      */
                     checkInId?: string;
-                    /** @description Confirmation code of the check-in, or a member's personal code. Required when the check-in was created with one. */
+                    /** @description Confirmation code of the check-in, or a person's personal code. Required when the check-in was created with one. */
                     code?: string;
                     /**
                      * Format: uuid
@@ -25521,7 +25537,7 @@ export interface components {
                     checkOutDate?: string;
                     /**
                      * Format: uuid
-                     * @description ID of a member to check in on their subscription without a code. Only administrators of the location can check a member in this way.
+                     * @description ID of a member to check in without a code, on their subscription and their bookings at the location. Only administrators of the location can check a member in this way.
                      */
                     customerRef?: string;
                 };
@@ -25535,7 +25551,7 @@ export interface components {
                      * @description The ID of the check-in.
                      */
                     checkInId?: string;
-                    /** @description Confirmation code of the check-in, or a member's personal code. Required when the check-in was created with one. */
+                    /** @description Confirmation code of the check-in, or a person's personal code. Required when the check-in was created with one. */
                     code?: string;
                     /**
                      * Format: uuid
@@ -31719,6 +31735,59 @@ export interface operations {
                 };
             };
             /** @description Not Found - Deposit not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["responseError"];
+                };
+            };
+        };
+    };
+    getMoneyBalance: {
+        parameters: {
+            query: {
+                /** @description The id of the company or member whose money balance to retrieve. */
+                customerRef: string;
+            };
+            header?: {
+                /** @description The id of the network. Required when using bearer token authentication */
+                "spacebring-network-id"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["getMoneyBalance"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["responseError"];
+                };
+            };
+            /** @description Forbidden - User lacks permissions */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["responseError"];
+                };
+            };
+            /** @description Not Found - Customer or location not found */
             404: {
                 headers: {
                     [name: string]: unknown;
