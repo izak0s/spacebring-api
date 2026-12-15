@@ -17,6 +17,7 @@ import { createFeed as feedGroup } from "./feed.js";
 import { createFloors as floorsGroup } from "./floors.js";
 import { createGuides as guidesGroup } from "./guides.js";
 import { createLocations as locationsGroup } from "./locations.js";
+import { createMemberships as membershipsGroup } from "./memberships.js";
 import { createNetworks as networksGroup } from "./networks.js";
 import { createPackages as packagesGroup } from "./packages.js";
 import { createPlans as plansGroup } from "./plans.js";
@@ -44,6 +45,7 @@ export function createResources(client: Client<paths>, defaults: SpacebringDefau
     floors: floorsGroup(client, defaults),
     guides: guidesGroup(client, defaults),
     locations: locationsGroup(client, defaults),
+    memberships: membershipsGroup(client, defaults),
     networks: networksGroup(client, defaults),
     packages: packagesGroup(client, defaults),
     plans: plansGroup(client, defaults),
