@@ -5,7 +5,7 @@ export type { Application, ApplyBenefitBody, Benefit, BenefitCategory, BenefitMe
 export type { CreateCreditNoteBody, CreateInvoiceBody, CreateInvoiceItemBody, CreditNote, Deposit, GetCreditNotesQuery, GetDepositsQuery, GetInvoicesQuery, GetMoneyBalanceQuery, GetUpcomingInvoiceItemsQuery, GetUpcomingInvoiceQuery, Invoice, InvoiceItem, IssueInvoiceBody, ListInvoiceItemsQuery, MoneyBalance, PayInvoiceBody, Payment, PreviewCreditNoteBody, SettleDepositBody, UpcomingItem, UpdateCreditNoteBody, UpdateInvoiceBody, UpdateInvoiceItemBody } from "./resources/billing.js";
 export type { Campaign, CreateCampaignBody, GetCampaignsQuery, PatchCampaignBody } from "./resources/campaigns.js";
 export type { CheckIn, CheckInBody, CheckOutBody, GetCheckInsQuery, PatchCheckInBody } from "./resources/checkIns.js";
-export type { Company, CompanyMedia, CreateCompanyBody, CreateCompanyMediaBody, CreateMembershipBody, GetCompaniesQuery, GetMembershipsDeletedQuery, GetMembershipsQuery, Membership, UpdateCompanyBody, UpdateMembershipBody } from "./resources/community.js";
+export type { CommunityMembership, Company, CompanyMedia, CreateCommunityMembershipBody, CreateCompanyBody, CreateCompanyMediaBody, GetCommunityMembershipsDeletedQuery, GetCommunityMembershipsQuery, GetCompaniesQuery, UpdateCommunityMembershipBody, UpdateCompanyBody } from "./resources/community.js";
 export type { Contract, CreateContractBody, CreateTemplateBody, CreateTemplateMediaBody, GetContractsQuery, GetTemplatesQuery, IssueContractBody, Template, TemplateMedia, TerminateContractBody, UpdateContractBody, UpdateTemplateBody } from "./resources/contracts.js";
 export type { CreateDeliveryBody, CreateDeliveryMediaBody, Delivery, DeliveryMedia, GetDeliveriesQuery, PatchDeliveryBody } from "./resources/deliveries.js";
 export type { Coupon, CreateCouponBody, CreatePromocodeBody, GetCouponsQuery, GetDiscountRedemptionsQuery, GetPromocodesQuery, Promocode, Redemption, UpdateCouponBody } from "./resources/discounts.js";
@@ -14,6 +14,7 @@ export type { Comment, CreateFeedPostBody, CreateFeedPostCommentBody, CreateFeed
 export type { GetFloorsQuery } from "./resources/floors.js";
 export type { Attachment, CreateGuideAttachmentBody, CreateGuideBody, CreateGuideMediaBody, GetGuidesQuery, Guide, GuideMedia, PatchGuideBody } from "./resources/guides.js";
 export type { Location } from "./resources/locations.js";
+export type { CreateMembershipBody, CreateMembershipMediaBody, GetMembershipsQuery, Membership, MembershipMedia, UpdateMembershipBody } from "./resources/memberships.js";
 export type { Network } from "./resources/networks.js";
 export type { CreatePackageBody, GetPackagesQuery, Package, PatchPackageBody } from "./resources/packages.js";
 export type { CreatePlanBody, CreatePlanMediaBody, GetPlansQuery, Plan, PlanMedia, UpdatePlanBody } from "./resources/plans.js";

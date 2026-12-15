@@ -4323,6 +4323,15 @@
           },
           {
             "in": "query",
+            "name": "reason",
+            "required": false,
+            "description": "Filter by what covers the check-in, keeping check-ins that have at least one of the reasons: 'booking' a booking the person made, 'bookingInvitee' a booking the person is invited to, 'eventTicket' an event ticket, 'subscription' an active subscription, 'visit' a visit. Defaults to every reason. Check-ins without reasons match no reason. Comma-separated, one or more of: booking, bookingInvitee, eventTicket, subscription, visit.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
             "name": "status",
             "required": false,
             "description": "Filter by status: 'scheduled' nobody has arrived yet, 'checkedIn' the person is on site, 'checkedOut' they left, 'expired' the window closed with nobody arriving. Defaults to every status. Comma-separated, one or more of: checkedIn, checkedOut, scheduled, expired.",
@@ -5214,7 +5223,7 @@
         ],
         "summary": "Retrieve memberships",
         "description": "Retrieve all memberships. <h3>OAuth</h3>Required scopes: <code>memberships.readonly</code> or <code>memberships</code>",
-        "operationId": "getMemberships",
+        "operationId": "getCommunityMemberships",
         "parameters": [
           {
             "in": "query",
@@ -5361,7 +5370,7 @@
         ],
         "summary": "Create a membership",
         "description": "Create a membership and send an email invitation to join if type is member. <h3>OAuth</h3>Required scopes: <code>community</code>",
-        "operationId": "createMembership",
+        "operationId": "createCommunityMembership",
         "parameters": [
           {
             "in": "header",
@@ -5375,7 +5384,7 @@
           }
         ],
         "requestBody": {
-          "$ref": "#/components/requestBodies/createMembership"
+          "$ref": "#/components/requestBodies/createCommunityMembership"
         },
         "security": [
           {
@@ -5423,7 +5432,7 @@
         ],
         "summary": "Retrieve a membership",
         "description": "Retrieve a certain membership. <h3>OAuth</h3>Required scopes: <code>community.readonly</code> or <code>community</code>",
-        "operationId": "getMembership",
+        "operationId": "getCommunityMembership",
         "parameters": [
           {
             "name": "id",
@@ -5491,7 +5500,7 @@
         ],
         "summary": "Delete a membership",
         "description": "Delete a certain membership. <h3>OAuth</h3>Required scopes: <code>community</code>",
-        "operationId": "deleteMembership",
+        "operationId": "deleteCommunityMembership",
         "parameters": [
           {
             "name": "id",
@@ -5546,7 +5555,7 @@
         ],
         "summary": "Update a membership",
         "description": "Update a certain membership. <h3>OAuth</h3>Required scopes: <code>community</code>",
-        "operationId": "updateMembership",
+        "operationId": "updateCommunityMembership",
         "parameters": [
           {
             "name": "id",
@@ -5667,7 +5676,7 @@
         ],
         "summary": "Retrieve deleted memberships",
         "description": "Retrieve all deleted memberships. <h3>OAuth</h3>Required scopes: <code>community.readonly</code> or <code>community</code>",
-        "operationId": "getMembershipsDeleted",
+        "operationId": "getCommunityMembershipsDeleted",
         "parameters": [
           {
             "name": "locationRef",
@@ -11208,6 +11217,388 @@
         }
       }
     },
+    "/memberships/v1": {
+      "get": {
+        "tags": [
+          "Memberships"
+        ],
+        "summary": "Retrieve memberships",
+        "description": "Retrieve the memberships of a location, each with its plans. A membership groups the plans customers subscribe to, such as a monthly and a yearly plan for the same desk. <h3>OAuth</h3>Required scopes: <code>plans.readonly</code> or <code>plans</code>",
+        "operationId": "getMemberships",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "description": "Maximum number of memberships per page. Defaults to 25 when omitted or invalid; values above 100 are capped at 100.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "in": "query",
+            "name": "locationRef",
+            "required": true,
+            "description": "UUID of the location whose memberships to list.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "nextPageToken",
+            "required": false,
+            "description": "Pagination token from nextPageToken in a previous response. Keep the same filters when fetching the next page.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The id of the network. Required when using bearer token authentication",
+            "in": "header",
+            "name": "spacebring-network-id",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "BasicAuth": []
+          },
+          {
+            "OAuth2": [
+              "plans.readonly",
+              "plans"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/getMemberships"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/responseError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Memberships"
+        ],
+        "summary": "Create a membership",
+        "description": "Create a membership with its plans. <h3>OAuth</h3>Required scopes: <code>plans</code>",
+        "operationId": "createMembership",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "spacebring-network-id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "description": "The id of the network. Required when using bearer token authentication"
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/createMembership"
+        },
+        "security": [
+          {
+            "BasicAuth": []
+          },
+          {
+            "OAuth2": [
+              "plans"
+            ]
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/getMembership"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/responseError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/memberships/v1/media": {
+      "post": {
+        "tags": [
+          "Memberships"
+        ],
+        "summary": "Create a media upload",
+        "description": "Create a media upload for a membership cover image. The response carries a presigned URL: send the raw file bytes with a PUT request within a minute, using exactly the headers returned. Once the file is stored, pass the returned key as <code>media[0].key</code> when creating or updating a membership within an hour; an image that is not attached by then is discarded. <h3>OAuth</h3>Required scopes: <code>plans</code>",
+        "operationId": "createMembershipMedia",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "spacebring-network-id",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "description": "The id of the network. Required when using bearer token authentication"
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/createMembershipMedia"
+        },
+        "security": [
+          {
+            "BasicAuth": []
+          },
+          {
+            "OAuth2": [
+              "plans"
+            ]
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/createMembershipMedia"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/responseError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/memberships/v1/{membershipId}": {
+      "get": {
+        "tags": [
+          "Memberships"
+        ],
+        "summary": "Retrieve a membership",
+        "description": "Retrieve a certain membership with its plans. <h3>OAuth</h3>Required scopes: <code>plans.readonly</code> or <code>plans</code>",
+        "operationId": "getMembership",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "membershipId",
+            "required": true,
+            "description": "ID of the membership.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "description": "The id of the network. Required when using bearer token authentication",
+            "in": "header",
+            "name": "spacebring-network-id",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "BasicAuth": []
+          },
+          {
+            "OAuth2": [
+              "plans.readonly",
+              "plans"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/getMembership"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/responseError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Memberships"
+        ],
+        "summary": "Update a membership",
+        "description": "Update a certain membership. Send <code>plans</code> to replace its whole list of plans: a plan with an id changes, a plan without one is created, and a plan left out is deleted. <h3>OAuth</h3>Required scopes: <code>plans</code>",
+        "operationId": "updateMembership",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "membershipId",
+            "required": true,
+            "description": "ID of the membership.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "description": "The id of the network. Required when using bearer token authentication",
+            "in": "header",
+            "name": "spacebring-network-id",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/updateMembership"
+        },
+        "security": [
+          {
+            "BasicAuth": []
+          },
+          {
+            "OAuth2": [
+              "plans"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/getMembership"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/responseError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Memberships"
+        ],
+        "summary": "Delete a membership",
+        "description": "Delete a certain membership with all its plans. <h3>OAuth</h3>Required scopes: <code>plans</code>",
+        "operationId": "deleteMembership",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "membershipId",
+            "required": true,
+            "description": "ID of the membership.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "description": "The id of the network. Required when using bearer token authentication",
+            "in": "header",
+            "name": "spacebring-network-id",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "BasicAuth": []
+          },
+          {
+            "OAuth2": [
+              "plans"
+            ]
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/responseError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/networks/v1": {
       "get": {
         "tags": [
@@ -11580,8 +11971,9 @@
           "Plans"
         ],
         "summary": "Retrieve plans",
-        "description": "Retrieve all plans. <h3>OAuth</h3>Required scopes: <code>plans.readonly</code> or <code>plans</code>",
+        "description": "Retrieve all plans. Deprecated: use <a href='/developer/api/memberships/retrieve-memberships'>Retrieve memberships</a> instead. Each membership lists its plans. <h3>OAuth</h3>Required scopes: <code>plans.readonly</code> or <code>plans</code>",
         "operationId": "getPlans",
+        "deprecated": true,
         "parameters": [
           {
             "in": "query",
@@ -11684,8 +12076,9 @@
           "Plans"
         ],
         "summary": "Create a plan",
-        "description": "Create a plan. <h3>OAuth</h3>Required scopes: <code>plans</code>",
+        "description": "Create a plan. Deprecated: use <a href='/developer/api/memberships/create-a-membership'>Create a membership</a> instead. A membership is created with its plans. <h3>OAuth</h3>Required scopes: <code>plans</code>",
         "operationId": "createPlan",
+        "deprecated": true,
         "requestBody": {
           "$ref": "#/components/requestBodies/createPlan"
         },
@@ -11734,8 +12127,9 @@
           "Plans"
         ],
         "summary": "Create a media upload",
-        "description": "Create a media upload for a plan cover image. The response carries a presigned URL: send the raw file bytes with a PUT request within a minute, using exactly the headers returned. Once the file is stored, pass the returned key as <code>media[0].key</code> when creating or updating a plan within an hour; an image that is not attached by then is discarded. <h3>OAuth</h3>Required scopes: <code>plans</code>",
+        "description": "Create a media upload for a plan cover image. The response carries a presigned URL: send the raw file bytes with a PUT request within a minute, using exactly the headers returned. Once the file is stored, pass the returned key as <code>media[0].key</code> when creating or updating a plan within an hour; an image that is not attached by then is discarded. Deprecated: use <a href='/developer/api/memberships/create-a-media-upload'>Create a media upload</a> instead. It uploads a membership cover image. <h3>OAuth</h3>Required scopes: <code>plans</code>",
         "operationId": "createPlanMedia",
+        "deprecated": true,
         "parameters": [
           {
             "in": "header",
@@ -11791,8 +12185,9 @@
           "Plans"
         ],
         "summary": "Retrieve a plan",
-        "description": "Retrieve a certain plan. <h3>OAuth</h3>Required scopes: <code>plans.readonly</code> or <code>plans</code>",
+        "description": "Retrieve a certain plan. Deprecated: use <a href='/developer/api/memberships/retrieve-a-membership'>Retrieve a membership</a> instead. The plan is in the membership's <code>plans</code>. <h3>OAuth</h3>Required scopes: <code>plans.readonly</code> or <code>plans</code>",
         "operationId": "getPlan",
+        "deprecated": true,
         "parameters": [
           {
             "in": "path",
@@ -11854,8 +12249,9 @@
           "Plans"
         ],
         "summary": "Delete a plan",
-        "description": "Delete a certain plan. <h3>OAuth</h3>Required scopes: <code>plans</code>",
+        "description": "Delete a certain plan. Deprecated: use <a href='/developer/api/memberships/update-a-membership'>Update a membership</a> instead. Leave the plan out of <code>plans</code> to delete it. <h3>OAuth</h3>Required scopes: <code>plans</code>",
         "operationId": "deletePlan",
+        "deprecated": true,
         "parameters": [
           {
             "name": "planId",
@@ -11909,8 +12305,9 @@
           "Plans"
         ],
         "summary": "Update a plan",
-        "description": "Update a certain plan. <h3>OAuth</h3>Required scopes: <code>plans</code>",
+        "description": "Update a certain plan. Deprecated: use <a href='/developer/api/memberships/update-a-membership'>Update a membership</a> instead. Send the plan with its id in <code>plans</code> to change it. <h3>OAuth</h3>Required scopes: <code>plans</code>",
         "operationId": "updatePlan",
+        "deprecated": true,
         "parameters": [
           {
             "name": "planId",
@@ -18354,8 +18751,8 @@
               "invoices": "Read and write contract, credit notes, deposits, discounts and invoices",
               "locations.readonly": "Read locations",
               "locations": "Read and write locations",
-              "plans.readonly": "Read plans",
-              "plans": "Read and write plans",
+              "plans.readonly": "Read memberships and their plans",
+              "plans": "Read and write memberships and their plans",
               "resources.readonly": "Read resources and bookings",
               "resources": "Read and write resources and bookings",
               "subscriptions.readonly": "Read subscriptions",
@@ -26036,6 +26433,10 @@
                 "audience": {
                   "type": "object",
                   "properties": {
+                    "includeUsersWithoutMembership": {
+                      "type": "boolean",
+                      "description": "Whether the campaign also reaches the people of the network who are neither a member nor a nonmember of any location, such as those who signed up in the member app without joining one. They get it whatever the rules, and administrators are left out."
+                    },
                     "locationRefs": {
                       "type": "array",
                       "items": {
@@ -26237,6 +26638,7 @@
                     }
                   },
                   "required": [
+                    "includeUsersWithoutMembership",
                     "locationRefs",
                     "rules"
                   ],
@@ -26486,6 +26888,10 @@
               "audience": {
                 "type": "object",
                 "properties": {
+                  "includeUsersWithoutMembership": {
+                    "type": "boolean",
+                    "description": "Whether the campaign also reaches the people of the network who are neither a member nor a nonmember of any location, such as those who signed up in the member app without joining one. They get it whatever the rules, and administrators are left out."
+                  },
                   "locationRefs": {
                     "type": "array",
                     "items": {
@@ -26687,6 +27093,7 @@
                   }
                 },
                 "required": [
+                  "includeUsersWithoutMembership",
                   "locationRefs",
                   "rules"
                 ],
@@ -31943,6 +32350,36 @@
             "type": "string",
             "format": "uuid"
           },
+          "mentions": {
+            "description": "Users mentioned in the post text, where each mention is written as @ followed by the user's id.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "Unique identifier of the mentioned user."
+                },
+                "type": {
+                  "description": "Whether the mentioned user is a person or an AI agent. Absent when the users service no longer knows the user.",
+                  "type": "string",
+                  "enum": [
+                    "user",
+                    "agent"
+                  ]
+                },
+                "value": {
+                  "description": "Full name of the mentioned user. Absent when the users service no longer knows the user, or when the user has blocked the caller.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          },
           "og": {
             "description": "Open Graph metadata for link previews.",
             "type": "object",
@@ -32154,7 +32591,7 @@
                 "id": {
                   "type": "string",
                   "format": "uuid",
-                  "description": "Unique identifier of the mention."
+                  "description": "Unique identifier of the mentioned user."
                 },
                 "type": {
                   "description": "Whether the mentioned user is a person or an AI agent. Absent when the users service no longer knows the user.",
@@ -32165,7 +32602,7 @@
                   ]
                 },
                 "value": {
-                  "description": "Full name of the mentioned user. Absent when the users service no longer knows the user.",
+                  "description": "Full name of the mentioned user. Absent when the users service no longer knows the user, or when the user has blocked the caller.",
                   "type": "string"
                 }
               },
@@ -33299,6 +33736,1137 @@
             "type": "string"
           }
         }
+      },
+      "getMemberships": {
+        "type": "object",
+        "properties": {
+          "memberships": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "access": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "description": "Door access groups members of this membership join.",
+                  "properties": {
+                    "avigilonAltaGroupRef": {
+                      "description": "Avigilon Alta access group reference.",
+                      "type": "number"
+                    },
+                    "brivoGroupRef": {
+                      "description": "Brivo access group reference.",
+                      "type": "number"
+                    },
+                    "kisiGroupRef": {
+                      "description": "Kisi access group reference.",
+                      "type": "number"
+                    },
+                    "saltoksAccessGroupRef": {
+                      "description": "Salto KS access group reference.",
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "tapkeyGroupRef": {
+                      "description": "Tapkey access group reference.",
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "unifiAccessGroupRef": {
+                      "description": "UniFi Access policy reference.",
+                      "type": "string"
+                    }
+                  }
+                },
+                "createDate": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "ISO timestamp of when the membership was created."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Description of the membership."
+                },
+                "exclusiveAccess": {
+                  "type": "object",
+                  "properties": {
+                    "benefitRefs": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "description": "Benefits only members of this membership can use."
+                    },
+                    "resourceRefs": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "description": "Resources only members of this membership can book."
+                    }
+                  },
+                  "required": [
+                    "benefitRefs",
+                    "resourceRefs"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Resources and benefits exclusive to members of this membership."
+                },
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "Unique identifier of the membership."
+                },
+                "locale": {
+                  "type": "string",
+                  "description": "Language detected in the description, empty when it cannot be told."
+                },
+                "locationRef": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "ID of the location the membership belongs to."
+                },
+                "media": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "description": "Storage key of the image."
+                      },
+                      "url": {
+                        "type": "string",
+                        "description": "Address the image is served from."
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "description": "Images of the membership. The first is its cover image."
+                },
+                "plans": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "commitmentCycles": {
+                        "type": "number",
+                        "description": "Number of billing cycles a member commits to."
+                      },
+                      "createDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "ISO timestamp of when the plan was created."
+                      },
+                      "credits": {
+                        "type": "number",
+                        "description": "Credits included in each billing period."
+                      },
+                      "crossSells": {
+                        "type": "object",
+                        "properties": {
+                          "plans": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "format": "uuid",
+                              "description": "Plan id."
+                            },
+                            "description": "Plans offered with this plan, in order."
+                          }
+                        },
+                        "required": [
+                          "plans"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Plans members can buy together with this plan."
+                      },
+                      "customTax": {
+                        "type": "object",
+                        "properties": {
+                          "enabled": {
+                            "type": "boolean",
+                            "description": "Whether the plan uses its own tax rate."
+                          },
+                          "rate": {
+                            "type": "number",
+                            "description": "Tax rate as a percentage."
+                          }
+                        },
+                        "required": [
+                          "enabled",
+                          "rate"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Tax rate that overrides the location's."
+                      },
+                      "dayPasses": {
+                        "type": "number",
+                        "description": "Day passes included in each billing period."
+                      },
+                      "deposit": {
+                        "type": "number",
+                        "description": "Security deposit in major units, charged once when the subscription starts and held until it ends."
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "Description of the plan, separate from its membership's."
+                      },
+                      "grantedDiscounts": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "coupon": {
+                              "type": "object",
+                              "properties": {
+                                "amountOff": {
+                                  "description": "Fixed discount amount.",
+                                  "type": "number"
+                                },
+                                "currencyCode": {
+                                  "description": "Currency code for amountOff.",
+                                  "type": "string"
+                                },
+                                "enabledForCredits": {
+                                  "description": "Whether the coupon applies to credit purchases.",
+                                  "type": "boolean"
+                                },
+                                "id": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "description": "Unique identifier of the coupon."
+                                },
+                                "limitedItems": {
+                                  "description": "Item-level redemption limits.",
+                                  "type": "object",
+                                  "properties": {
+                                    "enabled": {
+                                      "type": "boolean",
+                                      "description": "Whether item-level limits are enabled."
+                                    },
+                                    "values": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": "string",
+                                            "format": "uuid",
+                                            "description": "Unique identifier of the limited item."
+                                          },
+                                          "title": {
+                                            "description": "Display name of the limited item.",
+                                            "type": "string"
+                                          },
+                                          "type": {
+                                            "type": "string",
+                                            "enum": [
+                                              "roomBookings",
+                                              "eventSpaceBookings",
+                                              "conferenceRoomBookings",
+                                              "meetingRoomBookings",
+                                              "phoneBoothBookings",
+                                              "stationBookings",
+                                              "studioBookings",
+                                              "hotDeskBookings",
+                                              "dedicatedDeskBookings",
+                                              "officeBookings",
+                                              "parkingBookings",
+                                              "equipmentBookings",
+                                              "eventTickets",
+                                              "shopProducts",
+                                              "packages",
+                                              "subscriptionItems"
+                                            ],
+                                            "description": "Product type of the limited item."
+                                          }
+                                        },
+                                        "required": [
+                                          "id",
+                                          "type"
+                                        ],
+                                        "additionalProperties": false,
+                                        "description": "Product or package the coupon is limited to."
+                                      },
+                                      "description": "Items the coupon applies to when limits are enabled."
+                                    }
+                                  },
+                                  "required": [
+                                    "enabled",
+                                    "values"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "limitedRedemption": {
+                                  "description": "Redemption limits for the coupon.",
+                                  "type": "object",
+                                  "properties": {
+                                    "enabled": {
+                                      "type": "boolean",
+                                      "description": "Whether redemption limits are enabled."
+                                    },
+                                    "usage": {
+                                      "type": "number",
+                                      "description": "Current redemption count."
+                                    },
+                                    "value": {
+                                      "type": "number",
+                                      "description": "Maximum redemption count."
+                                    }
+                                  },
+                                  "required": [
+                                    "enabled",
+                                    "usage",
+                                    "value"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "percentOff": {
+                                  "description": "Percentage discount.",
+                                  "type": "number"
+                                },
+                                "productTypes": {
+                                  "description": "Product types the coupon applies to.",
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "enum": [
+                                      "roomBookings",
+                                      "eventSpaceBookings",
+                                      "conferenceRoomBookings",
+                                      "meetingRoomBookings",
+                                      "phoneBoothBookings",
+                                      "stationBookings",
+                                      "studioBookings",
+                                      "hotDeskBookings",
+                                      "dedicatedDeskBookings",
+                                      "officeBookings",
+                                      "parkingBookings",
+                                      "equipmentBookings",
+                                      "eventTickets",
+                                      "shopProducts",
+                                      "packages",
+                                      "subscriptionItems"
+                                    ]
+                                  }
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Granted coupon details."
+                            }
+                          },
+                          "required": [
+                            "coupon"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "description": "Coupons granted to members on this plan."
+                      },
+                      "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "Unique identifier of the plan."
+                      },
+                      "locale": {
+                        "type": "string",
+                        "description": "Language detected in the description, empty when it cannot be told."
+                      },
+                      "noticeDays": {
+                        "type": "number",
+                        "description": "Days of notice a member gives before a subscription to the plan can end. Copied to the subscription item when it is created."
+                      },
+                      "period": {
+                        "type": "string",
+                        "enum": [
+                          "day",
+                          "week",
+                          "month",
+                          "threeMonths",
+                          "sixMonths",
+                          "year"
+                        ],
+                        "description": "Billing period of the plan."
+                      },
+                      "price": {
+                        "type": "number",
+                        "description": "Price of the plan per billing period."
+                      },
+                      "selfCancellationType": {
+                        "type": "string",
+                        "enum": [
+                          "immediate",
+                          "request"
+                        ],
+                        "description": "How a member cancels a subscription to the plan: `immediate` ends it on the day the member picks, `request` waits for an administrator to approve it."
+                      },
+                      "selfSignup": {
+                        "type": "object",
+                        "properties": {
+                          "contract": {
+                            "description": "Contract the customer signs to start a subscription from an immediate sign-up. Left out when none is required.",
+                            "type": "object",
+                            "properties": {
+                              "templateRef": {
+                                "type": "string",
+                                "format": "uuid",
+                                "description": "ID of the contract template."
+                              }
+                            },
+                            "required": [
+                              "templateRef"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "enabled": {
+                            "type": "boolean",
+                            "description": "Whether members can sign up to this plan themselves."
+                          },
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "immediate",
+                              "request"
+                            ],
+                            "description": "Whether a sign-up starts immediately or waits for an admin."
+                          }
+                        },
+                        "required": [
+                          "enabled",
+                          "type"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Self sign-up settings."
+                      },
+                      "setupFee": {
+                        "type": "number",
+                        "description": "One-time fee charged when subscribing."
+                      },
+                      "title": {
+                        "type": "string",
+                        "description": "Display name of the plan, such as Monthly."
+                      },
+                      "updateDate": {
+                        "description": "ISO timestamp of when the plan last changed.",
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "upsells": {
+                        "type": "object",
+                        "properties": {
+                          "plans": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "format": "uuid",
+                              "description": "Plan id."
+                            },
+                            "description": "Plans offered as upgrades, in order."
+                          }
+                        },
+                        "required": [
+                          "plans"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Plans a customer on this plan can upgrade to."
+                      }
+                    },
+                    "required": [
+                      "commitmentCycles",
+                      "createDate",
+                      "credits",
+                      "crossSells",
+                      "customTax",
+                      "dayPasses",
+                      "deposit",
+                      "description",
+                      "grantedDiscounts",
+                      "id",
+                      "locale",
+                      "noticeDays",
+                      "period",
+                      "price",
+                      "selfCancellationType",
+                      "selfSignup",
+                      "setupFee",
+                      "title",
+                      "upsells"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "description": "The membership's plans, in the order they are shown."
+                },
+                "printing": {
+                  "type": "object",
+                  "properties": {
+                    "ezeepBlueGroupRef": {
+                      "description": "ezeep Blue printing group reference.",
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Printing group members of this membership join."
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Display name of the membership, such as Flex membership."
+                },
+                "updateDate": {
+                  "description": "ISO timestamp of when the membership last changed.",
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "access",
+                "createDate",
+                "description",
+                "exclusiveAccess",
+                "id",
+                "locale",
+                "locationRef",
+                "media",
+                "plans",
+                "printing",
+                "title"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The location's memberships."
+          },
+          "nextPageToken": {
+            "description": "Pagination token to fetch the next page of results.",
+            "type": "string"
+          },
+          "searchQueryNext": {
+            "description": "Search query parameters for the next page of results. Includes all filters used to fetch the current page.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "memberships"
+        ],
+        "additionalProperties": false
+      },
+      "getMembership": {
+        "type": "object",
+        "properties": {
+          "membership": {
+            "type": "object",
+            "properties": {
+              "access": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "Door access groups members of this membership join.",
+                "properties": {
+                  "avigilonAltaGroupRef": {
+                    "description": "Avigilon Alta access group reference.",
+                    "type": "number"
+                  },
+                  "brivoGroupRef": {
+                    "description": "Brivo access group reference.",
+                    "type": "number"
+                  },
+                  "kisiGroupRef": {
+                    "description": "Kisi access group reference.",
+                    "type": "number"
+                  },
+                  "saltoksAccessGroupRef": {
+                    "description": "Salto KS access group reference.",
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "tapkeyGroupRef": {
+                    "description": "Tapkey access group reference.",
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "unifiAccessGroupRef": {
+                    "description": "UniFi Access policy reference.",
+                    "type": "string"
+                  }
+                }
+              },
+              "createDate": {
+                "type": "string",
+                "format": "date-time",
+                "description": "ISO timestamp of when the membership was created."
+              },
+              "description": {
+                "type": "string",
+                "description": "Description of the membership."
+              },
+              "exclusiveAccess": {
+                "type": "object",
+                "properties": {
+                  "benefitRefs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "description": "Benefits only members of this membership can use."
+                  },
+                  "resourceRefs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "description": "Resources only members of this membership can book."
+                  }
+                },
+                "required": [
+                  "benefitRefs",
+                  "resourceRefs"
+                ],
+                "additionalProperties": false,
+                "description": "Resources and benefits exclusive to members of this membership."
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "Unique identifier of the membership."
+              },
+              "locale": {
+                "type": "string",
+                "description": "Language detected in the description, empty when it cannot be told."
+              },
+              "locationRef": {
+                "type": "string",
+                "format": "uuid",
+                "description": "ID of the location the membership belongs to."
+              },
+              "media": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "description": "Storage key of the image."
+                    },
+                    "url": {
+                      "type": "string",
+                      "description": "Address the image is served from."
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "url"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "Images of the membership. The first is its cover image."
+              },
+              "plans": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "commitmentCycles": {
+                      "type": "number",
+                      "description": "Number of billing cycles a member commits to."
+                    },
+                    "createDate": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "ISO timestamp of when the plan was created."
+                    },
+                    "credits": {
+                      "type": "number",
+                      "description": "Credits included in each billing period."
+                    },
+                    "crossSells": {
+                      "type": "object",
+                      "properties": {
+                        "plans": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "format": "uuid",
+                            "description": "Plan id."
+                          },
+                          "description": "Plans offered with this plan, in order."
+                        }
+                      },
+                      "required": [
+                        "plans"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Plans members can buy together with this plan."
+                    },
+                    "customTax": {
+                      "type": "object",
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean",
+                          "description": "Whether the plan uses its own tax rate."
+                        },
+                        "rate": {
+                          "type": "number",
+                          "description": "Tax rate as a percentage."
+                        }
+                      },
+                      "required": [
+                        "enabled",
+                        "rate"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Tax rate that overrides the location's."
+                    },
+                    "dayPasses": {
+                      "type": "number",
+                      "description": "Day passes included in each billing period."
+                    },
+                    "deposit": {
+                      "type": "number",
+                      "description": "Security deposit in major units, charged once when the subscription starts and held until it ends."
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "Description of the plan, separate from its membership's."
+                    },
+                    "grantedDiscounts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "coupon": {
+                            "type": "object",
+                            "properties": {
+                              "amountOff": {
+                                "description": "Fixed discount amount.",
+                                "type": "number"
+                              },
+                              "currencyCode": {
+                                "description": "Currency code for amountOff.",
+                                "type": "string"
+                              },
+                              "enabledForCredits": {
+                                "description": "Whether the coupon applies to credit purchases.",
+                                "type": "boolean"
+                              },
+                              "id": {
+                                "type": "string",
+                                "format": "uuid",
+                                "description": "Unique identifier of the coupon."
+                              },
+                              "limitedItems": {
+                                "description": "Item-level redemption limits.",
+                                "type": "object",
+                                "properties": {
+                                  "enabled": {
+                                    "type": "boolean",
+                                    "description": "Whether item-level limits are enabled."
+                                  },
+                                  "values": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "format": "uuid",
+                                          "description": "Unique identifier of the limited item."
+                                        },
+                                        "title": {
+                                          "description": "Display name of the limited item.",
+                                          "type": "string"
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "roomBookings",
+                                            "eventSpaceBookings",
+                                            "conferenceRoomBookings",
+                                            "meetingRoomBookings",
+                                            "phoneBoothBookings",
+                                            "stationBookings",
+                                            "studioBookings",
+                                            "hotDeskBookings",
+                                            "dedicatedDeskBookings",
+                                            "officeBookings",
+                                            "parkingBookings",
+                                            "equipmentBookings",
+                                            "eventTickets",
+                                            "shopProducts",
+                                            "packages",
+                                            "subscriptionItems"
+                                          ],
+                                          "description": "Product type of the limited item."
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "type"
+                                      ],
+                                      "additionalProperties": false,
+                                      "description": "Product or package the coupon is limited to."
+                                    },
+                                    "description": "Items the coupon applies to when limits are enabled."
+                                  }
+                                },
+                                "required": [
+                                  "enabled",
+                                  "values"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "limitedRedemption": {
+                                "description": "Redemption limits for the coupon.",
+                                "type": "object",
+                                "properties": {
+                                  "enabled": {
+                                    "type": "boolean",
+                                    "description": "Whether redemption limits are enabled."
+                                  },
+                                  "usage": {
+                                    "type": "number",
+                                    "description": "Current redemption count."
+                                  },
+                                  "value": {
+                                    "type": "number",
+                                    "description": "Maximum redemption count."
+                                  }
+                                },
+                                "required": [
+                                  "enabled",
+                                  "usage",
+                                  "value"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "percentOff": {
+                                "description": "Percentage discount.",
+                                "type": "number"
+                              },
+                              "productTypes": {
+                                "description": "Product types the coupon applies to.",
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "enum": [
+                                    "roomBookings",
+                                    "eventSpaceBookings",
+                                    "conferenceRoomBookings",
+                                    "meetingRoomBookings",
+                                    "phoneBoothBookings",
+                                    "stationBookings",
+                                    "studioBookings",
+                                    "hotDeskBookings",
+                                    "dedicatedDeskBookings",
+                                    "officeBookings",
+                                    "parkingBookings",
+                                    "equipmentBookings",
+                                    "eventTickets",
+                                    "shopProducts",
+                                    "packages",
+                                    "subscriptionItems"
+                                  ]
+                                }
+                              }
+                            },
+                            "required": [
+                              "id"
+                            ],
+                            "additionalProperties": false,
+                            "description": "Granted coupon details."
+                          }
+                        },
+                        "required": [
+                          "coupon"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "Coupons granted to members on this plan."
+                    },
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "description": "Unique identifier of the plan."
+                    },
+                    "locale": {
+                      "type": "string",
+                      "description": "Language detected in the description, empty when it cannot be told."
+                    },
+                    "noticeDays": {
+                      "type": "number",
+                      "description": "Days of notice a member gives before a subscription to the plan can end. Copied to the subscription item when it is created."
+                    },
+                    "period": {
+                      "type": "string",
+                      "enum": [
+                        "day",
+                        "week",
+                        "month",
+                        "threeMonths",
+                        "sixMonths",
+                        "year"
+                      ],
+                      "description": "Billing period of the plan."
+                    },
+                    "price": {
+                      "type": "number",
+                      "description": "Price of the plan per billing period."
+                    },
+                    "selfCancellationType": {
+                      "type": "string",
+                      "enum": [
+                        "immediate",
+                        "request"
+                      ],
+                      "description": "How a member cancels a subscription to the plan: `immediate` ends it on the day the member picks, `request` waits for an administrator to approve it."
+                    },
+                    "selfSignup": {
+                      "type": "object",
+                      "properties": {
+                        "contract": {
+                          "description": "Contract the customer signs to start a subscription from an immediate sign-up. Left out when none is required.",
+                          "type": "object",
+                          "properties": {
+                            "templateRef": {
+                              "type": "string",
+                              "format": "uuid",
+                              "description": "ID of the contract template."
+                            }
+                          },
+                          "required": [
+                            "templateRef"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "enabled": {
+                          "type": "boolean",
+                          "description": "Whether members can sign up to this plan themselves."
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "immediate",
+                            "request"
+                          ],
+                          "description": "Whether a sign-up starts immediately or waits for an admin."
+                        }
+                      },
+                      "required": [
+                        "enabled",
+                        "type"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Self sign-up settings."
+                    },
+                    "setupFee": {
+                      "type": "number",
+                      "description": "One-time fee charged when subscribing."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Display name of the plan, such as Monthly."
+                    },
+                    "updateDate": {
+                      "description": "ISO timestamp of when the plan last changed.",
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "upsells": {
+                      "type": "object",
+                      "properties": {
+                        "plans": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "format": "uuid",
+                            "description": "Plan id."
+                          },
+                          "description": "Plans offered as upgrades, in order."
+                        }
+                      },
+                      "required": [
+                        "plans"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Plans a customer on this plan can upgrade to."
+                    }
+                  },
+                  "required": [
+                    "commitmentCycles",
+                    "createDate",
+                    "credits",
+                    "crossSells",
+                    "customTax",
+                    "dayPasses",
+                    "deposit",
+                    "description",
+                    "grantedDiscounts",
+                    "id",
+                    "locale",
+                    "noticeDays",
+                    "period",
+                    "price",
+                    "selfCancellationType",
+                    "selfSignup",
+                    "setupFee",
+                    "title",
+                    "upsells"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "The membership's plans, in the order they are shown."
+              },
+              "printing": {
+                "type": "object",
+                "properties": {
+                  "ezeepBlueGroupRef": {
+                    "description": "ezeep Blue printing group reference.",
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Printing group members of this membership join."
+              },
+              "title": {
+                "type": "string",
+                "description": "Display name of the membership, such as Flex membership."
+              },
+              "updateDate": {
+                "description": "ISO timestamp of when the membership last changed.",
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "access",
+              "createDate",
+              "description",
+              "exclusiveAccess",
+              "id",
+              "locale",
+              "locationRef",
+              "media",
+              "plans",
+              "printing",
+              "title"
+            ],
+            "additionalProperties": false,
+            "description": "The membership."
+          }
+        },
+        "required": [
+          "membership"
+        ],
+        "additionalProperties": false
+      },
+      "createMembershipMedia": {
+        "type": "object",
+        "properties": {
+          "media": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "description": "Storage key of the media file. Pass it as media[0].key when creating or updating a plan."
+              },
+              "mimeType": {
+                "type": "string",
+                "enum": [
+                  "image/gif",
+                  "image/jpeg",
+                  "image/png",
+                  "image/webp"
+                ],
+                "description": "MIME type of the image file."
+              },
+              "size": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Size of the image file in bytes."
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "uploaded",
+                  "attached"
+                ],
+                "description": "Upload status. pending: the file has not been received yet. uploaded: the file is stored and can be attached to a plan. attached: a plan references the file."
+              },
+              "upload": {
+                "type": "object",
+                "properties": {
+                  "expirationDate": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "ISO timestamp after which the upload URL is rejected."
+                  },
+                  "headers": {
+                    "type": "object",
+                    "properties": {
+                      "Content-Length": {
+                        "type": "string",
+                        "description": "Must equal the size declared when the upload was created."
+                      },
+                      "Content-Type": {
+                        "type": "string",
+                        "description": "Must equal the mimeType declared when the upload was created."
+                      }
+                    },
+                    "required": [
+                      "Content-Length",
+                      "Content-Type"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Headers the PUT request must send exactly as given; the signature covers them."
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "PUT"
+                    ],
+                    "description": "HTTP method of the upload request."
+                  },
+                  "url": {
+                    "type": "string",
+                    "description": "Presigned URL to send the raw file bytes to."
+                  }
+                },
+                "required": [
+                  "expirationDate",
+                  "headers",
+                  "method",
+                  "url"
+                ],
+                "additionalProperties": false,
+                "description": "How to upload the file. Send the raw bytes as the request body, not a multipart form."
+              }
+            },
+            "required": [
+              "key",
+              "mimeType",
+              "size",
+              "status",
+              "upload"
+            ],
+            "additionalProperties": false,
+            "description": "The created media upload."
+          }
+        },
+        "required": [
+          "media"
+        ],
+        "additionalProperties": false
       },
       "resourcePage": {
         "type": "object",
@@ -65138,6 +66706,11 @@
                     "audience": {
                       "type": "object",
                       "properties": {
+                        "includeUsersWithoutMembership": {
+                          "default": false,
+                          "description": "Whether the campaign also reaches the people of the network who are neither a member nor a nonmember of any location, such as those who signed up in the member app without joining one. They get it whatever the rules, and administrators are left out. Only an administrator with write access to campaigns in all locations can turn it on. Defaults to false.",
+                          "type": "boolean"
+                        },
                         "locationRefs": {
                           "description": "IDs of the locations whose active members the rules choose from.",
                           "minItems": 1,
@@ -65403,7 +66976,7 @@
                           "maxLength": 1000
                         },
                         "link": {
-                          "description": "Link to a member web portal page, under /suite, that the notification opens in the member app. The member app home when omitted.",
+                          "description": "Link to a member web portal page, under /suite, that the notification opens in the member app. A link to the member web portal's home page opens the member app home. The member app home when omitted.",
                           "type": "string",
                           "maxLength": 2000
                         },
@@ -65457,6 +67030,11 @@
                     "audience": {
                       "type": "object",
                       "properties": {
+                        "includeUsersWithoutMembership": {
+                          "default": false,
+                          "description": "Whether the campaign also reaches the people of the network who are neither a member nor a nonmember of any location, such as those who signed up in the member app without joining one. They get it whatever the rules, and administrators are left out. Only an administrator with write access to campaigns in all locations can turn it on. Defaults to false.",
+                          "type": "boolean"
+                        },
                         "locationRefs": {
                           "description": "IDs of the locations whose active members the rules choose from.",
                           "minItems": 1,
@@ -65722,7 +67300,7 @@
                           "maxLength": 1000
                         },
                         "link": {
-                          "description": "Link to a member web portal page, under /suite, that the notification opens in the member app. The member app home when omitted.",
+                          "description": "Link to a member web portal page, under /suite, that the notification opens in the member app. A link to the member web portal's home page opens the member app home. The member app home when omitted.",
                           "type": "string",
                           "maxLength": 2000
                         },
@@ -65993,7 +67571,7 @@
         },
         "required": true
       },
-      "createMembership": {
+      "createCommunityMembership": {
         "required": true,
         "content": {
           "application/json": {
@@ -68552,6 +70130,794 @@
               },
               "required": [
                 "media"
+              ]
+            }
+          }
+        },
+        "required": true
+      },
+      "createMembership": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "membership": {
+                  "type": "object",
+                  "properties": {
+                    "access": {
+                      "default": {},
+                      "description": "Door access groups members of this membership join.",
+                      "type": "object",
+                      "properties": {
+                        "avigilonAltaGroupRef": {
+                          "description": "Avigilon Alta access group reference.",
+                          "type": "number"
+                        },
+                        "brivoGroupRef": {
+                          "description": "Brivo access group reference.",
+                          "type": "number"
+                        },
+                        "kisiGroupRef": {
+                          "description": "Kisi access group reference.",
+                          "type": "number"
+                        },
+                        "saltoksAccessGroupRef": {
+                          "description": "Salto KS access group reference.",
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "tapkeyGroupRef": {
+                          "description": "Tapkey access group reference.",
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "unifiAccessGroupRef": {
+                          "description": "UniFi Access policy reference.",
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "description": {
+                      "default": "",
+                      "description": "Description of the membership.",
+                      "type": "string"
+                    },
+                    "exclusiveAccess": {
+                      "default": {
+                        "benefitRefs": [],
+                        "resourceRefs": []
+                      },
+                      "description": "Resources and benefits exclusive to members of this membership.",
+                      "type": "object",
+                      "properties": {
+                        "benefitRefs": {
+                          "default": [],
+                          "description": "Benefits only members can use.",
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "format": "uuid"
+                          }
+                        },
+                        "resourceRefs": {
+                          "default": [],
+                          "description": "Resources only members can book.",
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "format": "uuid"
+                          }
+                        }
+                      }
+                    },
+                    "media": {
+                      "default": [],
+                      "description": "Images of the membership, uploaded through the media upload first. The url is generated server-side.",
+                      "maxItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string",
+                            "description": "Storage key returned by the media upload."
+                          }
+                        },
+                        "required": [
+                          "key"
+                        ]
+                      }
+                    },
+                    "printing": {
+                      "default": {},
+                      "description": "Printing group members of this membership join.",
+                      "type": "object",
+                      "properties": {
+                        "ezeepBlueGroupRef": {
+                          "description": "ezeep Blue printing group reference.",
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Display name of the membership, such as Flex membership."
+                    },
+                    "locationRef": {
+                      "type": "string",
+                      "format": "uuid",
+                      "description": "ID of the location the membership belongs to."
+                    },
+                    "plans": {
+                      "minItems": 1,
+                      "maxItems": 50,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "commitmentCycles": {
+                            "default": 0,
+                            "description": "Number of billing cycles a member commits to.",
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1000
+                          },
+                          "credits": {
+                            "default": 0,
+                            "description": "Credits included in each billing period.",
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000
+                          },
+                          "crossSells": {
+                            "description": "Plans members can buy together with this plan. Kept as stored when omitted.",
+                            "type": "object",
+                            "properties": {
+                              "plans": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "format": "uuid"
+                                },
+                                "description": "Plans of the same location and cycle, in the order they are offered."
+                              }
+                            },
+                            "required": [
+                              "plans"
+                            ]
+                          },
+                          "customTax": {
+                            "default": {
+                              "enabled": false,
+                              "rate": 0
+                            },
+                            "description": "Tax rate that overrides the location's.",
+                            "type": "object",
+                            "properties": {
+                              "enabled": {
+                                "default": false,
+                                "description": "Whether the plan uses its own tax rate.",
+                                "type": "boolean"
+                              },
+                              "rate": {
+                                "default": 0,
+                                "description": "Tax rate as a percentage.",
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "dayPasses": {
+                            "default": 0,
+                            "description": "Day passes included in each billing period.",
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "deposit": {
+                            "default": 0,
+                            "description": "Security deposit in major units, charged once when the subscription starts and held until it ends.",
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "description": {
+                            "default": "",
+                            "description": "Description of the plan itself; leave it empty to show the membership's.",
+                            "type": "string"
+                          },
+                          "grantedDiscounts": {
+                            "default": [],
+                            "description": "Coupons granted to members on this plan.",
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "coupon": {
+                                  "type": "object",
+                                  "properties": {
+                                    "amountOff": {
+                                      "description": "Fixed discount amount.",
+                                      "type": "number"
+                                    },
+                                    "currencyCode": {
+                                      "description": "Currency code for amountOff.",
+                                      "type": "string"
+                                    },
+                                    "id": {
+                                      "type": "string",
+                                      "format": "uuid",
+                                      "description": "Unique identifier of the coupon."
+                                    },
+                                    "percentOff": {
+                                      "description": "Percentage discount.",
+                                      "type": "number"
+                                    },
+                                    "productTypes": {
+                                      "description": "Product types the coupon applies to.",
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "enum": [
+                                          "roomBookings",
+                                          "eventSpaceBookings",
+                                          "conferenceRoomBookings",
+                                          "meetingRoomBookings",
+                                          "phoneBoothBookings",
+                                          "stationBookings",
+                                          "studioBookings",
+                                          "hotDeskBookings",
+                                          "dedicatedDeskBookings",
+                                          "officeBookings",
+                                          "parkingBookings",
+                                          "equipmentBookings",
+                                          "eventTickets",
+                                          "shopProducts",
+                                          "packages",
+                                          "subscriptionItems"
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "id"
+                                  ],
+                                  "description": "Coupon to grant."
+                                }
+                              },
+                              "required": [
+                                "coupon"
+                              ]
+                            }
+                          },
+                          "noticeDays": {
+                            "description": "Days of notice a member gives before a subscription to the plan can end. Kept as stored when omitted; a new plan needs no notice.",
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 365
+                          },
+                          "period": {
+                            "type": "string",
+                            "enum": [
+                              "day",
+                              "week",
+                              "month",
+                              "threeMonths",
+                              "sixMonths",
+                              "year"
+                            ],
+                            "description": "Billing period of the plan."
+                          },
+                          "price": {
+                            "type": "number",
+                            "minimum": 0,
+                            "description": "Price of the plan per billing period."
+                          },
+                          "selfCancellationType": {
+                            "description": "How a member cancels a subscription to the plan: `immediate` ends it on the day the member picks, `request` waits for an administrator to approve it. Kept as stored when omitted; a new plan uses `request`.",
+                            "type": "string",
+                            "enum": [
+                              "immediate",
+                              "request"
+                            ]
+                          },
+                          "selfSignup": {
+                            "default": {
+                              "enabled": false,
+                              "type": "immediate"
+                            },
+                            "description": "Self sign-up settings.",
+                            "type": "object",
+                            "properties": {
+                              "contract": {
+                                "description": "Contract the customer signs to start a subscription from an immediate sign-up. Leave it out when none is required.",
+                                "type": "object",
+                                "properties": {
+                                  "templateRef": {
+                                    "type": "string",
+                                    "format": "uuid",
+                                    "description": "ID of a contract template of the plan's location."
+                                  }
+                                },
+                                "required": [
+                                  "templateRef"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "enabled": {
+                                "default": false,
+                                "description": "Whether members can sign up themselves.",
+                                "type": "boolean"
+                              },
+                              "type": {
+                                "default": "immediate",
+                                "description": "Whether a sign-up starts immediately or waits for an admin.",
+                                "type": "string",
+                                "enum": [
+                                  "immediate",
+                                  "request"
+                                ]
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "setupFee": {
+                            "default": 0,
+                            "description": "One-time fee charged when subscribing.",
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "title": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "Display name of the plan, such as Monthly."
+                          },
+                          "upsells": {
+                            "description": "Plans a customer on this plan can upgrade to. Kept as stored when omitted.",
+                            "type": "object",
+                            "properties": {
+                              "plans": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "format": "uuid"
+                                },
+                                "description": "Plans of the same location and cycle, in the order they are offered."
+                              }
+                            },
+                            "required": [
+                              "plans"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "period",
+                          "price",
+                          "title"
+                        ]
+                      },
+                      "description": "The membership's plans, in the order they are shown."
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "locationRef",
+                    "plans"
+                  ]
+                }
+              },
+              "required": [
+                "membership"
+              ]
+            }
+          }
+        },
+        "required": true
+      },
+      "createMembershipMedia": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "media": {
+                  "type": "object",
+                  "properties": {
+                    "mimeType": {
+                      "type": "string",
+                      "enum": [
+                        "image/gif",
+                        "image/jpeg",
+                        "image/png",
+                        "image/webp"
+                      ],
+                      "description": "MIME type of the file to upload."
+                    },
+                    "size": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "exclusiveMinimum": true,
+                      "maximum": 5242880,
+                      "description": "Size of the file in bytes. The upload is rejected when the body length differs."
+                    }
+                  },
+                  "required": [
+                    "mimeType",
+                    "size"
+                  ],
+                  "description": "File to upload."
+                }
+              },
+              "required": [
+                "media"
+              ]
+            }
+          }
+        },
+        "required": true
+      },
+      "updateMembership": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "membership": {
+                  "type": "object",
+                  "properties": {
+                    "access": {
+                      "type": "object",
+                      "properties": {
+                        "avigilonAltaGroupRef": {
+                          "description": "Avigilon Alta access group reference.",
+                          "type": "number"
+                        },
+                        "brivoGroupRef": {
+                          "description": "Brivo access group reference.",
+                          "type": "number"
+                        },
+                        "kisiGroupRef": {
+                          "description": "Kisi access group reference.",
+                          "type": "number"
+                        },
+                        "saltoksAccessGroupRef": {
+                          "description": "Salto KS access group reference.",
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "tapkeyGroupRef": {
+                          "description": "Tapkey access group reference.",
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "unifiAccessGroupRef": {
+                          "description": "UniFi Access policy reference.",
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "exclusiveAccess": {
+                      "type": "object",
+                      "properties": {
+                        "benefitRefs": {
+                          "default": [],
+                          "description": "Benefits only members can use.",
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "format": "uuid"
+                          }
+                        },
+                        "resourceRefs": {
+                          "default": [],
+                          "description": "Resources only members can book.",
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "format": "uuid"
+                          }
+                        }
+                      }
+                    },
+                    "media": {
+                      "maxItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string",
+                            "description": "Storage key returned by the media upload."
+                          }
+                        },
+                        "required": [
+                          "key"
+                        ]
+                      }
+                    },
+                    "printing": {
+                      "type": "object",
+                      "properties": {
+                        "ezeepBlueGroupRef": {
+                          "description": "ezeep Blue printing group reference.",
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Display name of the membership, such as Flex membership."
+                    },
+                    "plans": {
+                      "description": "The membership's complete list of plans, in the order they are shown: a plan with an id is replaced, one without is created, and one left out is deleted.",
+                      "minItems": 1,
+                      "maxItems": 50,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "commitmentCycles": {
+                            "default": 0,
+                            "description": "Number of billing cycles a member commits to.",
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 1000
+                          },
+                          "credits": {
+                            "default": 0,
+                            "description": "Credits included in each billing period.",
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000
+                          },
+                          "crossSells": {
+                            "description": "Plans members can buy together with this plan. Kept as stored when omitted.",
+                            "type": "object",
+                            "properties": {
+                              "plans": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "format": "uuid"
+                                },
+                                "description": "Plans of the same location and cycle, in the order they are offered."
+                              }
+                            },
+                            "required": [
+                              "plans"
+                            ]
+                          },
+                          "customTax": {
+                            "default": {
+                              "enabled": false,
+                              "rate": 0
+                            },
+                            "description": "Tax rate that overrides the location's.",
+                            "type": "object",
+                            "properties": {
+                              "enabled": {
+                                "default": false,
+                                "description": "Whether the plan uses its own tax rate.",
+                                "type": "boolean"
+                              },
+                              "rate": {
+                                "default": 0,
+                                "description": "Tax rate as a percentage.",
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "dayPasses": {
+                            "default": 0,
+                            "description": "Day passes included in each billing period.",
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "deposit": {
+                            "default": 0,
+                            "description": "Security deposit in major units, charged once when the subscription starts and held until it ends.",
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "description": {
+                            "default": "",
+                            "description": "Description of the plan itself; leave it empty to show the membership's.",
+                            "type": "string"
+                          },
+                          "grantedDiscounts": {
+                            "default": [],
+                            "description": "Coupons granted to members on this plan.",
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "coupon": {
+                                  "type": "object",
+                                  "properties": {
+                                    "amountOff": {
+                                      "description": "Fixed discount amount.",
+                                      "type": "number"
+                                    },
+                                    "currencyCode": {
+                                      "description": "Currency code for amountOff.",
+                                      "type": "string"
+                                    },
+                                    "id": {
+                                      "type": "string",
+                                      "format": "uuid",
+                                      "description": "Unique identifier of the coupon."
+                                    },
+                                    "percentOff": {
+                                      "description": "Percentage discount.",
+                                      "type": "number"
+                                    },
+                                    "productTypes": {
+                                      "description": "Product types the coupon applies to.",
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "enum": [
+                                          "roomBookings",
+                                          "eventSpaceBookings",
+                                          "conferenceRoomBookings",
+                                          "meetingRoomBookings",
+                                          "phoneBoothBookings",
+                                          "stationBookings",
+                                          "studioBookings",
+                                          "hotDeskBookings",
+                                          "dedicatedDeskBookings",
+                                          "officeBookings",
+                                          "parkingBookings",
+                                          "equipmentBookings",
+                                          "eventTickets",
+                                          "shopProducts",
+                                          "packages",
+                                          "subscriptionItems"
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "id"
+                                  ],
+                                  "description": "Coupon to grant."
+                                }
+                              },
+                              "required": [
+                                "coupon"
+                              ]
+                            }
+                          },
+                          "noticeDays": {
+                            "description": "Days of notice a member gives before a subscription to the plan can end. Kept as stored when omitted; a new plan needs no notice.",
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 365
+                          },
+                          "period": {
+                            "type": "string",
+                            "enum": [
+                              "day",
+                              "week",
+                              "month",
+                              "threeMonths",
+                              "sixMonths",
+                              "year"
+                            ],
+                            "description": "Billing period of the plan."
+                          },
+                          "price": {
+                            "type": "number",
+                            "minimum": 0,
+                            "description": "Price of the plan per billing period."
+                          },
+                          "selfCancellationType": {
+                            "description": "How a member cancels a subscription to the plan: `immediate` ends it on the day the member picks, `request` waits for an administrator to approve it. Kept as stored when omitted; a new plan uses `request`.",
+                            "type": "string",
+                            "enum": [
+                              "immediate",
+                              "request"
+                            ]
+                          },
+                          "selfSignup": {
+                            "default": {
+                              "enabled": false,
+                              "type": "immediate"
+                            },
+                            "description": "Self sign-up settings.",
+                            "type": "object",
+                            "properties": {
+                              "contract": {
+                                "description": "Contract the customer signs to start a subscription from an immediate sign-up. Leave it out when none is required.",
+                                "type": "object",
+                                "properties": {
+                                  "templateRef": {
+                                    "type": "string",
+                                    "format": "uuid",
+                                    "description": "ID of a contract template of the plan's location."
+                                  }
+                                },
+                                "required": [
+                                  "templateRef"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "enabled": {
+                                "default": false,
+                                "description": "Whether members can sign up themselves.",
+                                "type": "boolean"
+                              },
+                              "type": {
+                                "default": "immediate",
+                                "description": "Whether a sign-up starts immediately or waits for an admin.",
+                                "type": "string",
+                                "enum": [
+                                  "immediate",
+                                  "request"
+                                ]
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "setupFee": {
+                            "default": 0,
+                            "description": "One-time fee charged when subscribing.",
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "title": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "Display name of the plan, such as Monthly."
+                          },
+                          "upsells": {
+                            "description": "Plans a customer on this plan can upgrade to. Kept as stored when omitted.",
+                            "type": "object",
+                            "properties": {
+                              "plans": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "format": "uuid"
+                                },
+                                "description": "Plans of the same location and cycle, in the order they are offered."
+                              }
+                            },
+                            "required": [
+                              "plans"
+                            ]
+                          },
+                          "id": {
+                            "description": "ID of a plan to keep; leave it out for a new plan.",
+                            "type": "string",
+                            "format": "uuid"
+                          }
+                        },
+                        "required": [
+                          "period",
+                          "price",
+                          "title"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "membership"
               ]
             }
           }

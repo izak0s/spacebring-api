@@ -4,31 +4,17 @@ import type { Client } from "openapi-fetch";
 import { paginate, unwrap, unwrapProp, type SpacebringDefaults, type SpacebringRequestOptions } from "../../core.js";
 import type { components, operations, paths } from "../schema.js";
 
+/** A CommunityMembership entity as returned by the Spacebring API. */
+export type CommunityMembership = NonNullable<components["schemas"]["membership"]>;
+
 /** A Company entity as returned by the Spacebring API. */
 export type Company = NonNullable<components["schemas"]["company"]>;
 
 /** A CompanyMedia entity as returned by the Spacebring API. */
 export type CompanyMedia = NonNullable<operations["createCompanyMedia"]["responses"][201]["content"]["application/json"]["media"]>;
 
-/** A Membership entity as returned by the Spacebring API. */
-export type Membership = NonNullable<components["schemas"]["membership"]>;
-
-/** Query parameters for `sb.community.companies.list()`. */
-export interface GetCompaniesQuery {
-  /** The id of the location. */
-  locationRef: string;
-  /** The number of items to return */
-  limit?: number;
-  /** Token to retrieve the next page of results. */
-  nextPageToken?: string;
-  /** Filter by company's title */
-  title?: string;
-  /** Filter by types. Pass them as comma separated values. */
-  types?: "member" | "nonmember";
-}
-
 /** Query parameters for `sb.community.memberships.listDeleted()`. */
-export interface GetMembershipsDeletedQuery {
+export interface GetCommunityMembershipsDeletedQuery {
   /** The id of the location. */
   locationRef: string;
   /** The number of items to return */
@@ -40,7 +26,7 @@ export interface GetMembershipsDeletedQuery {
 }
 
 /** Query parameters for `sb.community.memberships.list()`. */
-export interface GetMembershipsQuery {
+export interface GetCommunityMembershipsQuery {
   /** Filter by company reference */
   companyRef?: string;
   /** The id of the location. */
@@ -59,20 +45,34 @@ export interface GetMembershipsQuery {
   types?: "member" | "nonmember";
 }
 
+/** Query parameters for `sb.community.companies.list()`. */
+export interface GetCompaniesQuery {
+  /** The id of the location. */
+  locationRef: string;
+  /** The number of items to return */
+  limit?: number;
+  /** Token to retrieve the next page of results. */
+  nextPageToken?: string;
+  /** Filter by company's title */
+  title?: string;
+  /** Filter by types. Pass them as comma separated values. */
+  types?: "member" | "nonmember";
+}
+
+/** Request body for `sb.community.memberships.create()`. */
+export type CreateCommunityMembershipBody = NonNullable<operations["createCommunityMembership"]["requestBody"]>["content"]["application/json"];
+
 /** Request body for `sb.community.companies.create()`. */
 export type CreateCompanyBody = NonNullable<NonNullable<operations["createCompany"]["requestBody"]>["content"]["application/json"]["company"]>;
 
 /** Request body for `sb.community.companies.createMedia()`. */
 export type CreateCompanyMediaBody = NonNullable<NonNullable<operations["createCompanyMedia"]["requestBody"]>["content"]["application/json"]["media"]>;
 
-/** Request body for `sb.community.memberships.create()`. */
-export type CreateMembershipBody = NonNullable<operations["createMembership"]["requestBody"]>["content"]["application/json"];
+/** Request body for `sb.community.memberships.update()`. */
+export type UpdateCommunityMembershipBody = NonNullable<NonNullable<operations["updateCommunityMembership"]["requestBody"]>["content"]["application/json"]["membership"]>;
 
 /** Request body for `sb.community.companies.update()`. */
 export type UpdateCompanyBody = NonNullable<NonNullable<operations["updateCompany"]["requestBody"]>["content"]["application/json"]["company"]>;
-
-/** Request body for `sb.community.memberships.update()`. */
-export type UpdateMembershipBody = NonNullable<NonNullable<operations["updateMembership"]["requestBody"]>["content"]["application/json"]["membership"]>;
 
 export function createCommunity(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
@@ -139,7 +139,7 @@ export function createCommunity(client: Client<paths>, defaults: SpacebringDefau
        *
        * Retrieve all memberships.
        */
-      async list(query: GetMembershipsQuery, options?: SpacebringRequestOptions): Promise<{ memberships?: Membership[]; nextPageToken?: string; searchQueryNext?: string }> {
+      async list(query: GetCommunityMembershipsQuery, options?: SpacebringRequestOptions): Promise<{ memberships?: CommunityMembership[]; nextPageToken?: string; searchQueryNext?: string }> {
         return unwrap(await client.GET("/community/memberships/v1", { params: { query }, signal: options?.signal }), "GET /community/memberships/v1");
       },
       /**
@@ -147,7 +147,7 @@ export function createCommunity(client: Client<paths>, defaults: SpacebringDefau
        *
        * Retrieve all memberships.
        */
-      iterate(query: Omit<GetMembershipsQuery, "nextPageToken">, options?: SpacebringRequestOptions): AsyncGenerator<Membership, void, undefined> {
+      iterate(query: Omit<GetCommunityMembershipsQuery, "nextPageToken">, options?: SpacebringRequestOptions): AsyncGenerator<CommunityMembership, void, undefined> {
         return paginate(
           async (nextPageToken: string | undefined) =>
             unwrap(await client.GET("/community/memberships/v1", { params: { query: { ...query, nextPageToken } }, signal: options?.signal }), "GET /community/memberships/v1"),
@@ -162,7 +162,7 @@ export function createCommunity(client: Client<paths>, defaults: SpacebringDefau
        * @param id The id of membership.
        * @param options Request options (abort signal).
        */
-      async get(id: string, options?: SpacebringRequestOptions): Promise<Membership> {
+      async get(id: string, options?: SpacebringRequestOptions): Promise<CommunityMembership> {
         return unwrapProp(await client.GET("/community/memberships/v1/{id}", { params: { path: { id } }, signal: options?.signal }), "membership", "GET /community/memberships/v1/{id}");
       },
       /**
@@ -170,7 +170,7 @@ export function createCommunity(client: Client<paths>, defaults: SpacebringDefau
        *
        * Create a membership and send an email invitation to join if type is member.
        */
-      async create(body: CreateMembershipBody, options?: SpacebringRequestOptions): Promise<Membership> {
+      async create(body: CreateCommunityMembershipBody, options?: SpacebringRequestOptions): Promise<CommunityMembership> {
         return unwrapProp(await client.POST("/community/memberships/v1", { body, signal: options?.signal }), "membership", "POST /community/memberships/v1");
       },
       /**
@@ -182,7 +182,7 @@ export function createCommunity(client: Client<paths>, defaults: SpacebringDefau
        * @param membership The `membership` payload.
        * @param options Request options (abort signal).
        */
-      async update(id: number, membership: UpdateMembershipBody, options?: SpacebringRequestOptions): Promise<Membership> {
+      async update(id: number, membership: UpdateCommunityMembershipBody, options?: SpacebringRequestOptions): Promise<CommunityMembership> {
         return unwrapProp(await client.PUT("/community/memberships/v1/{id}", { params: { path: { id } }, body: { membership }, signal: options?.signal }), "membership", "PUT /community/memberships/v1/{id}");
       },
       /**
@@ -201,7 +201,7 @@ export function createCommunity(client: Client<paths>, defaults: SpacebringDefau
        *
        * Retrieve all deleted memberships.
        */
-      iterateDeleted(query: Omit<GetMembershipsDeletedQuery, "nextPageToken">, options?: SpacebringRequestOptions): AsyncGenerator<Membership, void, undefined> {
+      iterateDeleted(query: Omit<GetCommunityMembershipsDeletedQuery, "nextPageToken">, options?: SpacebringRequestOptions): AsyncGenerator<CommunityMembership, void, undefined> {
         return paginate(
           async (nextPageToken: string | undefined) =>
             unwrap(await client.GET("/community/memberships/v1/deleted", { params: { query: { ...query, nextPageToken } }, signal: options?.signal }), "GET /community/memberships/v1/deleted"),
@@ -213,7 +213,7 @@ export function createCommunity(client: Client<paths>, defaults: SpacebringDefau
        *
        * Retrieve all deleted memberships.
        */
-      async listDeleted(query: GetMembershipsDeletedQuery, options?: SpacebringRequestOptions): Promise<{ memberships?: Membership[]; nextPageToken?: string }> {
+      async listDeleted(query: GetCommunityMembershipsDeletedQuery, options?: SpacebringRequestOptions): Promise<{ memberships?: CommunityMembership[]; nextPageToken?: string }> {
         return unwrap(await client.GET("/community/memberships/v1/deleted", { params: { query }, signal: options?.signal }), "GET /community/memberships/v1/deleted");
       },
     },

@@ -896,13 +896,13 @@ export interface paths {
          * Retrieve memberships
          * @description Retrieve all memberships. <h3>OAuth</h3>Required scopes: <code>memberships.readonly</code> or <code>memberships</code>
          */
-        get: operations["getMemberships"];
+        get: operations["getCommunityMemberships"];
         put?: never;
         /**
          * Create a membership
          * @description Create a membership and send an email invitation to join if type is member. <h3>OAuth</h3>Required scopes: <code>community</code>
          */
-        post: operations["createMembership"];
+        post: operations["createCommunityMembership"];
         delete?: never;
         options?: never;
         head?: never;
@@ -920,18 +920,18 @@ export interface paths {
          * Retrieve a membership
          * @description Retrieve a certain membership. <h3>OAuth</h3>Required scopes: <code>community.readonly</code> or <code>community</code>
          */
-        get: operations["getMembership"];
+        get: operations["getCommunityMembership"];
         /**
          * Update a membership
          * @description Update a certain membership. <h3>OAuth</h3>Required scopes: <code>community</code>
          */
-        put: operations["updateMembership"];
+        put: operations["updateCommunityMembership"];
         post?: never;
         /**
          * Delete a membership
          * @description Delete a certain membership. <h3>OAuth</h3>Required scopes: <code>community</code>
          */
-        delete: operations["deleteMembership"];
+        delete: operations["deleteCommunityMembership"];
         options?: never;
         head?: never;
         patch?: never;
@@ -948,7 +948,7 @@ export interface paths {
          * Retrieve deleted memberships
          * @description Retrieve all deleted memberships. <h3>OAuth</h3>Required scopes: <code>community.readonly</code> or <code>community</code>
          */
-        get: operations["getMembershipsDeleted"];
+        get: operations["getCommunityMembershipsDeleted"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1974,6 +1974,78 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/memberships/v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Retrieve memberships
+         * @description Retrieve the memberships of a location, each with its plans. A membership groups the plans customers subscribe to, such as a monthly and a yearly plan for the same desk. <h3>OAuth</h3>Required scopes: <code>plans.readonly</code> or <code>plans</code>
+         */
+        get: operations["getMemberships"];
+        put?: never;
+        /**
+         * Create a membership
+         * @description Create a membership with its plans. <h3>OAuth</h3>Required scopes: <code>plans</code>
+         */
+        post: operations["createMembership"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/memberships/v1/media": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create a media upload
+         * @description Create a media upload for a membership cover image. The response carries a presigned URL: send the raw file bytes with a PUT request within a minute, using exactly the headers returned. Once the file is stored, pass the returned key as <code>media[0].key</code> when creating or updating a membership within an hour; an image that is not attached by then is discarded. <h3>OAuth</h3>Required scopes: <code>plans</code>
+         */
+        post: operations["createMembershipMedia"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/memberships/v1/{membershipId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Retrieve a membership
+         * @description Retrieve a certain membership with its plans. <h3>OAuth</h3>Required scopes: <code>plans.readonly</code> or <code>plans</code>
+         */
+        get: operations["getMembership"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete a membership
+         * @description Delete a certain membership with all its plans. <h3>OAuth</h3>Required scopes: <code>plans</code>
+         */
+        delete: operations["deleteMembership"];
+        options?: never;
+        head?: never;
+        /**
+         * Update a membership
+         * @description Update a certain membership. Send <code>plans</code> to replace its whole list of plans: a plan with an id changes, a plan without one is created, and a plan left out is deleted. <h3>OAuth</h3>Required scopes: <code>plans</code>
+         */
+        patch: operations["updateMembership"];
+        trace?: never;
+    };
     "/networks/v1": {
         parameters: {
             query?: never;
@@ -2055,13 +2127,15 @@ export interface paths {
         };
         /**
          * Retrieve plans
-         * @description Retrieve all plans. <h3>OAuth</h3>Required scopes: <code>plans.readonly</code> or <code>plans</code>
+         * @deprecated
+         * @description Retrieve all plans. Deprecated: use <a href='/developer/api/memberships/retrieve-memberships'>Retrieve memberships</a> instead. Each membership lists its plans. <h3>OAuth</h3>Required scopes: <code>plans.readonly</code> or <code>plans</code>
          */
         get: operations["getPlans"];
         put?: never;
         /**
          * Create a plan
-         * @description Create a plan. <h3>OAuth</h3>Required scopes: <code>plans</code>
+         * @deprecated
+         * @description Create a plan. Deprecated: use <a href='/developer/api/memberships/create-a-membership'>Create a membership</a> instead. A membership is created with its plans. <h3>OAuth</h3>Required scopes: <code>plans</code>
          */
         post: operations["createPlan"];
         delete?: never;
@@ -2081,7 +2155,8 @@ export interface paths {
         put?: never;
         /**
          * Create a media upload
-         * @description Create a media upload for a plan cover image. The response carries a presigned URL: send the raw file bytes with a PUT request within a minute, using exactly the headers returned. Once the file is stored, pass the returned key as <code>media[0].key</code> when creating or updating a plan within an hour; an image that is not attached by then is discarded. <h3>OAuth</h3>Required scopes: <code>plans</code>
+         * @deprecated
+         * @description Create a media upload for a plan cover image. The response carries a presigned URL: send the raw file bytes with a PUT request within a minute, using exactly the headers returned. Once the file is stored, pass the returned key as <code>media[0].key</code> when creating or updating a plan within an hour; an image that is not attached by then is discarded. Deprecated: use <a href='/developer/api/memberships/create-a-media-upload'>Create a media upload</a> instead. It uploads a membership cover image. <h3>OAuth</h3>Required scopes: <code>plans</code>
          */
         post: operations["createPlanMedia"];
         delete?: never;
@@ -2099,21 +2174,24 @@ export interface paths {
         };
         /**
          * Retrieve a plan
-         * @description Retrieve a certain plan. <h3>OAuth</h3>Required scopes: <code>plans.readonly</code> or <code>plans</code>
+         * @deprecated
+         * @description Retrieve a certain plan. Deprecated: use <a href='/developer/api/memberships/retrieve-a-membership'>Retrieve a membership</a> instead. The plan is in the membership's <code>plans</code>. <h3>OAuth</h3>Required scopes: <code>plans.readonly</code> or <code>plans</code>
          */
         get: operations["getPlan"];
         put?: never;
         post?: never;
         /**
          * Delete a plan
-         * @description Delete a certain plan. <h3>OAuth</h3>Required scopes: <code>plans</code>
+         * @deprecated
+         * @description Delete a certain plan. Deprecated: use <a href='/developer/api/memberships/update-a-membership'>Update a membership</a> instead. Leave the plan out of <code>plans</code> to delete it. <h3>OAuth</h3>Required scopes: <code>plans</code>
          */
         delete: operations["deletePlan"];
         options?: never;
         head?: never;
         /**
          * Update a plan
-         * @description Update a certain plan. <h3>OAuth</h3>Required scopes: <code>plans</code>
+         * @deprecated
+         * @description Update a certain plan. Deprecated: use <a href='/developer/api/memberships/update-a-membership'>Update a membership</a> instead. Send the plan with its id in <code>plans</code> to change it. <h3>OAuth</h3>Required scopes: <code>plans</code>
          */
         patch: operations["updatePlan"];
         trace?: never;
@@ -6957,6 +7035,8 @@ export interface components {
             campaigns: {
                 /** @description Who receives the campaign. */
                 audience: {
+                    /** @description Whether the campaign also reaches the people of the network who are neither a member nor a nonmember of any location, such as those who signed up in the member app without joining one. They get it whatever the rules, and administrators are left out. */
+                    includeUsersWithoutMembership: boolean;
                     /** @description IDs of the locations whose active members the rules choose from. */
                     locationRefs: string[];
                     /** @description Rules a member or nonmember of the locations has to match at least one of. A person who matches several rules gets one message. With no rules, every active member of the locations matches, and no nonmember. */
@@ -7123,6 +7203,8 @@ export interface components {
             campaign: {
                 /** @description Who receives the campaign. */
                 audience: {
+                    /** @description Whether the campaign also reaches the people of the network who are neither a member nor a nonmember of any location, such as those who signed up in the member app without joining one. They get it whatever the rules, and administrators are left out. */
+                    includeUsersWithoutMembership: boolean;
                     /** @description IDs of the locations whose active members the rules choose from. */
                     locationRefs: string[];
                     /** @description Rules a member or nonmember of the locations has to match at least one of. A person who matches several rules gets one message. With no rules, every active member of the locations matches, and no nonmember. */
@@ -9695,6 +9777,21 @@ export interface components {
              * @description ID of the membership that created the post.
              */
             membershipRef?: string | null;
+            /** @description Users mentioned in the post text, where each mention is written as @ followed by the user's id. */
+            mentions?: {
+                /**
+                 * Format: uuid
+                 * @description Unique identifier of the mentioned user.
+                 */
+                id: string;
+                /**
+                 * @description Whether the mentioned user is a person or an AI agent. Absent when the users service no longer knows the user.
+                 * @enum {string}
+                 */
+                type?: "user" | "agent";
+                /** @description Full name of the mentioned user. Absent when the users service no longer knows the user, or when the user has blocked the caller. */
+                value?: string;
+            }[];
             /** @description Open Graph metadata for link previews. */
             og?: {
                 /** @description Open Graph description. */
@@ -9800,7 +9897,7 @@ export interface components {
             mentions?: {
                 /**
                  * Format: uuid
-                 * @description Unique identifier of the mention.
+                 * @description Unique identifier of the mentioned user.
                  */
                 id: string;
                 /**
@@ -9808,7 +9905,7 @@ export interface components {
                  * @enum {string}
                  */
                 type?: "user" | "agent";
-                /** @description Full name of the mentioned user. Absent when the users service no longer knows the user. */
+                /** @description Full name of the mentioned user. Absent when the users service no longer knows the user, or when the user has blocked the caller. */
                 value?: string;
             }[];
             /**
@@ -10296,6 +10393,465 @@ export interface components {
             taxId?: string;
             timezoneId?: components["schemas"]["timezoneId"];
             title?: string;
+        };
+        getMemberships: {
+            /** @description The location's memberships. */
+            memberships: {
+                /** @description Door access groups members of this membership join. */
+                access: {
+                    /** @description Avigilon Alta access group reference. */
+                    avigilonAltaGroupRef?: number;
+                    /** @description Brivo access group reference. */
+                    brivoGroupRef?: number;
+                    /** @description Kisi access group reference. */
+                    kisiGroupRef?: number;
+                    /**
+                     * Format: uuid
+                     * @description Salto KS access group reference.
+                     */
+                    saltoksAccessGroupRef?: string;
+                    /**
+                     * Format: uuid
+                     * @description Tapkey access group reference.
+                     */
+                    tapkeyGroupRef?: string;
+                    /** @description UniFi Access policy reference. */
+                    unifiAccessGroupRef?: string;
+                };
+                /**
+                 * Format: date-time
+                 * @description ISO timestamp of when the membership was created.
+                 */
+                createDate: string;
+                /** @description Description of the membership. */
+                description: string;
+                /** @description Resources and benefits exclusive to members of this membership. */
+                exclusiveAccess: {
+                    /** @description Benefits only members of this membership can use. */
+                    benefitRefs: string[];
+                    /** @description Resources only members of this membership can book. */
+                    resourceRefs: string[];
+                };
+                /**
+                 * Format: uuid
+                 * @description Unique identifier of the membership.
+                 */
+                id: string;
+                /** @description Language detected in the description, empty when it cannot be told. */
+                locale: string;
+                /**
+                 * Format: uuid
+                 * @description ID of the location the membership belongs to.
+                 */
+                locationRef: string;
+                /** @description Images of the membership. The first is its cover image. */
+                media: {
+                    /** @description Storage key of the image. */
+                    key: string;
+                    /** @description Address the image is served from. */
+                    url: string;
+                }[];
+                /** @description The membership's plans, in the order they are shown. */
+                plans: {
+                    /** @description Number of billing cycles a member commits to. */
+                    commitmentCycles: number;
+                    /**
+                     * Format: date-time
+                     * @description ISO timestamp of when the plan was created.
+                     */
+                    createDate: string;
+                    /** @description Credits included in each billing period. */
+                    credits: number;
+                    /** @description Plans members can buy together with this plan. */
+                    crossSells: {
+                        /** @description Plans offered with this plan, in order. */
+                        plans: string[];
+                    };
+                    /** @description Tax rate that overrides the location's. */
+                    customTax: {
+                        /** @description Whether the plan uses its own tax rate. */
+                        enabled: boolean;
+                        /** @description Tax rate as a percentage. */
+                        rate: number;
+                    };
+                    /** @description Day passes included in each billing period. */
+                    dayPasses: number;
+                    /** @description Security deposit in major units, charged once when the subscription starts and held until it ends. */
+                    deposit: number;
+                    /** @description Description of the plan, separate from its membership's. */
+                    description: string;
+                    /** @description Coupons granted to members on this plan. */
+                    grantedDiscounts: {
+                        /** @description Granted coupon details. */
+                        coupon: {
+                            /** @description Fixed discount amount. */
+                            amountOff?: number;
+                            /** @description Currency code for amountOff. */
+                            currencyCode?: string;
+                            /** @description Whether the coupon applies to credit purchases. */
+                            enabledForCredits?: boolean;
+                            /**
+                             * Format: uuid
+                             * @description Unique identifier of the coupon.
+                             */
+                            id: string;
+                            /** @description Item-level redemption limits. */
+                            limitedItems?: {
+                                /** @description Whether item-level limits are enabled. */
+                                enabled: boolean;
+                                /** @description Items the coupon applies to when limits are enabled. */
+                                values: {
+                                    /**
+                                     * Format: uuid
+                                     * @description Unique identifier of the limited item.
+                                     */
+                                    id: string;
+                                    /** @description Display name of the limited item. */
+                                    title?: string;
+                                    /**
+                                     * @description Product type of the limited item.
+                                     * @enum {string}
+                                     */
+                                    type: "roomBookings" | "eventSpaceBookings" | "conferenceRoomBookings" | "meetingRoomBookings" | "phoneBoothBookings" | "stationBookings" | "studioBookings" | "hotDeskBookings" | "dedicatedDeskBookings" | "officeBookings" | "parkingBookings" | "equipmentBookings" | "eventTickets" | "shopProducts" | "packages" | "subscriptionItems";
+                                }[];
+                            };
+                            /** @description Redemption limits for the coupon. */
+                            limitedRedemption?: {
+                                /** @description Whether redemption limits are enabled. */
+                                enabled: boolean;
+                                /** @description Current redemption count. */
+                                usage: number;
+                                /** @description Maximum redemption count. */
+                                value: number;
+                            };
+                            /** @description Percentage discount. */
+                            percentOff?: number;
+                            /** @description Product types the coupon applies to. */
+                            productTypes?: ("roomBookings" | "eventSpaceBookings" | "conferenceRoomBookings" | "meetingRoomBookings" | "phoneBoothBookings" | "stationBookings" | "studioBookings" | "hotDeskBookings" | "dedicatedDeskBookings" | "officeBookings" | "parkingBookings" | "equipmentBookings" | "eventTickets" | "shopProducts" | "packages" | "subscriptionItems")[];
+                        };
+                    }[];
+                    /**
+                     * Format: uuid
+                     * @description Unique identifier of the plan.
+                     */
+                    id: string;
+                    /** @description Language detected in the description, empty when it cannot be told. */
+                    locale: string;
+                    /** @description Days of notice a member gives before a subscription to the plan can end. Copied to the subscription item when it is created. */
+                    noticeDays: number;
+                    /**
+                     * @description Billing period of the plan.
+                     * @enum {string}
+                     */
+                    period: "day" | "week" | "month" | "threeMonths" | "sixMonths" | "year";
+                    /** @description Price of the plan per billing period. */
+                    price: number;
+                    /**
+                     * @description How a member cancels a subscription to the plan: `immediate` ends it on the day the member picks, `request` waits for an administrator to approve it.
+                     * @enum {string}
+                     */
+                    selfCancellationType: "immediate" | "request";
+                    /** @description Self sign-up settings. */
+                    selfSignup: {
+                        /** @description Contract the customer signs to start a subscription from an immediate sign-up. Left out when none is required. */
+                        contract?: {
+                            /**
+                             * Format: uuid
+                             * @description ID of the contract template.
+                             */
+                            templateRef: string;
+                        };
+                        /** @description Whether members can sign up to this plan themselves. */
+                        enabled: boolean;
+                        /**
+                         * @description Whether a sign-up starts immediately or waits for an admin.
+                         * @enum {string}
+                         */
+                        type: "immediate" | "request";
+                    };
+                    /** @description One-time fee charged when subscribing. */
+                    setupFee: number;
+                    /** @description Display name of the plan, such as Monthly. */
+                    title: string;
+                    /**
+                     * Format: date-time
+                     * @description ISO timestamp of when the plan last changed.
+                     */
+                    updateDate?: string;
+                    /** @description Plans a customer on this plan can upgrade to. */
+                    upsells: {
+                        /** @description Plans offered as upgrades, in order. */
+                        plans: string[];
+                    };
+                }[];
+                /** @description Printing group members of this membership join. */
+                printing: {
+                    /**
+                     * Format: uuid
+                     * @description ezeep Blue printing group reference.
+                     */
+                    ezeepBlueGroupRef?: string;
+                };
+                /** @description Display name of the membership, such as Flex membership. */
+                title: string;
+                /**
+                 * Format: date-time
+                 * @description ISO timestamp of when the membership last changed.
+                 */
+                updateDate?: string;
+            }[];
+            /** @description Pagination token to fetch the next page of results. */
+            nextPageToken?: string;
+            /** @description Search query parameters for the next page of results. Includes all filters used to fetch the current page. */
+            searchQueryNext?: string;
+        };
+        getMembership: {
+            /** @description The membership. */
+            membership: {
+                /** @description Door access groups members of this membership join. */
+                access: {
+                    /** @description Avigilon Alta access group reference. */
+                    avigilonAltaGroupRef?: number;
+                    /** @description Brivo access group reference. */
+                    brivoGroupRef?: number;
+                    /** @description Kisi access group reference. */
+                    kisiGroupRef?: number;
+                    /**
+                     * Format: uuid
+                     * @description Salto KS access group reference.
+                     */
+                    saltoksAccessGroupRef?: string;
+                    /**
+                     * Format: uuid
+                     * @description Tapkey access group reference.
+                     */
+                    tapkeyGroupRef?: string;
+                    /** @description UniFi Access policy reference. */
+                    unifiAccessGroupRef?: string;
+                };
+                /**
+                 * Format: date-time
+                 * @description ISO timestamp of when the membership was created.
+                 */
+                createDate: string;
+                /** @description Description of the membership. */
+                description: string;
+                /** @description Resources and benefits exclusive to members of this membership. */
+                exclusiveAccess: {
+                    /** @description Benefits only members of this membership can use. */
+                    benefitRefs: string[];
+                    /** @description Resources only members of this membership can book. */
+                    resourceRefs: string[];
+                };
+                /**
+                 * Format: uuid
+                 * @description Unique identifier of the membership.
+                 */
+                id: string;
+                /** @description Language detected in the description, empty when it cannot be told. */
+                locale: string;
+                /**
+                 * Format: uuid
+                 * @description ID of the location the membership belongs to.
+                 */
+                locationRef: string;
+                /** @description Images of the membership. The first is its cover image. */
+                media: {
+                    /** @description Storage key of the image. */
+                    key: string;
+                    /** @description Address the image is served from. */
+                    url: string;
+                }[];
+                /** @description The membership's plans, in the order they are shown. */
+                plans: {
+                    /** @description Number of billing cycles a member commits to. */
+                    commitmentCycles: number;
+                    /**
+                     * Format: date-time
+                     * @description ISO timestamp of when the plan was created.
+                     */
+                    createDate: string;
+                    /** @description Credits included in each billing period. */
+                    credits: number;
+                    /** @description Plans members can buy together with this plan. */
+                    crossSells: {
+                        /** @description Plans offered with this plan, in order. */
+                        plans: string[];
+                    };
+                    /** @description Tax rate that overrides the location's. */
+                    customTax: {
+                        /** @description Whether the plan uses its own tax rate. */
+                        enabled: boolean;
+                        /** @description Tax rate as a percentage. */
+                        rate: number;
+                    };
+                    /** @description Day passes included in each billing period. */
+                    dayPasses: number;
+                    /** @description Security deposit in major units, charged once when the subscription starts and held until it ends. */
+                    deposit: number;
+                    /** @description Description of the plan, separate from its membership's. */
+                    description: string;
+                    /** @description Coupons granted to members on this plan. */
+                    grantedDiscounts: {
+                        /** @description Granted coupon details. */
+                        coupon: {
+                            /** @description Fixed discount amount. */
+                            amountOff?: number;
+                            /** @description Currency code for amountOff. */
+                            currencyCode?: string;
+                            /** @description Whether the coupon applies to credit purchases. */
+                            enabledForCredits?: boolean;
+                            /**
+                             * Format: uuid
+                             * @description Unique identifier of the coupon.
+                             */
+                            id: string;
+                            /** @description Item-level redemption limits. */
+                            limitedItems?: {
+                                /** @description Whether item-level limits are enabled. */
+                                enabled: boolean;
+                                /** @description Items the coupon applies to when limits are enabled. */
+                                values: {
+                                    /**
+                                     * Format: uuid
+                                     * @description Unique identifier of the limited item.
+                                     */
+                                    id: string;
+                                    /** @description Display name of the limited item. */
+                                    title?: string;
+                                    /**
+                                     * @description Product type of the limited item.
+                                     * @enum {string}
+                                     */
+                                    type: "roomBookings" | "eventSpaceBookings" | "conferenceRoomBookings" | "meetingRoomBookings" | "phoneBoothBookings" | "stationBookings" | "studioBookings" | "hotDeskBookings" | "dedicatedDeskBookings" | "officeBookings" | "parkingBookings" | "equipmentBookings" | "eventTickets" | "shopProducts" | "packages" | "subscriptionItems";
+                                }[];
+                            };
+                            /** @description Redemption limits for the coupon. */
+                            limitedRedemption?: {
+                                /** @description Whether redemption limits are enabled. */
+                                enabled: boolean;
+                                /** @description Current redemption count. */
+                                usage: number;
+                                /** @description Maximum redemption count. */
+                                value: number;
+                            };
+                            /** @description Percentage discount. */
+                            percentOff?: number;
+                            /** @description Product types the coupon applies to. */
+                            productTypes?: ("roomBookings" | "eventSpaceBookings" | "conferenceRoomBookings" | "meetingRoomBookings" | "phoneBoothBookings" | "stationBookings" | "studioBookings" | "hotDeskBookings" | "dedicatedDeskBookings" | "officeBookings" | "parkingBookings" | "equipmentBookings" | "eventTickets" | "shopProducts" | "packages" | "subscriptionItems")[];
+                        };
+                    }[];
+                    /**
+                     * Format: uuid
+                     * @description Unique identifier of the plan.
+                     */
+                    id: string;
+                    /** @description Language detected in the description, empty when it cannot be told. */
+                    locale: string;
+                    /** @description Days of notice a member gives before a subscription to the plan can end. Copied to the subscription item when it is created. */
+                    noticeDays: number;
+                    /**
+                     * @description Billing period of the plan.
+                     * @enum {string}
+                     */
+                    period: "day" | "week" | "month" | "threeMonths" | "sixMonths" | "year";
+                    /** @description Price of the plan per billing period. */
+                    price: number;
+                    /**
+                     * @description How a member cancels a subscription to the plan: `immediate` ends it on the day the member picks, `request` waits for an administrator to approve it.
+                     * @enum {string}
+                     */
+                    selfCancellationType: "immediate" | "request";
+                    /** @description Self sign-up settings. */
+                    selfSignup: {
+                        /** @description Contract the customer signs to start a subscription from an immediate sign-up. Left out when none is required. */
+                        contract?: {
+                            /**
+                             * Format: uuid
+                             * @description ID of the contract template.
+                             */
+                            templateRef: string;
+                        };
+                        /** @description Whether members can sign up to this plan themselves. */
+                        enabled: boolean;
+                        /**
+                         * @description Whether a sign-up starts immediately or waits for an admin.
+                         * @enum {string}
+                         */
+                        type: "immediate" | "request";
+                    };
+                    /** @description One-time fee charged when subscribing. */
+                    setupFee: number;
+                    /** @description Display name of the plan, such as Monthly. */
+                    title: string;
+                    /**
+                     * Format: date-time
+                     * @description ISO timestamp of when the plan last changed.
+                     */
+                    updateDate?: string;
+                    /** @description Plans a customer on this plan can upgrade to. */
+                    upsells: {
+                        /** @description Plans offered as upgrades, in order. */
+                        plans: string[];
+                    };
+                }[];
+                /** @description Printing group members of this membership join. */
+                printing: {
+                    /**
+                     * Format: uuid
+                     * @description ezeep Blue printing group reference.
+                     */
+                    ezeepBlueGroupRef?: string;
+                };
+                /** @description Display name of the membership, such as Flex membership. */
+                title: string;
+                /**
+                 * Format: date-time
+                 * @description ISO timestamp of when the membership last changed.
+                 */
+                updateDate?: string;
+            };
+        };
+        createMembershipMedia: {
+            /** @description The created media upload. */
+            media: {
+                /** @description Storage key of the media file. Pass it as media[0].key when creating or updating a plan. */
+                key: string;
+                /**
+                 * @description MIME type of the image file.
+                 * @enum {string}
+                 */
+                mimeType: "image/gif" | "image/jpeg" | "image/png" | "image/webp";
+                /** @description Size of the image file in bytes. */
+                size: number;
+                /**
+                 * @description Upload status. pending: the file has not been received yet. uploaded: the file is stored and can be attached to a plan. attached: a plan references the file.
+                 * @enum {string}
+                 */
+                status: "pending" | "uploaded" | "attached";
+                /** @description How to upload the file. Send the raw bytes as the request body, not a multipart form. */
+                upload: {
+                    /**
+                     * Format: date-time
+                     * @description ISO timestamp after which the upload URL is rejected.
+                     */
+                    expirationDate: string;
+                    /** @description Headers the PUT request must send exactly as given; the signature covers them. */
+                    headers: {
+                        /** @description Must equal the size declared when the upload was created. */
+                        "Content-Length": string;
+                        /** @description Must equal the mimeType declared when the upload was created. */
+                        "Content-Type": string;
+                    };
+                    /**
+                     * @description HTTP method of the upload request.
+                     * @enum {string}
+                     */
+                    method: "PUT";
+                    /** @description Presigned URL to send the raw file bytes to. */
+                    url: string;
+                };
+            };
         };
         resourcePage: {
             /**
@@ -25244,6 +25800,11 @@ export interface components {
                     campaign: {
                         /** @description Who receives the campaign. An update replaces the whole audience with this one. */
                         audience: {
+                            /**
+                             * @description Whether the campaign also reaches the people of the network who are neither a member nor a nonmember of any location, such as those who signed up in the member app without joining one. They get it whatever the rules, and administrators are left out. Only an administrator with write access to campaigns in all locations can turn it on. Defaults to false.
+                             * @default false
+                             */
+                            includeUsersWithoutMembership?: boolean;
                             /** @description IDs of the locations whose active members the rules choose from. */
                             locationRefs: string[];
                             /** @description Rules a member or nonmember of the locations has to match at least one of, holding at most 5000 IDs together. Defaults to none, which reaches every active member of the locations. */
@@ -25344,7 +25905,7 @@ export interface components {
                              * @default
                              */
                             body?: string;
-                            /** @description Link to a member web portal page, under /suite, that the notification opens in the member app. The member app home when omitted. */
+                            /** @description Link to a member web portal page, under /suite, that the notification opens in the member app. A link to the member web portal's home page opens the member app home. The member app home when omitted. */
                             link?: string;
                             /**
                              * @description Title of the push notification. It can hold the variables {customer.name}, {customer.surname}, {customer.companyTitle}, filled in for each recipient, with an optional fallback after a pipe, such as {customer.name|there}, for a recipient without a value. Can be empty in a draft, but is needed to send it.
@@ -25371,6 +25932,11 @@ export interface components {
                     campaign: {
                         /** @description Who receives the campaign. An update replaces the whole audience with this one. */
                         audience?: {
+                            /**
+                             * @description Whether the campaign also reaches the people of the network who are neither a member nor a nonmember of any location, such as those who signed up in the member app without joining one. They get it whatever the rules, and administrators are left out. Only an administrator with write access to campaigns in all locations can turn it on. Defaults to false.
+                             * @default false
+                             */
+                            includeUsersWithoutMembership?: boolean;
                             /** @description IDs of the locations whose active members the rules choose from. */
                             locationRefs: string[];
                             /** @description Rules a member or nonmember of the locations has to match at least one of, holding at most 5000 IDs together. Defaults to none, which reaches every active member of the locations. */
@@ -25471,7 +26037,7 @@ export interface components {
                              * @default
                              */
                             body?: string;
-                            /** @description Link to a member web portal page, under /suite, that the notification opens in the member app. The member app home when omitted. */
+                            /** @description Link to a member web portal page, under /suite, that the notification opens in the member app. A link to the member web portal's home page opens the member app home. The member app home when omitted. */
                             link?: string;
                             /**
                              * @description Title of the push notification. It can hold the variables {customer.name}, {customer.surname}, {customer.companyTitle}, filled in for each recipient, with an optional fallback after a pipe, such as {customer.name|there}, for a recipient without a value. Can be empty in a draft, but is needed to send it.
@@ -25620,7 +26186,7 @@ export interface components {
                 };
             };
         };
-        createMembership: {
+        createCommunityMembership: {
             content: {
                 "application/json": {
                     membership: {
@@ -26758,6 +27324,419 @@ export interface components {
                         size: number;
                         /** @description Width of a video in pixels, required for a video, which apps use to lay it out before it loads. An image's dimensions are read from the uploaded file, so this is ignored for an image. */
                         width?: number;
+                    };
+                };
+            };
+        };
+        createMembership: {
+            content: {
+                "application/json": {
+                    membership: {
+                        /**
+                         * @description Door access groups members of this membership join.
+                         * @default {}
+                         */
+                        access?: {
+                            /** @description Avigilon Alta access group reference. */
+                            avigilonAltaGroupRef?: number;
+                            /** @description Brivo access group reference. */
+                            brivoGroupRef?: number;
+                            /** @description Kisi access group reference. */
+                            kisiGroupRef?: number;
+                            /**
+                             * Format: uuid
+                             * @description Salto KS access group reference.
+                             */
+                            saltoksAccessGroupRef?: string;
+                            /**
+                             * Format: uuid
+                             * @description Tapkey access group reference.
+                             */
+                            tapkeyGroupRef?: string;
+                            /** @description UniFi Access policy reference. */
+                            unifiAccessGroupRef?: string;
+                        };
+                        /**
+                         * @description Description of the membership.
+                         * @default
+                         */
+                        description?: string;
+                        /**
+                         * @description Resources and benefits exclusive to members of this membership.
+                         * @default {
+                         *       "benefitRefs": [],
+                         *       "resourceRefs": []
+                         *     }
+                         */
+                        exclusiveAccess?: {
+                            /**
+                             * @description Benefits only members can use.
+                             * @default []
+                             */
+                            benefitRefs?: string[];
+                            /**
+                             * @description Resources only members can book.
+                             * @default []
+                             */
+                            resourceRefs?: string[];
+                        };
+                        /**
+                         * @description Images of the membership, uploaded through the media upload first. The url is generated server-side.
+                         * @default []
+                         */
+                        media?: {
+                            /** @description Storage key returned by the media upload. */
+                            key: string;
+                        }[];
+                        /**
+                         * @description Printing group members of this membership join.
+                         * @default {}
+                         */
+                        printing?: {
+                            /**
+                             * Format: uuid
+                             * @description ezeep Blue printing group reference.
+                             */
+                            ezeepBlueGroupRef?: string;
+                        };
+                        /** @description Display name of the membership, such as Flex membership. */
+                        title: string;
+                        /**
+                         * Format: uuid
+                         * @description ID of the location the membership belongs to.
+                         */
+                        locationRef: string;
+                        /** @description The membership's plans, in the order they are shown. */
+                        plans: {
+                            /**
+                             * @description Number of billing cycles a member commits to.
+                             * @default 0
+                             */
+                            commitmentCycles?: number;
+                            /**
+                             * @description Credits included in each billing period.
+                             * @default 0
+                             */
+                            credits?: number;
+                            /** @description Plans members can buy together with this plan. Kept as stored when omitted. */
+                            crossSells?: {
+                                /** @description Plans of the same location and cycle, in the order they are offered. */
+                                plans: string[];
+                            };
+                            /**
+                             * @description Tax rate that overrides the location's.
+                             * @default {
+                             *       "enabled": false,
+                             *       "rate": 0
+                             *     }
+                             */
+                            customTax?: {
+                                /**
+                                 * @description Whether the plan uses its own tax rate.
+                                 * @default false
+                                 */
+                                enabled?: boolean;
+                                /**
+                                 * @description Tax rate as a percentage.
+                                 * @default 0
+                                 */
+                                rate?: number;
+                            };
+                            /**
+                             * @description Day passes included in each billing period.
+                             * @default 0
+                             */
+                            dayPasses?: number;
+                            /**
+                             * @description Security deposit in major units, charged once when the subscription starts and held until it ends.
+                             * @default 0
+                             */
+                            deposit?: number;
+                            /**
+                             * @description Description of the plan itself; leave it empty to show the membership's.
+                             * @default
+                             */
+                            description?: string;
+                            /**
+                             * @description Coupons granted to members on this plan.
+                             * @default []
+                             */
+                            grantedDiscounts?: {
+                                /** @description Coupon to grant. */
+                                coupon: {
+                                    /** @description Fixed discount amount. */
+                                    amountOff?: number;
+                                    /** @description Currency code for amountOff. */
+                                    currencyCode?: string;
+                                    /**
+                                     * Format: uuid
+                                     * @description Unique identifier of the coupon.
+                                     */
+                                    id: string;
+                                    /** @description Percentage discount. */
+                                    percentOff?: number;
+                                    /** @description Product types the coupon applies to. */
+                                    productTypes?: ("roomBookings" | "eventSpaceBookings" | "conferenceRoomBookings" | "meetingRoomBookings" | "phoneBoothBookings" | "stationBookings" | "studioBookings" | "hotDeskBookings" | "dedicatedDeskBookings" | "officeBookings" | "parkingBookings" | "equipmentBookings" | "eventTickets" | "shopProducts" | "packages" | "subscriptionItems")[];
+                                };
+                            }[];
+                            /** @description Days of notice a member gives before a subscription to the plan can end. Kept as stored when omitted; a new plan needs no notice. */
+                            noticeDays?: number;
+                            /**
+                             * @description Billing period of the plan.
+                             * @enum {string}
+                             */
+                            period: "day" | "week" | "month" | "threeMonths" | "sixMonths" | "year";
+                            /** @description Price of the plan per billing period. */
+                            price: number;
+                            /**
+                             * @description How a member cancels a subscription to the plan: `immediate` ends it on the day the member picks, `request` waits for an administrator to approve it. Kept as stored when omitted; a new plan uses `request`.
+                             * @enum {string}
+                             */
+                            selfCancellationType?: "immediate" | "request";
+                            /**
+                             * @description Self sign-up settings.
+                             * @default {
+                             *       "enabled": false,
+                             *       "type": "immediate"
+                             *     }
+                             */
+                            selfSignup?: {
+                                /** @description Contract the customer signs to start a subscription from an immediate sign-up. Leave it out when none is required. */
+                                contract?: {
+                                    /**
+                                     * Format: uuid
+                                     * @description ID of a contract template of the plan's location.
+                                     */
+                                    templateRef: string;
+                                };
+                                /**
+                                 * @description Whether members can sign up themselves.
+                                 * @default false
+                                 */
+                                enabled?: boolean;
+                                /**
+                                 * @description Whether a sign-up starts immediately or waits for an admin.
+                                 * @default immediate
+                                 * @enum {string}
+                                 */
+                                type?: "immediate" | "request";
+                            };
+                            /**
+                             * @description One-time fee charged when subscribing.
+                             * @default 0
+                             */
+                            setupFee?: number;
+                            /** @description Display name of the plan, such as Monthly. */
+                            title: string;
+                            /** @description Plans a customer on this plan can upgrade to. Kept as stored when omitted. */
+                            upsells?: {
+                                /** @description Plans of the same location and cycle, in the order they are offered. */
+                                plans: string[];
+                            };
+                        }[];
+                    };
+                };
+            };
+        };
+        createMembershipMedia: {
+            content: {
+                "application/json": {
+                    /** @description File to upload. */
+                    media: {
+                        /**
+                         * @description MIME type of the file to upload.
+                         * @enum {string}
+                         */
+                        mimeType: "image/gif" | "image/jpeg" | "image/png" | "image/webp";
+                        /** @description Size of the file in bytes. The upload is rejected when the body length differs. */
+                        size: number;
+                    };
+                };
+            };
+        };
+        updateMembership: {
+            content: {
+                "application/json": {
+                    membership: {
+                        access?: {
+                            /** @description Avigilon Alta access group reference. */
+                            avigilonAltaGroupRef?: number;
+                            /** @description Brivo access group reference. */
+                            brivoGroupRef?: number;
+                            /** @description Kisi access group reference. */
+                            kisiGroupRef?: number;
+                            /**
+                             * Format: uuid
+                             * @description Salto KS access group reference.
+                             */
+                            saltoksAccessGroupRef?: string;
+                            /**
+                             * Format: uuid
+                             * @description Tapkey access group reference.
+                             */
+                            tapkeyGroupRef?: string;
+                            /** @description UniFi Access policy reference. */
+                            unifiAccessGroupRef?: string;
+                        };
+                        description?: string;
+                        exclusiveAccess?: {
+                            /**
+                             * @description Benefits only members can use.
+                             * @default []
+                             */
+                            benefitRefs?: string[];
+                            /**
+                             * @description Resources only members can book.
+                             * @default []
+                             */
+                            resourceRefs?: string[];
+                        };
+                        media?: {
+                            /** @description Storage key returned by the media upload. */
+                            key: string;
+                        }[];
+                        printing?: {
+                            /**
+                             * Format: uuid
+                             * @description ezeep Blue printing group reference.
+                             */
+                            ezeepBlueGroupRef?: string;
+                        };
+                        /** @description Display name of the membership, such as Flex membership. */
+                        title?: string;
+                        /** @description The membership's complete list of plans, in the order they are shown: a plan with an id is replaced, one without is created, and one left out is deleted. */
+                        plans?: {
+                            /**
+                             * @description Number of billing cycles a member commits to.
+                             * @default 0
+                             */
+                            commitmentCycles?: number;
+                            /**
+                             * @description Credits included in each billing period.
+                             * @default 0
+                             */
+                            credits?: number;
+                            /** @description Plans members can buy together with this plan. Kept as stored when omitted. */
+                            crossSells?: {
+                                /** @description Plans of the same location and cycle, in the order they are offered. */
+                                plans: string[];
+                            };
+                            /**
+                             * @description Tax rate that overrides the location's.
+                             * @default {
+                             *       "enabled": false,
+                             *       "rate": 0
+                             *     }
+                             */
+                            customTax?: {
+                                /**
+                                 * @description Whether the plan uses its own tax rate.
+                                 * @default false
+                                 */
+                                enabled?: boolean;
+                                /**
+                                 * @description Tax rate as a percentage.
+                                 * @default 0
+                                 */
+                                rate?: number;
+                            };
+                            /**
+                             * @description Day passes included in each billing period.
+                             * @default 0
+                             */
+                            dayPasses?: number;
+                            /**
+                             * @description Security deposit in major units, charged once when the subscription starts and held until it ends.
+                             * @default 0
+                             */
+                            deposit?: number;
+                            /**
+                             * @description Description of the plan itself; leave it empty to show the membership's.
+                             * @default
+                             */
+                            description?: string;
+                            /**
+                             * @description Coupons granted to members on this plan.
+                             * @default []
+                             */
+                            grantedDiscounts?: {
+                                /** @description Coupon to grant. */
+                                coupon: {
+                                    /** @description Fixed discount amount. */
+                                    amountOff?: number;
+                                    /** @description Currency code for amountOff. */
+                                    currencyCode?: string;
+                                    /**
+                                     * Format: uuid
+                                     * @description Unique identifier of the coupon.
+                                     */
+                                    id: string;
+                                    /** @description Percentage discount. */
+                                    percentOff?: number;
+                                    /** @description Product types the coupon applies to. */
+                                    productTypes?: ("roomBookings" | "eventSpaceBookings" | "conferenceRoomBookings" | "meetingRoomBookings" | "phoneBoothBookings" | "stationBookings" | "studioBookings" | "hotDeskBookings" | "dedicatedDeskBookings" | "officeBookings" | "parkingBookings" | "equipmentBookings" | "eventTickets" | "shopProducts" | "packages" | "subscriptionItems")[];
+                                };
+                            }[];
+                            /** @description Days of notice a member gives before a subscription to the plan can end. Kept as stored when omitted; a new plan needs no notice. */
+                            noticeDays?: number;
+                            /**
+                             * @description Billing period of the plan.
+                             * @enum {string}
+                             */
+                            period: "day" | "week" | "month" | "threeMonths" | "sixMonths" | "year";
+                            /** @description Price of the plan per billing period. */
+                            price: number;
+                            /**
+                             * @description How a member cancels a subscription to the plan: `immediate` ends it on the day the member picks, `request` waits for an administrator to approve it. Kept as stored when omitted; a new plan uses `request`.
+                             * @enum {string}
+                             */
+                            selfCancellationType?: "immediate" | "request";
+                            /**
+                             * @description Self sign-up settings.
+                             * @default {
+                             *       "enabled": false,
+                             *       "type": "immediate"
+                             *     }
+                             */
+                            selfSignup?: {
+                                /** @description Contract the customer signs to start a subscription from an immediate sign-up. Leave it out when none is required. */
+                                contract?: {
+                                    /**
+                                     * Format: uuid
+                                     * @description ID of a contract template of the plan's location.
+                                     */
+                                    templateRef: string;
+                                };
+                                /**
+                                 * @description Whether members can sign up themselves.
+                                 * @default false
+                                 */
+                                enabled?: boolean;
+                                /**
+                                 * @description Whether a sign-up starts immediately or waits for an admin.
+                                 * @default immediate
+                                 * @enum {string}
+                                 */
+                                type?: "immediate" | "request";
+                            };
+                            /**
+                             * @description One-time fee charged when subscribing.
+                             * @default 0
+                             */
+                            setupFee?: number;
+                            /** @description Display name of the plan, such as Monthly. */
+                            title: string;
+                            /** @description Plans a customer on this plan can upgrade to. Kept as stored when omitted. */
+                            upsells?: {
+                                /** @description Plans of the same location and cycle, in the order they are offered. */
+                                plans: string[];
+                            };
+                            /**
+                             * Format: uuid
+                             * @description ID of a plan to keep; leave it out for a new plan.
+                             */
+                            id?: string;
+                        }[];
                     };
                 };
             };
@@ -32475,6 +33454,8 @@ export interface operations {
                 locationRef?: string;
                 /** @description Pagination token from nextPageToken in a previous response. Keep the same filters when fetching the next page. */
                 nextPageToken?: string;
+                /** @description Filter by what covers the check-in, keeping check-ins that have at least one of the reasons: 'booking' a booking the person made, 'bookingInvitee' a booking the person is invited to, 'eventTicket' an event ticket, 'subscription' an active subscription, 'visit' a visit. Defaults to every reason. Check-ins without reasons match no reason. Comma-separated, one or more of: booking, bookingInvitee, eventTicket, subscription, visit. */
+                reason?: string;
                 /** @description Filter by status: 'scheduled' nobody has arrived yet, 'checkedIn' the person is on site, 'checkedOut' they left, 'expired' the window closed with nobody arriving. Defaults to every status. Comma-separated, one or more of: checkedIn, checkedOut, scheduled, expired. */
                 status?: string;
                 /** @description Filter by what the check-in is for: 'deskBooking' and 'roomBooking' a booking, 'eventTicket' an event ticket, 'visit' a visit, 'subscription' a member arriving on their subscription, with their personal code or by unlocking a door. Defaults to every type. Comma-separated, one or more of: deskBooking, roomBooking, eventTicket, visit, subscription. */
@@ -32972,7 +33953,7 @@ export interface operations {
             };
         };
     };
-    getMemberships: {
+    getCommunityMemberships: {
         parameters: {
             query: {
                 /** @description Filter by company reference */
@@ -33025,7 +34006,7 @@ export interface operations {
             };
         };
     };
-    createMembership: {
+    createCommunityMembership: {
         parameters: {
             query?: never;
             header?: {
@@ -33035,7 +34016,7 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody: components["requestBodies"]["createMembership"];
+        requestBody: components["requestBodies"]["createCommunityMembership"];
         responses: {
             /** @description Created */
             201: {
@@ -33059,7 +34040,7 @@ export interface operations {
             };
         };
     };
-    getMembership: {
+    getCommunityMembership: {
         parameters: {
             query?: never;
             header?: {
@@ -33096,7 +34077,7 @@ export interface operations {
             };
         };
     };
-    updateMembership: {
+    updateCommunityMembership: {
         parameters: {
             query?: never;
             header?: {
@@ -33151,7 +34132,7 @@ export interface operations {
             };
         };
     };
-    deleteMembership: {
+    deleteCommunityMembership: {
         parameters: {
             query?: never;
             header?: {
@@ -33184,7 +34165,7 @@ export interface operations {
             };
         };
     };
-    getMembershipsDeleted: {
+    getCommunityMembershipsDeleted: {
         parameters: {
             query: {
                 /** @description The id of the location. */
@@ -36165,6 +37146,212 @@ export interface operations {
                     "application/json": {
                         location?: components["schemas"]["location"];
                     };
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["responseError"];
+                };
+            };
+        };
+    };
+    getMemberships: {
+        parameters: {
+            query: {
+                /** @description Maximum number of memberships per page. Defaults to 25 when omitted or invalid; values above 100 are capped at 100. */
+                limit?: number;
+                /** @description UUID of the location whose memberships to list. */
+                locationRef: string;
+                /** @description Pagination token from nextPageToken in a previous response. Keep the same filters when fetching the next page. */
+                nextPageToken?: string;
+            };
+            header?: {
+                /** @description The id of the network. Required when using bearer token authentication */
+                "spacebring-network-id"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["getMemberships"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["responseError"];
+                };
+            };
+        };
+    };
+    createMembership: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The id of the network. Required when using bearer token authentication */
+                "spacebring-network-id"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: components["requestBodies"]["createMembership"];
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["getMembership"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["responseError"];
+                };
+            };
+        };
+    };
+    createMembershipMedia: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The id of the network. Required when using bearer token authentication */
+                "spacebring-network-id"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: components["requestBodies"]["createMembershipMedia"];
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["createMembershipMedia"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["responseError"];
+                };
+            };
+        };
+    };
+    getMembership: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The id of the network. Required when using bearer token authentication */
+                "spacebring-network-id"?: string;
+            };
+            path: {
+                /** @description ID of the membership. */
+                membershipId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["getMembership"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["responseError"];
+                };
+            };
+        };
+    };
+    deleteMembership: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The id of the network. Required when using bearer token authentication */
+                "spacebring-network-id"?: string;
+            };
+            path: {
+                /** @description ID of the membership. */
+                membershipId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["responseError"];
+                };
+            };
+        };
+    };
+    updateMembership: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The id of the network. Required when using bearer token authentication */
+                "spacebring-network-id"?: string;
+            };
+            path: {
+                /** @description ID of the membership. */
+                membershipId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: components["requestBodies"]["updateMembership"];
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["getMembership"];
                 };
             };
             /** @description Bad Request */

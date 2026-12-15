@@ -233,6 +233,7 @@ export interface GetCheckInsQuery {
   limit?: number;
   locationRef?: string;
   nextPageToken?: string;
+  reason?: string;
   status?: string;
   type?: string;
   userRef?: string;
@@ -252,23 +253,16 @@ export function createCheckins(client: Client<paths>, defaults: SpacebringDefaul
 }
 
 // community.ts
+export type CommunityMembership = NonNullable<components["schemas"]["membership"]>;
 export type Company = NonNullable<components["schemas"]["company"]>;
 export type CompanyMedia = NonNullable<operations["createCompanyMedia"]["responses"][201]["content"]["application/json"]["media"]>;
-export type Membership = NonNullable<components["schemas"]["membership"]>;
-export interface GetCompaniesQuery {
-  locationRef: string;
-  limit?: number;
-  nextPageToken?: string;
-  title?: string;
-  types?: "member" | "nonmember";
-}
-export interface GetMembershipsDeletedQuery {
+export interface GetCommunityMembershipsDeletedQuery {
   locationRef: string;
   limit?: number;
   userEmail?: string;
   nextPageToken?: string;
 }
-export interface GetMembershipsQuery {
+export interface GetCommunityMembershipsQuery {
   companyRef?: string;
   locationRef: string;
   limit?: number;
@@ -278,11 +272,18 @@ export interface GetMembershipsQuery {
   status?: "requested";
   types?: "member" | "nonmember";
 }
+export interface GetCompaniesQuery {
+  locationRef: string;
+  limit?: number;
+  nextPageToken?: string;
+  title?: string;
+  types?: "member" | "nonmember";
+}
+export type CreateCommunityMembershipBody = NonNullable<operations["createCommunityMembership"]["requestBody"]>["content"]["application/json"];
 export type CreateCompanyBody = NonNullable<NonNullable<operations["createCompany"]["requestBody"]>["content"]["application/json"]["company"]>;
 export type CreateCompanyMediaBody = NonNullable<NonNullable<operations["createCompanyMedia"]["requestBody"]>["content"]["application/json"]["media"]>;
-export type CreateMembershipBody = NonNullable<operations["createMembership"]["requestBody"]>["content"]["application/json"];
+export type UpdateCommunityMembershipBody = NonNullable<NonNullable<operations["updateCommunityMembership"]["requestBody"]>["content"]["application/json"]["membership"]>;
 export type UpdateCompanyBody = NonNullable<NonNullable<operations["updateCompany"]["requestBody"]>["content"]["application/json"]["company"]>;
-export type UpdateMembershipBody = NonNullable<NonNullable<operations["updateMembership"]["requestBody"]>["content"]["application/json"]["membership"]>;
 export function createCommunity(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
     companies: {
@@ -294,14 +295,14 @@ export function createCommunity(client: Client<paths>, defaults: SpacebringDefau
       async createMedia(media: CreateCompanyMediaBody, options?: SpacebringRequestOptions): Promise<CompanyMedia>
     },
     memberships: {
-      async list(query: GetMembershipsQuery, options?: SpacebringRequestOptions): Promise<{ memberships?: Membership[]; nextPageToken?: string; searchQueryNext?: string }>
-      iterate(query: Omit<GetMembershipsQuery, "nextPageToken">, options?: SpacebringRequestOptions): AsyncGenerator<Membership, void, undefined>
-      async get(id: string, options?: SpacebringRequestOptions): Promise<Membership>
-      async create(body: CreateMembershipBody, options?: SpacebringRequestOptions): Promise<Membership>
-      async update(id: number, membership: UpdateMembershipBody, options?: SpacebringRequestOptions): Promise<Membership>
+      async list(query: GetCommunityMembershipsQuery, options?: SpacebringRequestOptions): Promise<{ memberships?: CommunityMembership[]; nextPageToken?: string; searchQueryNext?: string }>
+      iterate(query: Omit<GetCommunityMembershipsQuery, "nextPageToken">, options?: SpacebringRequestOptions): AsyncGenerator<CommunityMembership, void, undefined>
+      async get(id: string, options?: SpacebringRequestOptions): Promise<CommunityMembership>
+      async create(body: CreateCommunityMembershipBody, options?: SpacebringRequestOptions): Promise<CommunityMembership>
+      async update(id: number, membership: UpdateCommunityMembershipBody, options?: SpacebringRequestOptions): Promise<CommunityMembership>
       async delete(id: string, options?: SpacebringRequestOptions): Promise<undefined>
-      iterateDeleted(query: Omit<GetMembershipsDeletedQuery, "nextPageToken">, options?: SpacebringRequestOptions): AsyncGenerator<Membership, void, undefined>
-      async listDeleted(query: GetMembershipsDeletedQuery, options?: SpacebringRequestOptions): Promise<{ memberships?: Membership[]; nextPageToken?: string }>
+      iterateDeleted(query: Omit<GetCommunityMembershipsDeletedQuery, "nextPageToken">, options?: SpacebringRequestOptions): AsyncGenerator<CommunityMembership, void, undefined>
+      async listDeleted(query: GetCommunityMembershipsDeletedQuery, options?: SpacebringRequestOptions): Promise<{ memberships?: CommunityMembership[]; nextPageToken?: string }>
     },
   };
 }
@@ -574,6 +575,29 @@ export function createLocations(client: Client<paths>, defaults: SpacebringDefau
   return {
     async list(options?: SpacebringRequestOptions): Promise<Location[]>
     async get(locationId: string, options?: SpacebringRequestOptions): Promise<Location>
+  };
+}
+
+// memberships.ts
+export type Membership = NonNullable<operations["getMembership"]["responses"][200]["content"]["application/json"]["membership"]>;
+export type MembershipMedia = NonNullable<operations["createMembershipMedia"]["responses"][201]["content"]["application/json"]["media"]>;
+export interface GetMembershipsQuery {
+  limit?: number;
+  locationRef: string;
+  nextPageToken?: string;
+}
+export type CreateMembershipBody = NonNullable<NonNullable<operations["createMembership"]["requestBody"]>["content"]["application/json"]["membership"]>;
+export type CreateMembershipMediaBody = NonNullable<NonNullable<operations["createMembershipMedia"]["requestBody"]>["content"]["application/json"]["media"]>;
+export type UpdateMembershipBody = NonNullable<NonNullable<operations["updateMembership"]["requestBody"]>["content"]["application/json"]["membership"]>;
+export function createMemberships(client: Client<paths>, defaults: SpacebringDefaults) {
+  return {
+    async list(query: GetMembershipsQuery, options?: SpacebringRequestOptions): Promise<{ memberships: Membership[]; nextPageToken?: string; searchQueryNext?: string }>
+    iterate(query: Omit<GetMembershipsQuery, "nextPageToken">, options?: SpacebringRequestOptions): AsyncGenerator<Membership, void, undefined>
+    async get(membershipId: string, options?: SpacebringRequestOptions): Promise<Membership>
+    async create(membership: CreateMembershipBody, options?: SpacebringRequestOptions): Promise<Membership>
+    async update(membershipId: string, membership: UpdateMembershipBody, options?: SpacebringRequestOptions): Promise<Membership>
+    async delete(membershipId: string, options?: SpacebringRequestOptions): Promise<undefined>
+    async createMedia(media: CreateMembershipMediaBody, options?: SpacebringRequestOptions): Promise<MembershipMedia>
   };
 }
 

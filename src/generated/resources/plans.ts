@@ -38,7 +38,9 @@ export function createPlans(client: Client<paths>, defaults: SpacebringDefaults)
     /**
      * Retrieve plans
      *
-     * Retrieve all plans.
+     * Retrieve all plans. Deprecated: use Retrieve memberships instead. Each membership lists its plans.
+     *
+     * @deprecated Marked as deprecated in the OpenAPI spec.
      */
     async list(query?: GetPlansQuery, options?: SpacebringRequestOptions): Promise<{ nextPageToken?: string; plans: Plan[]; searchQueryNext?: string }> {
       return unwrap(await client.GET("/plans/v1", { params: { query }, signal: options?.signal }), "GET /plans/v1");
@@ -46,7 +48,9 @@ export function createPlans(client: Client<paths>, defaults: SpacebringDefaults)
     /**
      * Retrieve plans — iterates every item across all pages.
      *
-     * Retrieve all plans.
+     * Retrieve all plans. Deprecated: use Retrieve memberships instead. Each membership lists its plans.
+     *
+     * @deprecated Marked as deprecated in the OpenAPI spec.
      */
     iterate(query?: Omit<GetPlansQuery, "nextPageToken">, options?: SpacebringRequestOptions): AsyncGenerator<Plan, void, undefined> {
       return paginate(
@@ -58,26 +62,36 @@ export function createPlans(client: Client<paths>, defaults: SpacebringDefaults)
     /**
      * Retrieve a plan
      *
-     * Retrieve a certain plan.
+     * Retrieve a certain plan. Deprecated: use Retrieve a membership instead. The plan is in the membership's `plans`.
      *
      * @param planId The id of the plan.
      * @param options Request options (abort signal).
+     *
+     * @deprecated Marked as deprecated in the OpenAPI spec.
      */
     async get(planId: string, options?: SpacebringRequestOptions): Promise<Plan> {
       return unwrapProp(await client.GET("/plans/v1/{planId}", { params: { path: { planId } }, signal: options?.signal }), "plan", "GET /plans/v1/{planId}");
     },
-    /** Create a plan */
+    /**
+     * Create a plan
+     *
+     * Create a plan. Deprecated: use Create a membership instead. A membership is created with its plans.
+     *
+     * @deprecated Marked as deprecated in the OpenAPI spec.
+     */
     async create(plan: CreatePlanBody, options?: SpacebringRequestOptions): Promise<Plan> {
       return unwrapProp(await client.POST("/plans/v1", { body: { plan }, signal: options?.signal }), "plan", "POST /plans/v1");
     },
     /**
      * Update a plan
      *
-     * Update a certain plan.
+     * Update a certain plan. Deprecated: use Update a membership instead. Send the plan with its id in `plans` to change it.
      *
      * @param planId The id of the plan.
      * @param plan The `plan` payload.
      * @param options Request options (abort signal).
+     *
+     * @deprecated Marked as deprecated in the OpenAPI spec.
      */
     async update(planId: string, plan: UpdatePlanBody, options?: SpacebringRequestOptions): Promise<undefined> {
       return unwrap(await client.PATCH("/plans/v1/{planId}", { params: { path: { planId } }, body: { plan }, signal: options?.signal }), "PATCH /plans/v1/{planId}");
@@ -85,10 +99,12 @@ export function createPlans(client: Client<paths>, defaults: SpacebringDefaults)
     /**
      * Delete a plan
      *
-     * Delete a certain plan.
+     * Delete a certain plan. Deprecated: use Update a membership instead. Leave the plan out of `plans` to delete it.
      *
      * @param planId The id of the plan.
      * @param options Request options (abort signal).
+     *
+     * @deprecated Marked as deprecated in the OpenAPI spec.
      */
     async delete(planId: string, options?: SpacebringRequestOptions): Promise<undefined> {
       return unwrap(await client.DELETE("/plans/v1/{planId}", { params: { path: { planId } }, signal: options?.signal }), "DELETE /plans/v1/{planId}");
@@ -96,7 +112,9 @@ export function createPlans(client: Client<paths>, defaults: SpacebringDefaults)
     /**
      * Create a media upload
      *
-     * Create a media upload for a plan cover image. The response carries a presigned URL: send the raw file bytes with a PUT request within a minute, using exactly the headers returned. Once the file is stored, pass the returned key as `media[0].key` when creating or updating a plan within an hour; an image that is not attached by then is discarded.
+     * Create a media upload for a plan cover image. The response carries a presigned URL: send the raw file bytes with a PUT request within a minute, using exactly the headers returned. Once the file is stored, pass the returned key as `media[0].key` when creating or updating a plan within an hour; an image that is not attached by then is discarded. Deprecated: use Create a media upload instead. It uploads a membership cover image.
+     *
+     * @deprecated Marked as deprecated in the OpenAPI spec.
      */
     async createMedia(media: CreatePlanMediaBody, options?: SpacebringRequestOptions): Promise<PlanMedia> {
       return unwrapProp(await client.POST("/plans/v1/media", { body: { media }, signal: options?.signal }), "media", "POST /plans/v1/media");
