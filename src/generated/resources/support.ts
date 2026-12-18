@@ -15,19 +15,27 @@ export type TicketMedia = NonNullable<operations["createSupportTicketMedia"]["re
 
 /** Query parameters for `sb.support.tickets.list()`. */
 export interface GetSupportTicketsQuery {
-  /** The id of the location. */
-  locationRef: string;
-  /** The number of items to return */
-  limit?: number;
-  /** Filter tickets by the ids of the companies they are requested for. Pass one UUID or multiple unique comma-separated UUIDs without spaces, e.g. `id` or `id1,id2,id3`, up to 100. The companies must exist in the location. Support admins of the location can filter by any company; other users only by a company they are a member of. With membershipRefRequester, lists the tickets that match either filter. */
+  /** Filter tickets created on or after this date (ISO 8601). Use with createDate[lte] for a range. */
+  "createDate[gte]"?: string;
+  /** Filter tickets created on or before this date (ISO 8601). Use with createDate[gte] for a range. */
+  "createDate[lte]"?: string;
+  /** Filter tickets by the IDs of the companies they are requested for. Pass one UUID or multiple unique comma-separated UUIDs without spaces, e.g. `id` or `id1,id2,id3`, up to 100. The companies must exist in the location, or in the network when locationRef is omitted. Support admins of a company's location can filter by it; other users only by a company they are a member of. With membershipRefRequester, lists the tickets that match either filter. */
   companyRefRequester?: string;
-  /** Filter tickets by requester membership ids. Pass one UUID or multiple unique comma-separated UUIDs without spaces, e.g. `id` or `id1,id2,id3`, up to 100. The memberships must exist in the location. Admins can filter by any requester; other users only by their own membership. */
+  /** Maximum number of tickets per page. Defaults to 25 when omitted or invalid; values above 100 are capped at 100. */
+  limit?: number;
+  /** UUID of the location whose tickets to list. Omit to list tickets across every location of the network. */
+  locationRef?: string;
+  /** Filter tickets by requester membership IDs. Pass one UUID or multiple unique comma-separated UUIDs without spaces, e.g. `id` or `id1,id2,id3`, up to 100. The memberships must exist in the location, or in the network when locationRef is omitted. Support admins of a membership's location can filter by it; other users only by their own membership. */
   membershipRefRequester?: string;
-  /** Token to retrieve the next page of results. */
+  /** Pagination token from nextPageToken in a previous response. Keep the same filters when fetching the next page. */
   nextPageToken?: string;
-  /** The order of the tickets. createDate:asc, createDate:desc, updateDate:asc or updateDate:desc. Default: createDate:desc */
+  /** Sort order as `:`, where field is createDate or updateDate and direction is asc or desc. Defaults to createDate:desc. */
   order?: string;
-  /** Filter tickets by assignee user ids. Pass one UUID or multiple unique comma-separated UUIDs without spaces, e.g. `id` or `id1,id2,id3`, up to 100. The users must exist. Only admins can filter by assignee. */
+  /** Filter by status: 'new' received and not acted on yet, 'inProgress' being worked on, 'solved' resolved, 'closed' canceled as a mistake, spam or not a real issue. Defaults to every status. Comma-separated, one or more of: closed, inProgress, new, solved. */
+  status?: string;
+  /** Filter by category type. Defaults to every type. Comma-separated, one or more of: access, accountAndBilling, bookings, cleaning, discriminationAndHarassment, internet, mailAndPackages, noiseAndAcoustics, offensiveOrObjectionableContent, other, printing, repairAndMaintenance, temperatureAndVentilation, websiteAndApp. */
+  type?: string;
+  /** Filter tickets by assignee user IDs, or none for tickets nobody is assigned to. Pass one value or multiple unique comma-separated values without spaces, e.g. `id`, `none` or `id1,id2,none`, up to 100; a ticket matching any of them is listed. The users must exist. In one location, only support admins can filter by assignee; across the network, the filter applies to the tickets the caller may see. */
   userRefAssignee?: string;
 }
 
@@ -60,7 +68,7 @@ export function createSupport(client: Client<paths>, defaults: SpacebringDefault
        *
        * Retrieve all support tickets.
        */
-      async list(query: GetSupportTicketsQuery, options?: SpacebringRequestOptions): Promise<{ nextPageToken?: string; searchQueryNext?: string; tickets?: SupportTicket[] }> {
+      async list(query?: GetSupportTicketsQuery, options?: SpacebringRequestOptions): Promise<{ nextPageToken?: string; searchQueryNext?: string; tickets?: SupportTicket[] }> {
         return unwrap(await client.GET("/support/tickets/v1", { params: { query }, signal: options?.signal }), "GET /support/tickets/v1");
       },
       /**
@@ -68,7 +76,7 @@ export function createSupport(client: Client<paths>, defaults: SpacebringDefault
        *
        * Retrieve all support tickets.
        */
-      iterate(query: Omit<GetSupportTicketsQuery, "nextPageToken">, options?: SpacebringRequestOptions): AsyncGenerator<SupportTicket, void, undefined> {
+      iterate(query?: Omit<GetSupportTicketsQuery, "nextPageToken">, options?: SpacebringRequestOptions): AsyncGenerator<SupportTicket, void, undefined> {
         return paginate(
           async (nextPageToken: string | undefined) =>
             unwrap(await client.GET("/support/tickets/v1", { params: { query: { ...query, nextPageToken } }, signal: options?.signal }), "GET /support/tickets/v1"),

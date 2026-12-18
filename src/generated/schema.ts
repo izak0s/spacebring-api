@@ -544,7 +544,7 @@ export interface paths {
         put?: never;
         /**
          * Settle a deposit
-         * @description Settle a held deposit at move-out: everything it holds goes to the customer's money balance, and the deductions, if any, are charged on one invoice (one custom item each) that is issued and paid from that balance. A deduction's amount is what leaves the deposit, tax included, and together the deductions cannot be more than the deposit holds. Settling cannot be undone. <h3>OAuth</h3>Required scopes: <code>invoices</code>
+         * @description Settle a held deposit at move-out. The deductions, if any, are charged on one invoice (one custom item each) that is issued and paid from the money balance. What is left goes back by <code>refund.method</code>: <code>moneyBalance</code>, the default, adds it to the customer's money balance, and <code>outOfBand</code> records that it was paid back outside Spacebring, such as by check or bank transfer, on <code>refund.date</code>, and moves no money. A deduction's amount is what leaves the deposit, tax included, and together the deductions cannot be more than the deposit holds. Settling cannot be undone. <h3>OAuth</h3>Required scopes: <code>invoices</code>
          */
         post: operations["settleDeposit"];
         delete?: never;
@@ -4153,7 +4153,10 @@ export interface components {
                 depositAmount?: number;
                 /** @description Part of the deposit still to be paid with this invoice, in major units of the invoice's currency. Present when the invoice carries a deposit; amountDue and amountRemaining cover only the invoice's own items. */
                 depositAmountRemaining?: number;
-                /** @description URL to download the receipt PDF of the deposit paid together with this invoice (paid invoices that carry a deposit only). */
+                /**
+                 * @deprecated
+                 * @description Deprecated. Use receiptPdfUrl on the deposit instead.
+                 */
                 depositReceiptPdfUrl?: string;
                 /**
                  * Format: uuid
@@ -4576,7 +4579,10 @@ export interface components {
             depositAmount?: number;
             /** @description Part of the deposit still to be paid with this invoice, in major units of the invoice's currency. Present when the invoice carries a deposit; amountDue and amountRemaining cover only the invoice's own items. */
             depositAmountRemaining?: number;
-            /** @description URL to download the receipt PDF of the deposit paid together with this invoice (paid invoices that carry a deposit only). */
+            /**
+             * @deprecated
+             * @description Deprecated. Use receiptPdfUrl on the deposit instead.
+             */
             depositReceiptPdfUrl?: string;
             /**
              * Format: uuid
@@ -4996,7 +5002,10 @@ export interface components {
                 depositAmount?: number;
                 /** @description Part of the deposit still to be paid with this invoice, in major units of the invoice's currency. Present when the invoice carries a deposit; amountDue and amountRemaining cover only the invoice's own items. */
                 depositAmountRemaining?: number;
-                /** @description URL to download the receipt PDF of the deposit paid together with this invoice (paid invoices that carry a deposit only). */
+                /**
+                 * @deprecated
+                 * @description Deprecated. Use receiptPdfUrl on the deposit instead.
+                 */
                 depositReceiptPdfUrl?: string;
                 /**
                  * Format: uuid
@@ -6105,13 +6114,39 @@ export interface components {
                  * @description ID of the location.
                  */
                 locationRef: string;
+                /** @description What the deposit gave back to the customer when it was settled, after the deductions. Missing on deposits settled before it was recorded. */
+                refund?: {
+                    /** @description Amount given back in major units, in the invoice's currency. */
+                    amount: number;
+                    /** @description Amounts in the base currency. */
+                    baseAmounts: {
+                        /** @description Amount given back in major units. */
+                        amount: number;
+                    };
+                    /**
+                     * Format: date
+                     * @description Day the amount was paid back outside Spacebring.
+                     */
+                    date?: string;
+                    /**
+                     * @description moneyBalance (went to the customer's money balance) or outOfBand (paid back outside Spacebring, such as by check).
+                     * @enum {string}
+                     */
+                    method: "moneyBalance" | "outOfBand";
+                    /** @description How the amount was paid back outside Spacebring, such as a check number. */
+                    reference?: string;
+                };
+                /** @description URL to download the deposit's receipt PDF. Present once the deposit is paid. */
+                receiptPdfUrl?: string;
                 /**
                  * Format: date-time
-                 * @description ISO timestamp of when the deposit was released to the money balance.
+                 * @description ISO timestamp of when the deposit was settled.
                  */
                 releasedDate?: string;
+                /** @description URL to download the settlement PDF: the deposit, each deduction, and the amount given back and where it went. Present on settled deposits that have refund. */
+                settlementPdfUrl?: string;
                 /**
-                 * @description requested (asked for and not paid yet), held (paid and held), released (moved to the money balance) or void (its invoice was voided before it was paid).
+                 * @description requested (asked for and not paid yet), held (paid and held), released (settled: what was left went to the money balance or was paid back outside Spacebring) or void (its invoice was voided before it was paid).
                  * @enum {string}
                  */
                 status: "requested" | "held" | "released" | "void";
@@ -6219,13 +6254,39 @@ export interface components {
                  * @description ID of the location.
                  */
                 locationRef: string;
+                /** @description What the deposit gave back to the customer when it was settled, after the deductions. Missing on deposits settled before it was recorded. */
+                refund?: {
+                    /** @description Amount given back in major units, in the invoice's currency. */
+                    amount: number;
+                    /** @description Amounts in the base currency. */
+                    baseAmounts: {
+                        /** @description Amount given back in major units. */
+                        amount: number;
+                    };
+                    /**
+                     * Format: date
+                     * @description Day the amount was paid back outside Spacebring.
+                     */
+                    date?: string;
+                    /**
+                     * @description moneyBalance (went to the customer's money balance) or outOfBand (paid back outside Spacebring, such as by check).
+                     * @enum {string}
+                     */
+                    method: "moneyBalance" | "outOfBand";
+                    /** @description How the amount was paid back outside Spacebring, such as a check number. */
+                    reference?: string;
+                };
+                /** @description URL to download the deposit's receipt PDF. Present once the deposit is paid. */
+                receiptPdfUrl?: string;
                 /**
                  * Format: date-time
-                 * @description ISO timestamp of when the deposit was released to the money balance.
+                 * @description ISO timestamp of when the deposit was settled.
                  */
                 releasedDate?: string;
+                /** @description URL to download the settlement PDF: the deposit, each deduction, and the amount given back and where it went. Present on settled deposits that have refund. */
+                settlementPdfUrl?: string;
                 /**
-                 * @description requested (asked for and not paid yet), held (paid and held), released (moved to the money balance) or void (its invoice was voided before it was paid).
+                 * @description requested (asked for and not paid yet), held (paid and held), released (settled: what was left went to the money balance or was paid back outside Spacebring) or void (its invoice was voided before it was paid).
                  * @enum {string}
                  */
                 status: "requested" | "held" | "released" | "void";
@@ -6330,13 +6391,39 @@ export interface components {
              * @description ID of the location.
              */
             locationRef: string;
+            /** @description What the deposit gave back to the customer when it was settled, after the deductions. Missing on deposits settled before it was recorded. */
+            refund?: {
+                /** @description Amount given back in major units, in the invoice's currency. */
+                amount: number;
+                /** @description Amounts in the base currency. */
+                baseAmounts: {
+                    /** @description Amount given back in major units. */
+                    amount: number;
+                };
+                /**
+                 * Format: date
+                 * @description Day the amount was paid back outside Spacebring.
+                 */
+                date?: string;
+                /**
+                 * @description moneyBalance (went to the customer's money balance) or outOfBand (paid back outside Spacebring, such as by check).
+                 * @enum {string}
+                 */
+                method: "moneyBalance" | "outOfBand";
+                /** @description How the amount was paid back outside Spacebring, such as a check number. */
+                reference?: string;
+            };
+            /** @description URL to download the deposit's receipt PDF. Present once the deposit is paid. */
+            receiptPdfUrl?: string;
             /**
              * Format: date-time
-             * @description ISO timestamp of when the deposit was released to the money balance.
+             * @description ISO timestamp of when the deposit was settled.
              */
             releasedDate?: string;
+            /** @description URL to download the settlement PDF: the deposit, each deduction, and the amount given back and where it went. Present on settled deposits that have refund. */
+            settlementPdfUrl?: string;
             /**
-             * @description requested (asked for and not paid yet), held (paid and held), released (moved to the money balance) or void (its invoice was voided before it was paid).
+             * @description requested (asked for and not paid yet), held (paid and held), released (settled: what was left went to the money balance or was paid back outside Spacebring) or void (its invoice was voided before it was paid).
              * @enum {string}
              */
             status: "requested" | "held" | "released" | "void";
@@ -12053,7 +12140,7 @@ export interface components {
                     bookingCreatedByNetworkMember: boolean;
                     /** @description Send confirmation when the booking is for a public user. */
                     bookingCreatedByPublic: boolean;
-                    /** @description Email template id for confirmation emails. */
+                    /** @description Text of the confirmation email, in Markdown. */
                     template: string;
                 };
                 /**
@@ -12841,7 +12928,7 @@ export interface components {
                     bookingCreatedByNetworkMember: boolean;
                     /** @description Send confirmation when the booking is for a public user. */
                     bookingCreatedByPublic: boolean;
-                    /** @description Email template id for confirmation emails. */
+                    /** @description Text of the confirmation email, in Markdown. */
                     template: string;
                 };
                 /**
@@ -25670,6 +25757,32 @@ export interface components {
                             rate: number;
                         };
                     }[];
+                    /**
+                     * @description How the customer gets back what is left after the deductions. Defaults to the money balance.
+                     * @default {
+                     *       "method": "moneyBalance"
+                     *     }
+                     */
+                    refund?: {
+                        /**
+                         * @description The rest goes to the customer's money balance and pays their next invoices.
+                         * @enum {string}
+                         */
+                        method: "moneyBalance";
+                    } | {
+                        /**
+                         * Format: date
+                         * @description Day the rest was paid back.
+                         */
+                        date: string;
+                        /**
+                         * @description The rest was paid back outside Spacebring, such as by check, bank transfer, or cash. Spacebring moves no money and only records it.
+                         * @enum {string}
+                         */
+                        method: "outOfBand";
+                        /** @description How the rest was paid back, such as a check number or a bank transfer reference. */
+                        reference?: string;
+                    };
                 };
             };
         };
@@ -26091,6 +26204,8 @@ export interface components {
                      * @description UUID of the location the code was issued in. Required when the check-in is resolved by its code or a customer ref.
                      */
                     locationRef?: string;
+                    /** @description Whether to check the person in with their personal code or customerRef even when they have no active subscription and no booking that has started or starts within an hour at the location. The check-in then has no reasons. Without it, such a check-in returns 400 with subscriptionNotActive. Only administrators who manage the location's check-ins can send it. */
+                    allowNotCovered?: boolean;
                     /**
                      * Format: date-time
                      * @description ISO timestamp of a past arrival to record for the member in customerRef, such as a visit nobody checked them in for. Without checkOutDate the member stays checked in until they check out.
@@ -26805,14 +26920,14 @@ export interface components {
                         price?: {
                             /** @description Credits pricing. */
                             credits?: {
-                                /** @description Ticket price in credits. */
+                                /** @description Ticket price in credits, rounded to 3 decimals. A price above 0 must not round to 0. */
                                 amount: number;
                                 /** @description Whether credits payment is enabled. */
                                 enabled: boolean;
                             };
                             /** @description Money pricing. */
                             money?: {
-                                /** @description Ticket price in money. */
+                                /** @description Ticket price in money, rounded to the currency's decimals. A price above 0 must not round to 0. */
                                 amount: number;
                                 /** @description Whether money payment is enabled. */
                                 enabled: boolean;
@@ -26924,14 +27039,14 @@ export interface components {
                         price?: {
                             /** @description Credits pricing. */
                             credits?: {
-                                /** @description Ticket price in credits. */
+                                /** @description Ticket price in credits, rounded to 3 decimals. A price above 0 must not round to 0. */
                                 amount: number;
                                 /** @description Whether credits payment is enabled. */
                                 enabled: boolean;
                             };
                             /** @description Money pricing. */
                             money?: {
-                                /** @description Ticket price in money. */
+                                /** @description Ticket price in money, rounded to the currency's decimals. A price above 0 must not round to 0. */
                                 amount: number;
                                 /** @description Whether money payment is enabled. */
                                 enabled: boolean;
@@ -27035,14 +27150,14 @@ export interface components {
                         price?: {
                             /** @description Credits pricing. */
                             credits?: {
-                                /** @description Ticket price in credits. */
+                                /** @description Ticket price in credits, rounded to 3 decimals. A price above 0 must not round to 0. */
                                 amount: number;
                                 /** @description Whether credits payment is enabled. */
                                 enabled: boolean;
                             };
                             /** @description Money pricing. */
                             money?: {
-                                /** @description Ticket price in money. */
+                                /** @description Ticket price in money, rounded to the currency's decimals. A price above 0 must not round to 0. */
                                 amount: number;
                                 /** @description Whether money payment is enabled. */
                                 enabled: boolean;
@@ -27748,7 +27863,7 @@ export interface components {
                     package: {
                         /** @description Grants included in the package. */
                         grants: {
-                            /** @description Grant amount in major units for credits, or whole units for day passes. */
+                            /** @description Grant amount in major units for credits, or whole units for day passes. It must be greater than 0 after rounding: credits to 3 decimals, day passes to a whole number. */
                             amount: number;
                             /** @description Number of days after purchase until the granted balance expires, from 1 to 3650. Omit for a non-expiring grant. */
                             duration?: number;
@@ -27763,7 +27878,7 @@ export interface components {
                          * @description ID of the location where to create this package.
                          */
                         locationRef: string;
-                        /** @description Package price in major units. */
+                        /** @description Package price in major units. It must be greater than 0 after rounding to the currency's decimals. */
                         price: number;
                         /**
                          * @description Who can see and buy this package. public: everyone, including nonmembers and visitors who are not signed in. networkMembers: members of any location in the network. members: members of the package's location. admins: administrators only.
@@ -27782,7 +27897,7 @@ export interface components {
                     package: {
                         /** @description Grants included in the package. */
                         grants?: {
-                            /** @description Grant amount in major units for credits, or whole units for day passes. */
+                            /** @description Grant amount in major units for credits, or whole units for day passes. It must be greater than 0 after rounding: credits to 3 decimals, day passes to a whole number. */
                             amount: number;
                             /** @description Number of days after purchase until the granted balance expires, from 1 to 3650. Omit for a non-expiring grant. */
                             duration?: number;
@@ -27792,7 +27907,7 @@ export interface components {
                              */
                             type: "credits" | "dayPasses";
                         }[];
-                        /** @description Package price in major units. */
+                        /** @description Package price in major units. It must be greater than 0 after rounding to the currency's decimals. */
                         price?: number;
                         /**
                          * @description Who can see and buy this package. public: everyone, including nonmembers and visitors who are not signed in. networkMembers: members of any location in the network. members: members of the package's location. admins: administrators only.
@@ -27835,7 +27950,7 @@ export interface components {
                          */
                         commitmentCycles?: number;
                         /**
-                         * @description Credits included in the plan.
+                         * @description Credits included in the plan, rounded to 3 decimals. A value above 0 must not round to 0.
                          * @default 0
                          */
                         credits?: number;
@@ -27869,7 +27984,7 @@ export interface components {
                          */
                         dayPasses?: number;
                         /**
-                         * @description Security deposit in major units, charged once when the subscription starts and held until it ends.
+                         * @description Security deposit in major units, charged once when the subscription starts and held until it ends. Rounded to the currency's decimals: a value above 0 must not round to 0.
                          * @default 0
                          */
                         deposit?: number;
@@ -27976,7 +28091,7 @@ export interface components {
                          * @enum {string}
                          */
                         period: "day" | "week" | "month" | "threeMonths" | "sixMonths" | "year";
-                        /** @description Price of the plan. */
+                        /** @description Price of the plan. 0 makes the plan free. Rounded to the currency's decimals: a price above 0 must not round to 0. */
                         price: number;
                         /** @description Printing integration settings. */
                         printing?: {
@@ -28021,7 +28136,7 @@ export interface components {
                             type?: "immediate" | "request";
                         };
                         /**
-                         * @description One-time setup fee.
+                         * @description One-time setup fee. Rounded to the currency's decimals: a value above 0 must not round to 0.
                          * @default 0
                          */
                         setupFee?: number;
@@ -28080,7 +28195,7 @@ export interface components {
                         };
                         /** @description Number of billing cycles the member is committed to. */
                         commitmentCycles?: number;
-                        /** @description Credits included in the plan. */
+                        /** @description Credits included in the plan, rounded to 3 decimals. A value above 0 must not round to 0. */
                         credits?: number;
                         /** @description Plans members can buy together with this plan. Kept as stored when omitted. */
                         crossSells?: {
@@ -28096,7 +28211,7 @@ export interface components {
                         };
                         /** @description Number of day passes included in the plan. */
                         dayPasses?: number;
-                        /** @description Security deposit in major units, charged once when the subscription starts and held until it ends. */
+                        /** @description Security deposit in major units, charged once when the subscription starts and held until it ends. Rounded to the currency's decimals: a value above 0 must not round to 0. */
                         deposit?: number;
                         /** @description Description of the plan. */
                         description?: string;
@@ -28151,7 +28266,7 @@ export interface components {
                         }[];
                         /** @description Days of notice a member gives before a subscription to the plan can end. Copied to the subscription item when it is created. */
                         noticeDays?: number;
-                        /** @description Price of the plan. */
+                        /** @description Price of the plan. 0 makes the plan free. Rounded to the currency's decimals: a price above 0 must not round to 0. */
                         price?: number;
                         /** @description Printing integration settings. */
                         printing?: {
@@ -28184,7 +28299,7 @@ export interface components {
                              */
                             type: "immediate" | "request";
                         };
-                        /** @description One-time setup fee. */
+                        /** @description One-time setup fee. Rounded to the currency's decimals: a value above 0 must not round to 0. */
                         setupFee?: number;
                         /** @description Display name of the plan. */
                         title?: string;
@@ -28277,7 +28392,7 @@ export interface components {
                             bookingCreatedByNetworkMember: boolean;
                             /** @description Send confirmation when the booking is for a public user. */
                             bookingCreatedByPublic: boolean;
-                            /** @description Email template id for confirmation emails. */
+                            /** @description Text of the confirmation email, in Markdown. */
                             template: string;
                         };
                         /** @description Credit pricing settings. */
@@ -28849,7 +28964,7 @@ export interface components {
                             bookingCreatedByNetworkMember: boolean;
                             /** @description Send confirmation when the booking is for a public user. */
                             bookingCreatedByPublic: boolean;
-                            /** @description Email template id for confirmation emails. */
+                            /** @description Text of the confirmation email, in Markdown. */
                             template: string;
                         };
                         /** @description Credit pricing settings. */
@@ -29598,7 +29713,7 @@ export interface components {
                             price: {
                                 credits: {
                                     /**
-                                     * @description Price in location credits.
+                                     * @description Price in location credits, rounded to 3 decimals. A price above 0 must not round to 0.
                                      * @default 0
                                      */
                                     amount?: number;
@@ -29610,7 +29725,7 @@ export interface components {
                                 };
                                 money: {
                                     /**
-                                     * @description Price in money (location currency).
+                                     * @description Price in money (location currency), rounded to the currency's decimals. A price above 0 must not round to 0.
                                      * @default 0
                                      */
                                     amount?: number;
@@ -29734,7 +29849,7 @@ export interface components {
                             price: {
                                 credits: {
                                     /**
-                                     * @description Price in location credits.
+                                     * @description Price in location credits, rounded to 3 decimals. A price above 0 must not round to 0.
                                      * @default 0
                                      */
                                     amount?: number;
@@ -29746,7 +29861,7 @@ export interface components {
                                 };
                                 money: {
                                     /**
-                                     * @description Price in money (location currency).
+                                     * @description Price in money (location currency), rounded to the currency's decimals. A price above 0 must not round to 0.
                                      * @default 0
                                      */
                                     amount?: number;
@@ -29855,14 +29970,14 @@ export interface components {
                             price?: {
                                 /** @description Credits pricing. */
                                 credits?: {
-                                    /** @description Price in location credits. */
+                                    /** @description Price in location credits, rounded to 3 decimals. A price above 0 must not round to 0. */
                                     amount?: number;
                                     /** @description Whether credits payment is enabled for this option. */
                                     enabled?: boolean;
                                 };
                                 /** @description Money pricing. */
                                 money?: {
-                                    /** @description Price in money (location currency). */
+                                    /** @description Price in money (location currency), rounded to the currency's decimals. A price above 0 must not round to 0. */
                                     amount?: number;
                                     /** @description Whether money payment is enabled for this option. */
                                     enabled?: boolean;
@@ -32566,7 +32681,7 @@ export interface operations {
                 locationRef?: string;
                 /** @description Pagination token from nextPageToken in a previous response. Keep the same filters when fetching the next page. */
                 nextPageToken?: string;
-                /** @description Filter by deposit status: requested (asked for and not paid yet), held (paid and held), released (settled to the money balance) or void (its invoice was voided before it was paid). Comma-separated, one or more of: requested, held, released, void. */
+                /** @description Filter by deposit status: requested (asked for and not paid yet), held (paid and held), released (settled) or void (its invoice was voided before it was paid). Comma-separated, one or more of: requested, held, released, void. */
                 status?: string;
             };
             header?: {
@@ -33454,7 +33569,7 @@ export interface operations {
                 locationRef?: string;
                 /** @description Pagination token from nextPageToken in a previous response. Keep the same filters when fetching the next page. */
                 nextPageToken?: string;
-                /** @description Filter by what covers the check-in, keeping check-ins that have at least one of the reasons: 'booking' a booking the person made, 'bookingInvitee' a booking the person is invited to, 'eventTicket' an event ticket, 'subscription' an active subscription, 'visit' a visit. Defaults to every reason. Check-ins without reasons match no reason. Comma-separated, one or more of: booking, bookingInvitee, eventTicket, subscription, visit. */
+                /** @description Filter by what covers the check-in, keeping check-ins that have at least one of the reasons: 'booking' a booking the person made, 'bookingInvitee' a booking the person is invited to, 'eventTicket' an event ticket, 'subscription' an active subscription, 'visit' a visit, 'none' no reason, such as a check-in nothing covers. 'none' can be combined with reasons, such as none,visit. Defaults to every reason. Comma-separated, one or more of: booking, bookingInvitee, eventTicket, subscription, visit, none. */
                 reason?: string;
                 /** @description Filter by status: 'scheduled' nobody has arrived yet, 'checkedIn' the person is on site, 'checkedOut' they left, 'expired' the window closed with nobody arriving. Defaults to every status. Comma-separated, one or more of: checkedIn, checkedOut, scheduled, expired. */
                 status?: string;
@@ -39422,20 +39537,28 @@ export interface operations {
     };
     getSupportTickets: {
         parameters: {
-            query: {
-                /** @description The id of the location. */
-                locationRef: string;
-                /** @description The number of items to return */
-                limit?: number;
-                /** @description Filter tickets by the ids of the companies they are requested for. Pass one UUID or multiple unique comma-separated UUIDs without spaces, e.g. `id` or `id1,id2,id3`, up to 100. The companies must exist in the location. Support admins of the location can filter by any company; other users only by a company they are a member of. With membershipRefRequester, lists the tickets that match either filter. */
+            query?: {
+                /** @description Filter tickets created on or after this date (ISO 8601). Use with createDate[lte] for a range. */
+                "createDate[gte]"?: string;
+                /** @description Filter tickets created on or before this date (ISO 8601). Use with createDate[gte] for a range. */
+                "createDate[lte]"?: string;
+                /** @description Filter tickets by the IDs of the companies they are requested for. Pass one UUID or multiple unique comma-separated UUIDs without spaces, e.g. `id` or `id1,id2,id3`, up to 100. The companies must exist in the location, or in the network when locationRef is omitted. Support admins of a company's location can filter by it; other users only by a company they are a member of. With membershipRefRequester, lists the tickets that match either filter. */
                 companyRefRequester?: string;
-                /** @description Filter tickets by requester membership ids. Pass one UUID or multiple unique comma-separated UUIDs without spaces, e.g. `id` or `id1,id2,id3`, up to 100. The memberships must exist in the location. Admins can filter by any requester; other users only by their own membership. */
+                /** @description Maximum number of tickets per page. Defaults to 25 when omitted or invalid; values above 100 are capped at 100. */
+                limit?: number;
+                /** @description UUID of the location whose tickets to list. Omit to list tickets across every location of the network. */
+                locationRef?: string;
+                /** @description Filter tickets by requester membership IDs. Pass one UUID or multiple unique comma-separated UUIDs without spaces, e.g. `id` or `id1,id2,id3`, up to 100. The memberships must exist in the location, or in the network when locationRef is omitted. Support admins of a membership's location can filter by it; other users only by their own membership. */
                 membershipRefRequester?: string;
-                /** @description Token to retrieve the next page of results. */
-                nextPageToken?: components["schemas"]["nextPageToken"];
-                /** @description The order of the tickets. createDate:asc, createDate:desc, updateDate:asc or updateDate:desc. Default: createDate:desc */
+                /** @description Pagination token from nextPageToken in a previous response. Keep the same filters when fetching the next page. */
+                nextPageToken?: string;
+                /** @description Sort order as `<field>:<direction>`, where field is createDate or updateDate and direction is asc or desc. Defaults to createDate:desc. */
                 order?: string;
-                /** @description Filter tickets by assignee user ids. Pass one UUID or multiple unique comma-separated UUIDs without spaces, e.g. `id` or `id1,id2,id3`, up to 100. The users must exist. Only admins can filter by assignee. */
+                /** @description Filter by status: 'new' received and not acted on yet, 'inProgress' being worked on, 'solved' resolved, 'closed' canceled as a mistake, spam or not a real issue. Defaults to every status. Comma-separated, one or more of: closed, inProgress, new, solved. */
+                status?: string;
+                /** @description Filter by category type. Defaults to every type. Comma-separated, one or more of: access, accountAndBilling, bookings, cleaning, discriminationAndHarassment, internet, mailAndPackages, noiseAndAcoustics, offensiveOrObjectionableContent, other, printing, repairAndMaintenance, temperatureAndVentilation, websiteAndApp. */
+                type?: string;
+                /** @description Filter tickets by assignee user IDs, or none for tickets nobody is assigned to. Pass one value or multiple unique comma-separated values without spaces, e.g. `id`, `none` or `id1,id2,none`, up to 100; a ticket matching any of them is listed. The users must exist. In one location, only support admins can filter by assignee; across the network, the filter applies to the tickets the caller may see. */
                 userRefAssignee?: string;
             };
             header?: {

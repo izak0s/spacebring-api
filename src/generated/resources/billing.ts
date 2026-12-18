@@ -57,7 +57,7 @@ export interface GetDepositsQuery {
   locationRef?: string;
   /** Pagination token from nextPageToken in a previous response. Keep the same filters when fetching the next page. */
   nextPageToken?: string;
-  /** Filter by deposit status: requested (asked for and not paid yet), held (paid and held), released (settled to the money balance) or void (its invoice was voided before it was paid). Comma-separated, one or more of: requested, held, released, void. */
+  /** Filter by deposit status: requested (asked for and not paid yet), held (paid and held), released (settled) or void (its invoice was voided before it was paid). Comma-separated, one or more of: requested, held, released, void. */
   status?: string;
 }
 
@@ -158,7 +158,7 @@ export type PayInvoiceBody = NonNullable<operations["payInvoice"]["requestBody"]
 export type PreviewCreditNoteBody = NonNullable<NonNullable<operations["previewCreditNote"]["requestBody"]>["content"]["application/json"]["creditNote"]>;
 
 /** Request body for `sb.billing.deposits.settle()`. */
-export type SettleDepositBody = NonNullable<NonNullable<operations["settleDeposit"]["requestBody"]>["content"]["application/json"]["deductions"]>;
+export type SettleDepositBody = NonNullable<operations["settleDeposit"]["requestBody"]>["content"]["application/json"];
 
 /** Request body for `sb.billing.creditNotes.update()`. */
 export type UpdateCreditNoteBody = NonNullable<NonNullable<operations["updateCreditNote"]["requestBody"]>["content"]["application/json"]["creditNote"]>;
@@ -286,14 +286,14 @@ export function createBilling(client: Client<paths>, defaults: SpacebringDefault
       /**
        * Settle a deposit
        *
-       * Settle a held deposit at move-out: everything it holds goes to the customer's money balance, and the deductions, if any, are charged on one invoice (one custom item each) that is issued and paid from that balance. A deduction's amount is what leaves the deposit, tax included, and together the deductions cannot be more than the deposit holds. Settling cannot be undone.
+       * Settle a held deposit at move-out. The deductions, if any, are charged on one invoice (one custom item each) that is issued and paid from the money balance. What is left goes back by `refund.method`: `moneyBalance`, the default, adds it to the customer's money balance, and `outOfBand` records that it was paid back outside Spacebring, such as by check or bank transfer, on `refund.date`, and moves no money. A deduction's amount is what leaves the deposit, tax included, and together the deductions cannot be more than the deposit holds. Settling cannot be undone.
        *
        * @param depositId The id of the deposit.
-       * @param deductions The `deductions` payload.
+       * @param body Request body.
        * @param options Request options (abort signal).
        */
-      async settle(depositId: string, deductions?: SettleDepositBody, options?: SpacebringRequestOptions): Promise<Deposit> {
-        return unwrapProp(await client.POST("/billing/deposits/v1/{depositId}/settle", { params: { path: { depositId } }, body: deductions === undefined ? undefined : { deductions }, signal: options?.signal }), "deposit", "POST /billing/deposits/v1/{depositId}/settle");
+      async settle(depositId: string, body?: SettleDepositBody, options?: SpacebringRequestOptions): Promise<Deposit> {
+        return unwrapProp(await client.POST("/billing/deposits/v1/{depositId}/settle", { params: { path: { depositId } }, body, signal: options?.signal }), "deposit", "POST /billing/deposits/v1/{depositId}/settle");
       },
     },
     invoices: {
