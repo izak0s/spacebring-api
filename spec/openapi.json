@@ -2813,7 +2813,7 @@
             "in": "query",
             "name": "status",
             "required": false,
-            "description": "Filter by deposit status: requested (asked for and not paid yet), held (paid and held), released (settled to the money balance) or void (its invoice was voided before it was paid). Comma-separated, one or more of: requested, held, released, void.",
+            "description": "Filter by deposit status: requested (asked for and not paid yet), held (paid and held), released (settled) or void (its invoice was voided before it was paid). Comma-separated, one or more of: requested, held, released, void.",
             "schema": {
               "type": "string"
             }
@@ -2975,7 +2975,7 @@
           "Billing"
         ],
         "summary": "Settle a deposit",
-        "description": "Settle a held deposit at move-out: everything it holds goes to the customer's money balance, and the deductions, if any, are charged on one invoice (one custom item each) that is issued and paid from that balance. A deduction's amount is what leaves the deposit, tax included, and together the deductions cannot be more than the deposit holds. Settling cannot be undone. <h3>OAuth</h3>Required scopes: <code>invoices</code>",
+        "description": "Settle a held deposit at move-out. The deductions, if any, are charged on one invoice (one custom item each) that is issued and paid from the money balance. What is left goes back by <code>refund.method</code>: <code>moneyBalance</code>, the default, adds it to the customer's money balance, and <code>outOfBand</code> records that it was paid back outside Spacebring, such as by check or bank transfer, on <code>refund.date</code>, and moves no money. A deduction's amount is what leaves the deposit, tax included, and together the deductions cannot be more than the deposit holds. Settling cannot be undone. <h3>OAuth</h3>Required scopes: <code>invoices</code>",
         "operationId": "settleDeposit",
         "parameters": [
           {
@@ -4325,7 +4325,7 @@
             "in": "query",
             "name": "reason",
             "required": false,
-            "description": "Filter by what covers the check-in, keeping check-ins that have at least one of the reasons: 'booking' a booking the person made, 'bookingInvitee' a booking the person is invited to, 'eventTicket' an event ticket, 'subscription' an active subscription, 'visit' a visit. Defaults to every reason. Check-ins without reasons match no reason. Comma-separated, one or more of: booking, bookingInvitee, eventTicket, subscription, visit.",
+            "description": "Filter by what covers the check-in, keeping check-ins that have at least one of the reasons: 'booking' a booking the person made, 'bookingInvitee' a booking the person is invited to, 'eventTicket' an event ticket, 'subscription' an active subscription, 'visit' a visit, 'none' no reason, such as a check-in nothing covers. 'none' can be combined with reasons, such as none,visit. Defaults to every reason. Comma-separated, one or more of: booking, bookingInvitee, eventTicket, subscription, visit, none.",
             "schema": {
               "type": "string"
             }
@@ -15547,40 +15547,57 @@
         "parameters": [
           {
             "in": "query",
-            "name": "locationRef",
-            "description": "The id of the location.",
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "required": true
-          },
-          {
-            "in": "query",
-            "name": "limit",
-            "schema": {
-              "type": "integer",
-              "format": "int64",
-              "minimum": 1,
-              "maximum": 100,
-              "default": 25
-            },
-            "description": "The number of items to return"
-          },
-          {
-            "in": "query",
-            "name": "companyRefRequester",
-            "description": "Filter tickets by the ids of the companies they are requested for. Pass one UUID or multiple unique comma-separated UUIDs without spaces, e.g. `id` or `id1,id2,id3`, up to 100. The companies must exist in the location. Support admins of the location can filter by any company; other users only by a company they are a member of. With membershipRefRequester, lists the tickets that match either filter.",
+            "name": "createDate[gte]",
             "required": false,
+            "description": "Filter tickets created on or after this date (ISO 8601). Use with createDate[lte] for a range.",
             "schema": {
               "type": "string"
             }
           },
           {
             "in": "query",
-            "name": "membershipRefRequester",
-            "description": "Filter tickets by requester membership ids. Pass one UUID or multiple unique comma-separated UUIDs without spaces, e.g. `id` or `id1,id2,id3`, up to 100. The memberships must exist in the location. Admins can filter by any requester; other users only by their own membership.",
+            "name": "createDate[lte]",
             "required": false,
+            "description": "Filter tickets created on or before this date (ISO 8601). Use with createDate[gte] for a range.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "companyRefRequester",
+            "required": false,
+            "description": "Filter tickets by the IDs of the companies they are requested for. Pass one UUID or multiple unique comma-separated UUIDs without spaces, e.g. `id` or `id1,id2,id3`, up to 100. The companies must exist in the location, or in the network when locationRef is omitted. Support admins of a company's location can filter by it; other users only by a company they are a member of. With membershipRefRequester, lists the tickets that match either filter.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "description": "Maximum number of tickets per page. Defaults to 25 when omitted or invalid; values above 100 are capped at 100.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "in": "query",
+            "name": "locationRef",
+            "required": false,
+            "description": "UUID of the location whose tickets to list. Omit to list tickets across every location of the network.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "membershipRefRequester",
+            "required": false,
+            "description": "Filter tickets by requester membership IDs. Pass one UUID or multiple unique comma-separated UUIDs without spaces, e.g. `id` or `id1,id2,id3`, up to 100. The memberships must exist in the location, or in the network when locationRef is omitted. Support admins of a membership's location can filter by it; other users only by their own membership.",
             "schema": {
               "type": "string"
             }
@@ -15588,16 +15605,35 @@
           {
             "in": "query",
             "name": "nextPageToken",
-            "description": "Token to retrieve the next page of results.",
+            "required": false,
+            "description": "Pagination token from nextPageToken in a previous response. Keep the same filters when fetching the next page.",
             "schema": {
-              "$ref": "#/components/schemas/nextPageToken"
+              "type": "string"
             }
           },
           {
             "in": "query",
             "name": "order",
-            "description": "The order of the tickets. createDate:asc, createDate:desc, updateDate:asc or updateDate:desc. Default: createDate:desc",
             "required": false,
+            "description": "Sort order as `<field>:<direction>`, where field is createDate or updateDate and direction is asc or desc. Defaults to createDate:desc.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "description": "Filter by status: 'new' received and not acted on yet, 'inProgress' being worked on, 'solved' resolved, 'closed' canceled as a mistake, spam or not a real issue. Defaults to every status. Comma-separated, one or more of: closed, inProgress, new, solved.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "description": "Filter by category type. Defaults to every type. Comma-separated, one or more of: access, accountAndBilling, bookings, cleaning, discriminationAndHarassment, internet, mailAndPackages, noiseAndAcoustics, offensiveOrObjectionableContent, other, printing, repairAndMaintenance, temperatureAndVentilation, websiteAndApp.",
             "schema": {
               "type": "string"
             }
@@ -15605,21 +15641,21 @@
           {
             "in": "query",
             "name": "userRefAssignee",
-            "description": "Filter tickets by assignee user ids. Pass one UUID or multiple unique comma-separated UUIDs without spaces, e.g. `id` or `id1,id2,id3`, up to 100. The users must exist. Only admins can filter by assignee.",
             "required": false,
+            "description": "Filter tickets by assignee user IDs, or none for tickets nobody is assigned to. Pass one value or multiple unique comma-separated values without spaces, e.g. `id`, `none` or `id1,id2,none`, up to 100; a ticket matching any of them is listed. The users must exist. In one location, only support admins can filter by assignee; across the network, the filter applies to the tickets the caller may see.",
             "schema": {
               "type": "string"
             }
           },
           {
+            "description": "The id of the network. Required when using bearer token authentication",
             "in": "header",
             "name": "spacebring-network-id",
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            },
             "required": false,
-            "description": "The id of the network. Required when using bearer token authentication"
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
           }
         ],
         "security": [
@@ -20472,7 +20508,8 @@
                   "type": "number"
                 },
                 "depositReceiptPdfUrl": {
-                  "description": "URL to download the receipt PDF of the deposit paid together with this invoice (paid invoices that carry a deposit only).",
+                  "deprecated": true,
+                  "description": "Deprecated. Use receiptPdfUrl on the deposit instead.",
                   "type": "string"
                 },
                 "depositRef": {
@@ -21407,7 +21444,8 @@
             "type": "number"
           },
           "depositReceiptPdfUrl": {
-            "description": "URL to download the receipt PDF of the deposit paid together with this invoice (paid invoices that carry a deposit only).",
+            "deprecated": true,
+            "description": "Deprecated. Use receiptPdfUrl on the deposit instead.",
             "type": "string"
           },
           "depositRef": {
@@ -22330,7 +22368,8 @@
                 "type": "number"
               },
               "depositReceiptPdfUrl": {
-                "description": "URL to download the receipt PDF of the deposit paid together with this invoice (paid invoices that carry a deposit only).",
+                "deprecated": true,
+                "description": "Deprecated. Use receiptPdfUrl on the deposit instead.",
                 "type": "string"
               },
               "depositRef": {
@@ -24513,10 +24552,65 @@
                   "format": "uuid",
                   "description": "ID of the location."
                 },
+                "refund": {
+                  "description": "What the deposit gave back to the customer when it was settled, after the deductions. Missing on deposits settled before it was recorded.",
+                  "type": "object",
+                  "properties": {
+                    "amount": {
+                      "type": "number",
+                      "description": "Amount given back in major units, in the invoice's currency."
+                    },
+                    "baseAmounts": {
+                      "type": "object",
+                      "properties": {
+                        "amount": {
+                          "type": "number",
+                          "description": "Amount given back in major units."
+                        }
+                      },
+                      "required": [
+                        "amount"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Amounts in the base currency."
+                    },
+                    "date": {
+                      "description": "Day the amount was paid back outside Spacebring.",
+                      "type": "string",
+                      "format": "date"
+                    },
+                    "method": {
+                      "type": "string",
+                      "enum": [
+                        "moneyBalance",
+                        "outOfBand"
+                      ],
+                      "description": "moneyBalance (went to the customer's money balance) or outOfBand (paid back outside Spacebring, such as by check)."
+                    },
+                    "reference": {
+                      "description": "How the amount was paid back outside Spacebring, such as a check number.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "amount",
+                    "baseAmounts",
+                    "method"
+                  ],
+                  "additionalProperties": false
+                },
+                "receiptPdfUrl": {
+                  "description": "URL to download the deposit's receipt PDF. Present once the deposit is paid.",
+                  "type": "string"
+                },
                 "releasedDate": {
-                  "description": "ISO timestamp of when the deposit was released to the money balance.",
+                  "description": "ISO timestamp of when the deposit was settled.",
                   "type": "string",
                   "format": "date-time"
+                },
+                "settlementPdfUrl": {
+                  "description": "URL to download the settlement PDF: the deposit, each deduction, and the amount given back and where it went. Present on settled deposits that have refund.",
+                  "type": "string"
                 },
                 "status": {
                   "type": "string",
@@ -24526,7 +24620,7 @@
                     "released",
                     "void"
                   ],
-                  "description": "requested (asked for and not paid yet), held (paid and held), released (moved to the money balance) or void (its invoice was voided before it was paid)."
+                  "description": "requested (asked for and not paid yet), held (paid and held), released (settled: what was left went to the money balance or was paid back outside Spacebring) or void (its invoice was voided before it was paid)."
                 },
                 "subscriptionRef": {
                   "description": "ID of the subscription the deposit belongs to.",
@@ -24731,10 +24825,65 @@
                 "format": "uuid",
                 "description": "ID of the location."
               },
+              "refund": {
+                "description": "What the deposit gave back to the customer when it was settled, after the deductions. Missing on deposits settled before it was recorded.",
+                "type": "object",
+                "properties": {
+                  "amount": {
+                    "type": "number",
+                    "description": "Amount given back in major units, in the invoice's currency."
+                  },
+                  "baseAmounts": {
+                    "type": "object",
+                    "properties": {
+                      "amount": {
+                        "type": "number",
+                        "description": "Amount given back in major units."
+                      }
+                    },
+                    "required": [
+                      "amount"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Amounts in the base currency."
+                  },
+                  "date": {
+                    "description": "Day the amount was paid back outside Spacebring.",
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "moneyBalance",
+                      "outOfBand"
+                    ],
+                    "description": "moneyBalance (went to the customer's money balance) or outOfBand (paid back outside Spacebring, such as by check)."
+                  },
+                  "reference": {
+                    "description": "How the amount was paid back outside Spacebring, such as a check number.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "amount",
+                  "baseAmounts",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "receiptPdfUrl": {
+                "description": "URL to download the deposit's receipt PDF. Present once the deposit is paid.",
+                "type": "string"
+              },
               "releasedDate": {
-                "description": "ISO timestamp of when the deposit was released to the money balance.",
+                "description": "ISO timestamp of when the deposit was settled.",
                 "type": "string",
                 "format": "date-time"
+              },
+              "settlementPdfUrl": {
+                "description": "URL to download the settlement PDF: the deposit, each deduction, and the amount given back and where it went. Present on settled deposits that have refund.",
+                "type": "string"
               },
               "status": {
                 "type": "string",
@@ -24744,7 +24893,7 @@
                   "released",
                   "void"
                 ],
-                "description": "requested (asked for and not paid yet), held (paid and held), released (moved to the money balance) or void (its invoice was voided before it was paid)."
+                "description": "requested (asked for and not paid yet), held (paid and held), released (settled: what was left went to the money balance or was paid back outside Spacebring) or void (its invoice was voided before it was paid)."
               },
               "subscriptionRef": {
                 "description": "ID of the subscription the deposit belongs to.",
@@ -24940,10 +25089,65 @@
             "format": "uuid",
             "description": "ID of the location."
           },
+          "refund": {
+            "description": "What the deposit gave back to the customer when it was settled, after the deductions. Missing on deposits settled before it was recorded.",
+            "type": "object",
+            "properties": {
+              "amount": {
+                "type": "number",
+                "description": "Amount given back in major units, in the invoice's currency."
+              },
+              "baseAmounts": {
+                "type": "object",
+                "properties": {
+                  "amount": {
+                    "type": "number",
+                    "description": "Amount given back in major units."
+                  }
+                },
+                "required": [
+                  "amount"
+                ],
+                "additionalProperties": false,
+                "description": "Amounts in the base currency."
+              },
+              "date": {
+                "description": "Day the amount was paid back outside Spacebring.",
+                "type": "string",
+                "format": "date"
+              },
+              "method": {
+                "type": "string",
+                "enum": [
+                  "moneyBalance",
+                  "outOfBand"
+                ],
+                "description": "moneyBalance (went to the customer's money balance) or outOfBand (paid back outside Spacebring, such as by check)."
+              },
+              "reference": {
+                "description": "How the amount was paid back outside Spacebring, such as a check number.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "amount",
+              "baseAmounts",
+              "method"
+            ],
+            "additionalProperties": false
+          },
+          "receiptPdfUrl": {
+            "description": "URL to download the deposit's receipt PDF. Present once the deposit is paid.",
+            "type": "string"
+          },
           "releasedDate": {
-            "description": "ISO timestamp of when the deposit was released to the money balance.",
+            "description": "ISO timestamp of when the deposit was settled.",
             "type": "string",
             "format": "date-time"
+          },
+          "settlementPdfUrl": {
+            "description": "URL to download the settlement PDF: the deposit, each deduction, and the amount given back and where it went. Present on settled deposits that have refund.",
+            "type": "string"
           },
           "status": {
             "type": "string",
@@ -24953,7 +25157,7 @@
               "released",
               "void"
             ],
-            "description": "requested (asked for and not paid yet), held (paid and held), released (moved to the money balance) or void (its invoice was voided before it was paid)."
+            "description": "requested (asked for and not paid yet), held (paid and held), released (settled: what was left went to the money balance or was paid back outside Spacebring) or void (its invoice was voided before it was paid)."
           },
           "subscriptionRef": {
             "description": "ID of the subscription the deposit belongs to.",
@@ -37762,7 +37966,7 @@
                     },
                     "template": {
                       "type": "string",
-                      "description": "Email template id for confirmation emails."
+                      "description": "Text of the confirmation email, in Markdown."
                     }
                   },
                   "required": [
@@ -39786,7 +39990,7 @@
                   },
                   "template": {
                     "type": "string",
-                    "description": "Email template id for confirmation emails."
+                    "description": "Text of the confirmation email, in Markdown."
                   }
                 },
                 "required": [
@@ -66435,6 +66639,55 @@
                       "note"
                     ]
                   }
+                },
+                "refund": {
+                  "default": {
+                    "method": "moneyBalance"
+                  },
+                  "description": "How the customer gets back what is left after the deductions. Defaults to the money balance.",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "method": {
+                          "type": "string",
+                          "enum": [
+                            "moneyBalance"
+                          ],
+                          "description": "The rest goes to the customer's money balance and pays their next invoices."
+                        }
+                      },
+                      "required": [
+                        "method"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "date": {
+                          "type": "string",
+                          "format": "date",
+                          "description": "Day the rest was paid back."
+                        },
+                        "method": {
+                          "type": "string",
+                          "enum": [
+                            "outOfBand"
+                          ],
+                          "description": "The rest was paid back outside Spacebring, such as by check, bank transfer, or cash. Spacebring moves no money and only records it."
+                        },
+                        "reference": {
+                          "description": "How the rest was paid back, such as a check number or a bank transfer reference.",
+                          "type": "string",
+                          "maxLength": 200
+                        }
+                      },
+                      "required": [
+                        "date",
+                        "method"
+                      ]
+                    }
+                  ]
                 }
               }
             }
@@ -67387,6 +67640,10 @@
                   "description": "UUID of the location the code was issued in. Required when the check-in is resolved by its code or a customer ref.",
                   "type": "string",
                   "format": "uuid"
+                },
+                "allowNotCovered": {
+                  "description": "Whether to check the person in with their personal code or customerRef even when they have no active subscription and no booking that has started or starts within an hour at the location. The check-in then has no reasons. Without it, such a check-in returns 400 with subscriptionNotActive. Only administrators who manage the location's check-ins can send it.",
+                  "type": "boolean"
                 },
                 "checkInDate": {
                   "description": "ISO timestamp of a past arrival to record for the member in customerRef, such as a visit nobody checked them in for. Without checkOutDate the member stays checked in until they check out.",
@@ -68878,7 +69135,7 @@
                             "amount": {
                               "type": "number",
                               "minimum": 0,
-                              "description": "Ticket price in credits."
+                              "description": "Ticket price in credits, rounded to 3 decimals. A price above 0 must not round to 0."
                             },
                             "enabled": {
                               "type": "boolean",
@@ -68897,7 +69154,7 @@
                             "amount": {
                               "type": "number",
                               "minimum": 0,
-                              "description": "Ticket price in money."
+                              "description": "Ticket price in money, rounded to the currency's decimals. A price above 0 must not round to 0."
                             },
                             "enabled": {
                               "type": "boolean",
@@ -69150,7 +69407,7 @@
                             "amount": {
                               "type": "number",
                               "minimum": 0,
-                              "description": "Ticket price in credits."
+                              "description": "Ticket price in credits, rounded to 3 decimals. A price above 0 must not round to 0."
                             },
                             "enabled": {
                               "type": "boolean",
@@ -69169,7 +69426,7 @@
                             "amount": {
                               "type": "number",
                               "minimum": 0,
-                              "description": "Ticket price in money."
+                              "description": "Ticket price in money, rounded to the currency's decimals. A price above 0 must not round to 0."
                             },
                             "enabled": {
                               "type": "boolean",
@@ -69416,7 +69673,7 @@
                             "amount": {
                               "type": "number",
                               "minimum": 0,
-                              "description": "Ticket price in credits."
+                              "description": "Ticket price in credits, rounded to 3 decimals. A price above 0 must not round to 0."
                             },
                             "enabled": {
                               "type": "boolean",
@@ -69435,7 +69692,7 @@
                             "amount": {
                               "type": "number",
                               "minimum": 0,
-                              "description": "Ticket price in money."
+                              "description": "Ticket price in money, rounded to the currency's decimals. A price above 0 must not round to 0."
                             },
                             "enabled": {
                               "type": "boolean",
@@ -70944,7 +71201,7 @@
                             "minimum": 0,
                             "exclusiveMinimum": true,
                             "maximum": 1000000000,
-                            "description": "Grant amount in major units for credits, or whole units for day passes."
+                            "description": "Grant amount in major units for credits, or whole units for day passes. It must be greater than 0 after rounding: credits to 3 decimals, day passes to a whole number."
                           },
                           "duration": {
                             "description": "Number of days after purchase until the granted balance expires, from 1 to 3650. Omit for a non-expiring grant.",
@@ -70978,7 +71235,7 @@
                       "minimum": 0,
                       "exclusiveMinimum": true,
                       "maximum": 9007199254740991,
-                      "description": "Package price in major units."
+                      "description": "Package price in major units. It must be greater than 0 after rounding to the currency's decimals."
                     },
                     "visibility": {
                       "default": "members",
@@ -71029,7 +71286,7 @@
                             "minimum": 0,
                             "exclusiveMinimum": true,
                             "maximum": 1000000000,
-                            "description": "Grant amount in major units for credits, or whole units for day passes."
+                            "description": "Grant amount in major units for credits, or whole units for day passes. It must be greater than 0 after rounding: credits to 3 decimals, day passes to a whole number."
                           },
                           "duration": {
                             "description": "Number of days after purchase until the granted balance expires, from 1 to 3650. Omit for a non-expiring grant.",
@@ -71053,7 +71310,7 @@
                       }
                     },
                     "price": {
-                      "description": "Package price in major units.",
+                      "description": "Package price in major units. It must be greater than 0 after rounding to the currency's decimals.",
                       "type": "number",
                       "minimum": 0,
                       "exclusiveMinimum": true,
@@ -71131,7 +71388,7 @@
                     },
                     "credits": {
                       "default": 0,
-                      "description": "Credits included in the plan.",
+                      "description": "Credits included in the plan, rounded to 3 decimals. A value above 0 must not round to 0.",
                       "type": "number",
                       "minimum": 0,
                       "maximum": 1000000000
@@ -71185,7 +71442,7 @@
                     },
                     "deposit": {
                       "default": 0,
-                      "description": "Security deposit in major units, charged once when the subscription starts and held until it ends.",
+                      "description": "Security deposit in major units, charged once when the subscription starts and held until it ends. Rounded to the currency's decimals: a value above 0 must not round to 0.",
                       "type": "number",
                       "minimum": 0
                     },
@@ -71390,7 +71647,7 @@
                     "price": {
                       "type": "number",
                       "minimum": 0,
-                      "description": "Price of the plan."
+                      "description": "Price of the plan. 0 makes the plan free. Rounded to the currency's decimals: a price above 0 must not round to 0."
                     },
                     "printing": {
                       "description": "Printing integration settings.",
@@ -71454,7 +71711,7 @@
                     },
                     "setupFee": {
                       "default": 0,
-                      "description": "One-time setup fee.",
+                      "description": "One-time setup fee. Rounded to the currency's decimals: a value above 0 must not round to 0.",
                       "type": "number",
                       "minimum": 0
                     },
@@ -71594,7 +71851,7 @@
                       "maximum": 1000
                     },
                     "credits": {
-                      "description": "Credits included in the plan.",
+                      "description": "Credits included in the plan, rounded to 3 decimals. A value above 0 must not round to 0.",
                       "type": "number",
                       "minimum": 0,
                       "maximum": 1000000000
@@ -71644,7 +71901,7 @@
                       "maximum": 9007199254740991
                     },
                     "deposit": {
-                      "description": "Security deposit in major units, charged once when the subscription starts and held until it ends.",
+                      "description": "Security deposit in major units, charged once when the subscription starts and held until it ends. Rounded to the currency's decimals: a value above 0 must not round to 0.",
                       "type": "number",
                       "minimum": 0
                     },
@@ -71817,7 +72074,7 @@
                       "maximum": 365
                     },
                     "price": {
-                      "description": "Price of the plan.",
+                      "description": "Price of the plan. 0 makes the plan free. Rounded to the currency's decimals: a price above 0 must not round to 0.",
                       "type": "number",
                       "minimum": 0
                     },
@@ -71880,7 +72137,7 @@
                       "additionalProperties": false
                     },
                     "setupFee": {
-                      "description": "One-time setup fee.",
+                      "description": "One-time setup fee. Rounded to the currency's decimals: a value above 0 must not round to 0.",
                       "type": "number",
                       "minimum": 0
                     },
@@ -72110,7 +72367,7 @@
                         },
                         "template": {
                           "type": "string",
-                          "description": "Email template id for confirmation emails."
+                          "description": "Text of the confirmation email, in Markdown."
                         }
                       },
                       "required": [
@@ -73567,7 +73824,7 @@
                         },
                         "template": {
                           "type": "string",
-                          "description": "Email template id for confirmation emails."
+                          "description": "Text of the confirmation email, in Markdown."
                         }
                       },
                       "required": [
@@ -75366,7 +75623,7 @@
                                 "properties": {
                                   "amount": {
                                     "default": 0,
-                                    "description": "Price in location credits.",
+                                    "description": "Price in location credits, rounded to 3 decimals. A price above 0 must not round to 0.",
                                     "type": "number",
                                     "minimum": 0
                                   },
@@ -75382,7 +75639,7 @@
                                 "properties": {
                                   "amount": {
                                     "default": 0,
-                                    "description": "Price in money (location currency).",
+                                    "description": "Price in money (location currency), rounded to the currency's decimals. A price above 0 must not round to 0.",
                                     "type": "number",
                                     "minimum": 0
                                   },
@@ -75578,7 +75835,7 @@
                                 "properties": {
                                   "amount": {
                                     "default": 0,
-                                    "description": "Price in location credits.",
+                                    "description": "Price in location credits, rounded to 3 decimals. A price above 0 must not round to 0.",
                                     "type": "number",
                                     "minimum": 0
                                   },
@@ -75594,7 +75851,7 @@
                                 "properties": {
                                   "amount": {
                                     "default": 0,
-                                    "description": "Price in money (location currency).",
+                                    "description": "Price in money (location currency), rounded to the currency's decimals. A price above 0 must not round to 0.",
                                     "type": "number",
                                     "minimum": 0
                                   },
@@ -75788,7 +76045,7 @@
                                 "type": "object",
                                 "properties": {
                                   "amount": {
-                                    "description": "Price in location credits.",
+                                    "description": "Price in location credits, rounded to 3 decimals. A price above 0 must not round to 0.",
                                     "type": "number",
                                     "minimum": 0
                                   },
@@ -75803,7 +76060,7 @@
                                 "type": "object",
                                 "properties": {
                                   "amount": {
-                                    "description": "Price in money (location currency).",
+                                    "description": "Price in money (location currency), rounded to the currency's decimals. A price above 0 must not round to 0.",
                                     "type": "number",
                                     "minimum": 0
                                   },

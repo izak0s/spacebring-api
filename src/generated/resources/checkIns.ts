@@ -19,7 +19,7 @@ export interface GetCheckInsQuery {
   locationRef?: string;
   /** Pagination token from nextPageToken in a previous response. Keep the same filters when fetching the next page. */
   nextPageToken?: string;
-  /** Filter by what covers the check-in, keeping check-ins that have at least one of the reasons: 'booking' a booking the person made, 'bookingInvitee' a booking the person is invited to, 'eventTicket' an event ticket, 'subscription' an active subscription, 'visit' a visit. Defaults to every reason. Check-ins without reasons match no reason. Comma-separated, one or more of: booking, bookingInvitee, eventTicket, subscription, visit. */
+  /** Filter by what covers the check-in, keeping check-ins that have at least one of the reasons: 'booking' a booking the person made, 'bookingInvitee' a booking the person is invited to, 'eventTicket' an event ticket, 'subscription' an active subscription, 'visit' a visit, 'none' no reason, such as a check-in nothing covers. 'none' can be combined with reasons, such as none,visit. Defaults to every reason. Comma-separated, one or more of: booking, bookingInvitee, eventTicket, subscription, visit, none. */
   reason?: string;
   /** Filter by status: 'scheduled' nobody has arrived yet, 'checkedIn' the person is on site, 'checkedOut' they left, 'expired' the window closed with nobody arriving. Defaults to every status. Comma-separated, one or more of: checkedIn, checkedOut, scheduled, expired. */
   status?: string;
