@@ -36,7 +36,7 @@ export type PatchCampaignBody = NonNullable<NonNullable<operations["patchCampaig
 export function createCampaigns(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
     /**
-     * Retrieve campaigns
+     * List campaigns
      *
      * Retrieve the campaigns of the network, newest first, or only those whose audience includes a location. A campaign belongs to the network and reaches the members of the locations in its audience. With bearer token authentication, the user must be an administrator, and the list leaves out campaigns in none of whose locations they can view campaigns.
      */
@@ -44,7 +44,7 @@ export function createCampaigns(client: Client<paths>, defaults: SpacebringDefau
       return unwrap(await client.GET("/campaigns/v1", { params: { query }, signal: options?.signal }), "GET /campaigns/v1");
     },
     /**
-     * Retrieve campaigns — iterates every item across all pages.
+     * List campaigns — iterates every item across all pages.
      *
      * Retrieve the campaigns of the network, newest first, or only those whose audience includes a location. A campaign belongs to the network and reaches the members of the locations in its audience. With bearer token authentication, the user must be an administrator, and the list leaves out campaigns in none of whose locations they can view campaigns.
      */
@@ -56,7 +56,7 @@ export function createCampaigns(client: Client<paths>, defaults: SpacebringDefau
       );
     },
     /**
-     * Get a campaign
+     * Retrieve a campaign
      *
      * Get a campaign by its id, with its delivery statistics once sending starts. With bearer token authentication, the user must be an administrator who can view campaigns in one of the campaign's locations.
      *

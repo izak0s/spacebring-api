@@ -78,7 +78,7 @@ export function createCommunity(client: Client<paths>, defaults: SpacebringDefau
   return {
     companies: {
       /**
-       * Retrieve companies
+       * List companies
        *
        * Retrieve all companies.
        */
@@ -86,7 +86,7 @@ export function createCommunity(client: Client<paths>, defaults: SpacebringDefau
         return unwrap(await client.GET("/community/companies/v1", { params: { query }, signal: options?.signal }), "GET /community/companies/v1");
       },
       /**
-       * Retrieve companies — iterates every item across all pages.
+       * List companies — iterates every item across all pages.
        *
        * Retrieve all companies.
        */
@@ -135,7 +135,7 @@ export function createCommunity(client: Client<paths>, defaults: SpacebringDefau
     },
     memberships: {
       /**
-       * Retrieve memberships
+       * List memberships
        *
        * Retrieve all memberships.
        */
@@ -143,7 +143,7 @@ export function createCommunity(client: Client<paths>, defaults: SpacebringDefau
         return unwrap(await client.GET("/community/memberships/v1", { params: { query }, signal: options?.signal }), "GET /community/memberships/v1");
       },
       /**
-       * Retrieve memberships — iterates every item across all pages.
+       * List memberships — iterates every item across all pages.
        *
        * Retrieve all memberships.
        */
@@ -197,7 +197,7 @@ export function createCommunity(client: Client<paths>, defaults: SpacebringDefau
         return unwrap(await client.DELETE("/community/memberships/v1/{id}", { params: { path: { id } }, signal: options?.signal }), "DELETE /community/memberships/v1/{id}");
       },
       /**
-       * Retrieve deleted memberships — iterates every item across all pages.
+       * List deleted memberships — iterates every item across all pages.
        *
        * Retrieve all deleted memberships.
        */
@@ -209,7 +209,7 @@ export function createCommunity(client: Client<paths>, defaults: SpacebringDefau
         );
       },
       /**
-       * Retrieve deleted memberships
+       * List deleted memberships
        *
        * Retrieve all deleted memberships.
        */

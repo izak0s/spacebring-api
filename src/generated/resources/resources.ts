@@ -132,7 +132,7 @@ export type PatchResourceBody = NonNullable<NonNullable<operations["patchResourc
 export function createResources(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
     /**
-     * Retrieve resources
+     * List resources
      *
      * Retrieve resources in the location. Resources represent all kind of bookable items like rooms, hot desks, dedicated desks, parking lots.
      */
@@ -140,7 +140,7 @@ export function createResources(client: Client<paths>, defaults: SpacebringDefau
       return unwrap(await client.GET("/resources/v1", { params: { query }, signal: options?.signal }), "GET /resources/v1");
     },
     /**
-     * Retrieve resources — iterates every item across all pages.
+     * List resources — iterates every item across all pages.
      *
      * Retrieve resources in the location. Resources represent all kind of bookable items like rooms, hot desks, dedicated desks, parking lots.
      */
@@ -152,7 +152,7 @@ export function createResources(client: Client<paths>, defaults: SpacebringDefau
       );
     },
     /**
-     * Get a resource
+     * Retrieve a resource
      *
      * Get a certain resource.
      *
@@ -171,7 +171,7 @@ export function createResources(client: Client<paths>, defaults: SpacebringDefau
       return unwrapProp(await client.POST("/resources/v1", { body: { resource }, signal: options?.signal }), "resource", "POST /resources/v1");
     },
     /**
-     * Patch a resource
+     * Update a resource
      *
      * Patch a certain resource.
      *
@@ -213,7 +213,7 @@ export function createResources(client: Client<paths>, defaults: SpacebringDefau
     },
     assignments: {
       /**
-       * Retrieve resource assignments
+       * List resource assignments
        *
        * Retrieve resource assignments in the location. An assignment links a resource, or a number of seats in it, to a company or a member for the duration of a subscription.
        */
@@ -221,7 +221,7 @@ export function createResources(client: Client<paths>, defaults: SpacebringDefau
         return unwrap(await client.GET("/resources/v1/assignments", { params: { query }, signal: options?.signal }), "GET /resources/v1/assignments");
       },
       /**
-       * Retrieve resource assignments — iterates every item across all pages.
+       * List resource assignments — iterates every item across all pages.
        *
        * Retrieve resource assignments in the location. An assignment links a resource, or a number of seats in it, to a company or a member for the duration of a subscription.
        */
@@ -233,7 +233,9 @@ export function createResources(client: Client<paths>, defaults: SpacebringDefau
         );
       },
       /**
-       * Get a resource assignment
+       * Retrieve a resource assignment
+       *
+       * Get a resource assignment.
        *
        * @param assignmentId The id of the assignment.
        * @param options Request options (abort signal).
@@ -275,7 +277,7 @@ export function createResources(client: Client<paths>, defaults: SpacebringDefau
     },
     bookings: {
       /**
-       * Retrieve bookings
+       * List bookings
        *
        * Retrieve all bookings of resources.
        */
@@ -283,7 +285,7 @@ export function createResources(client: Client<paths>, defaults: SpacebringDefau
         return unwrap(await client.GET("/resources/bookings/v1", { params: { query }, signal: options?.signal }), "GET /resources/bookings/v1");
       },
       /**
-       * Retrieve bookings — iterates every item across all pages.
+       * List bookings — iterates every item across all pages.
        *
        * Retrieve all bookings of resources.
        */
@@ -295,7 +297,9 @@ export function createResources(client: Client<paths>, defaults: SpacebringDefau
         );
       },
       /**
-       * Get a booking
+       * Retrieve a booking
+       *
+       * Get a booking.
        *
        * @param bookingId ID of the booking. For a single occurrence of a repeating booking, append the occurrence date: `_`.
        * @param options Request options (abort signal).

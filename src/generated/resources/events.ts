@@ -85,7 +85,11 @@ export type UpdateEventTicketBody = NonNullable<NonNullable<operations["updateEv
 
 export function createEvents(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
-    /** Retrieve events */
+    /**
+     * List events
+     *
+     * Retrieve events.
+     */
     async list(query?: GetEventsByOrganizationQuery, options?: SpacebringRequestOptions): Promise<operations["getEventsByOrganization"]["responses"][200]["content"]["application/json"]> {
       return unwrap(await client.GET("/events/v1", { params: { query }, signal: options?.signal }), "GET /events/v1");
     },
@@ -147,7 +151,7 @@ export function createEvents(client: Client<paths>, defaults: SpacebringDefaults
     },
     tickets: {
       /**
-       * Retrieve tickets
+       * List tickets
        *
        * Retrieve all event tickets.
        */
@@ -155,7 +159,7 @@ export function createEvents(client: Client<paths>, defaults: SpacebringDefaults
         return unwrap(await client.GET("/events/tickets/v1", { params: { query }, signal: options?.signal }), "GET /events/tickets/v1");
       },
       /**
-       * Retrieve tickets — iterates every item across all pages.
+       * List tickets — iterates every item across all pages.
        *
        * Retrieve all event tickets.
        */

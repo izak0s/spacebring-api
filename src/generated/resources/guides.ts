@@ -38,7 +38,7 @@ export type PatchGuideBody = NonNullable<NonNullable<operations["patchGuide"]["r
 export function createGuides(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
     /**
-     * Retrieve guides
+     * List guides
      *
      * Retrieve all guides for an organization. Requires locationRef. When using bearer token (non-basic auth), results are filtered by the user's access.
      */
@@ -46,7 +46,7 @@ export function createGuides(client: Client<paths>, defaults: SpacebringDefaults
       return unwrap(await client.GET("/guides/v1", { params: { query }, signal: options?.signal }), "GET /guides/v1");
     },
     /**
-     * Retrieve guides — iterates every item across all pages.
+     * List guides — iterates every item across all pages.
      *
      * Retrieve all guides for an organization. Requires locationRef. When using bearer token (non-basic auth), results are filtered by the user's access.
      */

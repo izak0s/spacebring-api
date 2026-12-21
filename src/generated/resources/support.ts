@@ -64,7 +64,7 @@ export function createSupport(client: Client<paths>, defaults: SpacebringDefault
   return {
     tickets: {
       /**
-       * Retrieve tickets
+       * List tickets
        *
        * Retrieve all support tickets.
        */
@@ -72,7 +72,7 @@ export function createSupport(client: Client<paths>, defaults: SpacebringDefault
         return unwrap(await client.GET("/support/tickets/v1", { params: { query }, signal: options?.signal }), "GET /support/tickets/v1");
       },
       /**
-       * Retrieve tickets — iterates every item across all pages.
+       * List tickets — iterates every item across all pages.
        *
        * Retrieve all support tickets.
        */

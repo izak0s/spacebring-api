@@ -80,11 +80,19 @@ export type UpdateVisitBody = NonNullable<NonNullable<operations["updateVisit"][
 export function createVisitors(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
     contacts: {
-      /** Get contacts */
+      /**
+       * List contacts
+       *
+       * Get contacts.
+       */
       async list(query?: GetContactsQuery, options?: SpacebringRequestOptions): Promise<{ contacts?: Contact[]; nextPageToken?: string; searchQueryNext?: string }> {
         return unwrap(await client.GET("/visitors/contacts/v1", { params: { query }, signal: options?.signal }), "GET /visitors/contacts/v1");
       },
-      /** Get contacts — iterates every item across all pages. */
+      /**
+       * List contacts — iterates every item across all pages.
+       *
+       * Get contacts.
+       */
       iterate(query?: Omit<GetContactsQuery, "nextPageToken">, options?: SpacebringRequestOptions): AsyncGenerator<Contact, void, undefined> {
         return paginate(
           async (nextPageToken: string | undefined) =>
@@ -93,7 +101,9 @@ export function createVisitors(client: Client<paths>, defaults: SpacebringDefaul
         );
       },
       /**
-       * Get a contact
+       * Retrieve a contact
+       *
+       * Get a contact.
        *
        * @param contactId The id of the contact.
        * @param options Request options (abort signal).
@@ -108,9 +118,9 @@ export function createVisitors(client: Client<paths>, defaults: SpacebringDefaul
     },
     requests: {
       /**
-       * Get requests
+       * List requests
        *
-       * Get requests. Deprecated: use Retrieve visits with `status=request` instead, since a visit request is a visit with the `request` status.
+       * Get requests. Deprecated: use List visits with `status=request` instead, since a visit request is a visit with the `request` status.
        *
        * @deprecated Marked as deprecated in the OpenAPI spec.
        */
@@ -118,9 +128,9 @@ export function createVisitors(client: Client<paths>, defaults: SpacebringDefaul
         return unwrap(await client.GET("/visitors/requests/v1", { params: { query }, signal: options?.signal }), "GET /visitors/requests/v1");
       },
       /**
-       * Get requests — iterates every item across all pages.
+       * List requests — iterates every item across all pages.
        *
-       * Get requests. Deprecated: use Retrieve visits with `status=request` instead, since a visit request is a visit with the `request` status.
+       * Get requests. Deprecated: use List visits with `status=request` instead, since a visit request is a visit with the `request` status.
        *
        * @deprecated Marked as deprecated in the OpenAPI spec.
        */
@@ -168,11 +178,19 @@ export function createVisitors(client: Client<paths>, defaults: SpacebringDefaul
       },
     },
     visits: {
-      /** Retrieve visits */
+      /**
+       * List visits
+       *
+       * Retrieve visits.
+       */
       async list(query?: GetVisitsQuery, options?: SpacebringRequestOptions): Promise<{ nextPageToken?: string; searchQueryNext?: string; visits?: Visit[] }> {
         return unwrap(await client.GET("/visitors/visits/v1", { params: { query }, signal: options?.signal }), "GET /visitors/visits/v1");
       },
-      /** Retrieve visits — iterates every item across all pages. */
+      /**
+       * List visits — iterates every item across all pages.
+       *
+       * Retrieve visits.
+       */
       iterate(query?: Omit<GetVisitsQuery, "nextPageToken">, options?: SpacebringRequestOptions): AsyncGenerator<Visit, void, undefined> {
         return paginate(
           async (nextPageToken: string | undefined) =>

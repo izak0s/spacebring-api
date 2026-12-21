@@ -134,7 +134,7 @@ export function createTransactions(client: Client<paths>, defaults: SpacebringDe
   return {
     balances: {
       /**
-       * Retrieve credit balance
+       * Retrieve a credit balance
        *
        * Retrieve credits balance.
        *
@@ -145,7 +145,9 @@ export function createTransactions(client: Client<paths>, defaults: SpacebringDe
         return unwrapProp(await client.GET("/transactions/v1/balances/{id}/credits", { params: { path: { id } }, signal: options?.signal }), "balances", "GET /transactions/v1/balances/{id}/credits");
       },
       /**
-       * Retrieve day passes balance
+       * Retrieve a day pass balance
+       *
+       * Retrieve day passes balance.
        *
        * @param id The id of the customer
        * @param options Request options (abort signal).
@@ -156,7 +158,7 @@ export function createTransactions(client: Client<paths>, defaults: SpacebringDe
     },
     credits: {
       /**
-       * Retrieve credit transactions
+       * List credit transactions
        *
        * Retrieve credits transactions.
        */
@@ -164,7 +166,7 @@ export function createTransactions(client: Client<paths>, defaults: SpacebringDe
         return unwrap(await client.GET("/transactions/credits/v1", { params: { query }, signal: options?.signal }), "GET /transactions/credits/v1");
       },
       /**
-       * Retrieve credit transactions — iterates every item across all pages.
+       * List credit transactions — iterates every item across all pages.
        *
        * Retrieve credits transactions.
        */
@@ -196,7 +198,7 @@ export function createTransactions(client: Client<paths>, defaults: SpacebringDe
       },
       scheduled: {
         /**
-         * Retrieve scheduled credits transactions
+         * List scheduled credit transactions
          *
          * Retrieve scheduled credits transactions of a subscription or a customer.
          */
@@ -204,7 +206,7 @@ export function createTransactions(client: Client<paths>, defaults: SpacebringDe
           return unwrap(await client.GET("/transactions/credits/scheduled/v1", { params: { query }, signal: options?.signal }), "GET /transactions/credits/scheduled/v1");
         },
         /**
-         * Retrieve scheduled credits transactions — iterates every item across all pages.
+         * List scheduled credit transactions — iterates every item across all pages.
          *
          * Retrieve scheduled credits transactions of a subscription or a customer.
          */
@@ -219,7 +221,7 @@ export function createTransactions(client: Client<paths>, defaults: SpacebringDe
     },
     dayPasses: {
       /**
-       * Retrieve day pass transactions
+       * List day pass transactions
        *
        * Retrieve day passes transactions.
        */
@@ -227,7 +229,7 @@ export function createTransactions(client: Client<paths>, defaults: SpacebringDe
         return unwrap(await client.GET("/transactions/day_passes/v1", { params: { query }, signal: options?.signal }), "GET /transactions/day_passes/v1");
       },
       /**
-       * Retrieve day pass transactions — iterates every item across all pages.
+       * List day pass transactions — iterates every item across all pages.
        *
        * Retrieve day passes transactions.
        */
@@ -259,7 +261,7 @@ export function createTransactions(client: Client<paths>, defaults: SpacebringDe
       },
       scheduled: {
         /**
-         * Retrieve scheduled day pass transactions
+         * List scheduled day pass transactions
          *
          * Retrieve scheduled day passes transactions of a subscription or a customer.
          */
@@ -267,7 +269,7 @@ export function createTransactions(client: Client<paths>, defaults: SpacebringDe
           return unwrap(await client.GET("/transactions/day_passes/scheduled/v1", { params: { query }, signal: options?.signal }), "GET /transactions/day_passes/scheduled/v1");
         },
         /**
-         * Retrieve scheduled day pass transactions — iterates every item across all pages.
+         * List scheduled day pass transactions — iterates every item across all pages.
          *
          * Retrieve scheduled day passes transactions of a subscription or a customer.
          */
@@ -281,11 +283,19 @@ export function createTransactions(client: Client<paths>, defaults: SpacebringDe
       },
     },
     money: {
-      /** Retrieve money transactions */
+      /**
+       * List money transactions
+       *
+       * Retrieve money transactions.
+       */
       async list(query?: GetMoneyTransactionsQuery, options?: SpacebringRequestOptions): Promise<{ nextPageToken?: string; searchQueryNext?: string; transactions: MoneyTransaction[] }> {
         return unwrap(await client.GET("/transactions/money/v1", { params: { query }, signal: options?.signal }), "GET /transactions/money/v1");
       },
-      /** Retrieve money transactions — iterates every item across all pages. */
+      /**
+       * List money transactions — iterates every item across all pages.
+       *
+       * Retrieve money transactions.
+       */
       iterate(query?: Omit<GetMoneyTransactionsQuery, "nextPageToken">, options?: SpacebringRequestOptions): AsyncGenerator<MoneyTransaction, void, undefined> {
         return paginate(
           async (nextPageToken: string | undefined) =>

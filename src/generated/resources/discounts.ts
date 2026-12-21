@@ -57,7 +57,7 @@ export type UpdateCouponBody = NonNullable<NonNullable<operations["updateCoupon"
 export function createDiscounts(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
     /**
-     * Retrieve redemptions — iterates every item across all pages.
+     * List redemptions — iterates every item across all pages.
      *
      * Retrieve all discount redemptions. Either couponRef or promocodeRef is required.
      */
@@ -69,7 +69,7 @@ export function createDiscounts(client: Client<paths>, defaults: SpacebringDefau
       );
     },
     /**
-     * Retrieve redemptions
+     * List redemptions
      *
      * Retrieve all discount redemptions. Either couponRef or promocodeRef is required.
      */
@@ -78,7 +78,7 @@ export function createDiscounts(client: Client<paths>, defaults: SpacebringDefau
     },
     coupons: {
       /**
-       * Retrieve coupons
+       * List coupons
        *
        * Retrieve the coupons of a location, or of every location in the network.
        */
@@ -86,7 +86,7 @@ export function createDiscounts(client: Client<paths>, defaults: SpacebringDefau
         return unwrap(await client.GET("/discounts/v1/coupons", { params: { query }, signal: options?.signal }), "GET /discounts/v1/coupons");
       },
       /**
-       * Retrieve coupons — iterates every item across all pages.
+       * List coupons — iterates every item across all pages.
        *
        * Retrieve the coupons of a location, or of every location in the network.
        */
@@ -98,7 +98,9 @@ export function createDiscounts(client: Client<paths>, defaults: SpacebringDefau
         );
       },
       /**
-       * Get a coupon
+       * Retrieve a coupon
+       *
+       * Get a coupon.
        *
        * @param id The id of the coupon
        * @param options Request options (abort signal).
@@ -132,7 +134,7 @@ export function createDiscounts(client: Client<paths>, defaults: SpacebringDefau
     },
     promocodes: {
       /**
-       * Retrieve promocodes
+       * List promocodes
        *
        * Retrieve all promocodes.
        */
@@ -140,7 +142,9 @@ export function createDiscounts(client: Client<paths>, defaults: SpacebringDefau
         return unwrapProp(await client.GET("/discounts/v1/promocodes", { params: { query }, signal: options?.signal }), "promocodes", "GET /discounts/v1/promocodes");
       },
       /**
-       * Get a promocode
+       * Retrieve a promocode
+       *
+       * Get a promocode.
        *
        * @param id The id of the promocode
        * @param options Request options (abort signal).

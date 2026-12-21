@@ -67,7 +67,7 @@ export type UpdateTemplateBody = NonNullable<NonNullable<operations["updateTempl
 export function createContracts(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
     /**
-     * Retrieve contracts
+     * List contracts
      *
      * Retrieve all contracts in the location.
      */
@@ -75,7 +75,7 @@ export function createContracts(client: Client<paths>, defaults: SpacebringDefau
       return unwrap(await client.GET("/contracts/v1", { params: { query }, signal: options?.signal }), "GET /contracts/v1");
     },
     /**
-     * Retrieve contracts — iterates every item across all pages.
+     * List contracts — iterates every item across all pages.
      *
      * Retrieve all contracts in the location.
      */
@@ -87,7 +87,9 @@ export function createContracts(client: Client<paths>, defaults: SpacebringDefau
       );
     },
     /**
-     * Get a contract
+     * Retrieve a contract
+     *
+     * Get a contract.
      *
      * @param contractId The id of the contract.
      * @param options Request options (abort signal).
@@ -175,7 +177,7 @@ export function createContracts(client: Client<paths>, defaults: SpacebringDefau
     },
     templates: {
       /**
-       * Retrieve templates
+       * List templates
        *
        * Retrieve all contract templates in the location.
        */
@@ -183,7 +185,7 @@ export function createContracts(client: Client<paths>, defaults: SpacebringDefau
         return unwrap(await client.GET("/contracts/templates/v1", { params: { query }, signal: options?.signal }), "GET /contracts/templates/v1");
       },
       /**
-       * Retrieve templates — iterates every item across all pages.
+       * List templates — iterates every item across all pages.
        *
        * Retrieve all contract templates in the location.
        */

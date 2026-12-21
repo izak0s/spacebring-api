@@ -183,7 +183,7 @@ export function createBilling(client: Client<paths>, defaults: SpacebringDefault
     },
     creditNotes: {
       /**
-       * Retrieve credit notes
+       * List credit notes
        *
        * Retrieve the credit notes of an invoice, a location, or the whole network when neither invoiceRef nor locationRef is set. An administrator limited to some locations needs invoiceRef or locationRef.
        */
@@ -191,7 +191,7 @@ export function createBilling(client: Client<paths>, defaults: SpacebringDefault
         return unwrap(await client.GET("/billing/credit_notes/v1", { params: { query }, signal: options?.signal }), "GET /billing/credit_notes/v1");
       },
       /**
-       * Retrieve credit notes — iterates every item across all pages.
+       * List credit notes — iterates every item across all pages.
        *
        * Retrieve the credit notes of an invoice, a location, or the whole network when neither invoiceRef nor locationRef is set. An administrator limited to some locations needs invoiceRef or locationRef.
        */
@@ -253,7 +253,7 @@ export function createBilling(client: Client<paths>, defaults: SpacebringDefault
     },
     deposits: {
       /**
-       * Retrieve deposits
+       * List deposits
        *
        * Retrieve the security deposits of a customer, a location, or the whole network when neither customerRef nor locationRef is set. A deposit is charged together with the first invoice of a subscription, held while it lasts, and settled at move-out. An administrator limited to some locations needs locationRef.
        */
@@ -261,7 +261,7 @@ export function createBilling(client: Client<paths>, defaults: SpacebringDefault
         return unwrap(await client.GET("/billing/deposits/v1", { params: { query }, signal: options?.signal }), "GET /billing/deposits/v1");
       },
       /**
-       * Retrieve deposits — iterates every item across all pages.
+       * List deposits — iterates every item across all pages.
        *
        * Retrieve the security deposits of a customer, a location, or the whole network when neither customerRef nor locationRef is set. A deposit is charged together with the first invoice of a subscription, held while it lasts, and settled at move-out. An administrator limited to some locations needs locationRef.
        */
@@ -298,7 +298,7 @@ export function createBilling(client: Client<paths>, defaults: SpacebringDefault
     },
     invoices: {
       /**
-       * Retrieve invoices
+       * List invoices
        *
        * Retrieve the invoices of a customer, a location, or the whole network when neither customerRef nor locationRef is set. An administrator limited to some locations needs customerRef or locationRef.
        */
@@ -306,7 +306,7 @@ export function createBilling(client: Client<paths>, defaults: SpacebringDefault
         return unwrap(await client.GET("/billing/invoices/v1", { params: { query }, signal: options?.signal }), "GET /billing/invoices/v1");
       },
       /**
-       * Retrieve invoices — iterates every item across all pages.
+       * List invoices — iterates every item across all pages.
        *
        * Retrieve the invoices of a customer, a location, or the whole network when neither customerRef nor locationRef is set. An administrator limited to some locations needs customerRef or locationRef.
        */

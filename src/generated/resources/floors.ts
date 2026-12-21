@@ -16,7 +16,11 @@ export interface GetFloorsQuery {
 
 export function createFloors(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
-    /** Get floors */
+    /**
+     * List floors
+     *
+     * Get floors.
+     */
     async list(query: GetFloorsQuery, options?: SpacebringRequestOptions): Promise<operations["getFloors"]["responses"][200]["content"]["application/json"]> {
       return unwrap(await client.GET("/floors/v1", { params: { query }, signal: options?.signal }), "GET /floors/v1");
     },

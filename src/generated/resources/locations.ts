@@ -2,19 +2,25 @@
 // Regenerate with `npm run generate:facade`.
 import type { Client } from "openapi-fetch";
 import { unwrap, unwrapProp, type SpacebringDefaults, type SpacebringRequestOptions } from "../../core.js";
-import type { components, paths } from "../schema.js";
+import type { operations, paths } from "../schema.js";
 
 /** A Location entity as returned by the Spacebring API. */
-export type Location = NonNullable<components["schemas"]["location"]>;
+export type Location = NonNullable<operations["getLocation"]["responses"][200]["content"]["application/json"]["location"]>;
 
 export function createLocations(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
-    /** Retrieve all locations */
+    /**
+     * List locations
+     *
+     * Retrieve every live location of the network, oldest first, in one response. This list has no pagination: a network has few locations.
+     */
     async list(options?: SpacebringRequestOptions): Promise<Location[]> {
       return unwrapProp(await client.GET("/locations/v1", { signal: options?.signal }), "locations", "GET /locations/v1");
     },
     /**
-     * Get a location
+     * Retrieve a location
+     *
+     * Get a location.
      *
      * @param locationId The id of the location.
      * @param options Request options (abort signal).
