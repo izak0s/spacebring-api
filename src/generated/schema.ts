@@ -14431,6 +14431,11 @@ export interface components {
                      * @description Customer id of the booking owner.
                      */
                     id: string;
+                    /**
+                     * @description Membership tier the booking owner has at this location now, not at the time of the booking. `none` is a customer who is neither a member nor a nonmember, such as a new customer whose first booking is not paid, or a removed nonmember. Visible to admins only. Absent when the booking belongs to a customer of another location.
+                     * @enum {string}
+                     */
+                    membershipType?: "member" | "nonmember" | "none";
                     /** @description Profile of the booking owner. Omitted when the owner has restricted visibility. */
                     user?: {
                         /** @description Short bio of the user. */
@@ -15559,6 +15564,11 @@ export interface components {
                      * @description Customer id of the booking owner.
                      */
                     id: string;
+                    /**
+                     * @description Membership tier the booking owner has at this location now, not at the time of the booking. `none` is a customer who is neither a member nor a nonmember, such as a new customer whose first booking is not paid, or a removed nonmember. Visible to admins only. Absent when the booking belongs to a customer of another location.
+                     * @enum {string}
+                     */
+                    membershipType?: "member" | "nonmember" | "none";
                     /** @description Profile of the booking owner. Omitted when the owner has restricted visibility. */
                     user?: {
                         /** @description Short bio of the user. */
