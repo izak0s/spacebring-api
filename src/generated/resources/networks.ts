@@ -10,7 +10,7 @@ export type Network = NonNullable<components["schemas"]["network"]>;
 export function createNetworks(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
     /**
-     * Retrieve networks
+     * List networks
      *
      * Retrieve all networks you are in.
      */

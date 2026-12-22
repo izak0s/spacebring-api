@@ -32,7 +32,7 @@ export type UpdateMembershipBody = NonNullable<NonNullable<operations["updateMem
 export function createMemberships(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
     /**
-     * Retrieve memberships
+     * List memberships
      *
      * Retrieve the memberships of a location, each with its plans. A membership groups the plans customers subscribe to, such as a monthly and a yearly plan for the same desk.
      */
@@ -40,7 +40,7 @@ export function createMemberships(client: Client<paths>, defaults: SpacebringDef
       return unwrap(await client.GET("/memberships/v1", { params: { query }, signal: options?.signal }), "GET /memberships/v1");
     },
     /**
-     * Retrieve memberships — iterates every item across all pages.
+     * List memberships — iterates every item across all pages.
      *
      * Retrieve the memberships of a location, each with its plans. A membership groups the plans customers subscribe to, such as a monthly and a yearly plan for the same desk.
      */

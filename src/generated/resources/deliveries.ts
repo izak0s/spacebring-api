@@ -42,7 +42,7 @@ export type PatchDeliveryBody = NonNullable<NonNullable<operations["patchDeliver
 export function createDeliveries(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
     /**
-     * Retrieve deliveries
+     * List deliveries
      *
      * Retrieve the deliveries of the network, the most recently added first, or only those of a location, a customer, or a user. A delivery is a parcel, letter, or other item kept at a location until its customer picks it up; deleted deliveries are left out. With bearer token authentication, the user must be an administrator, and the list leaves out deliveries at locations where they cannot view deliveries; a user can also list their own with their `userRef`.
      */
@@ -50,7 +50,7 @@ export function createDeliveries(client: Client<paths>, defaults: SpacebringDefa
       return unwrap(await client.GET("/deliveries/v1", { params: { query }, signal: options?.signal }), "GET /deliveries/v1");
     },
     /**
-     * Retrieve deliveries — iterates every item across all pages.
+     * List deliveries — iterates every item across all pages.
      *
      * Retrieve the deliveries of the network, the most recently added first, or only those of a location, a customer, or a user. A delivery is a parcel, letter, or other item kept at a location until its customer picks it up; deleted deliveries are left out. With bearer token authentication, the user must be an administrator, and the list leaves out deliveries at locations where they cannot view deliveries; a user can also list their own with their `userRef`.
      */
@@ -62,7 +62,7 @@ export function createDeliveries(client: Client<paths>, defaults: SpacebringDefa
       );
     },
     /**
-     * Get a delivery
+     * Retrieve a delivery
      *
      * Get a delivery by its id. A deleted delivery is not found. With bearer token authentication, the user must be an administrator who can view deliveries in the delivery's location, the person the delivery is for, or a manager of the company it is for.
      *

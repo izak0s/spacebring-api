@@ -26,7 +26,7 @@ export type PatchPackageBody = NonNullable<NonNullable<operations["patchPackage"
 export function createPackages(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
     /**
-     * Retrieve packages
+     * List packages
      *
      * Retrieve all packages in the location.
      */
@@ -34,7 +34,7 @@ export function createPackages(client: Client<paths>, defaults: SpacebringDefaul
       return unwrap(await client.GET("/packages/v1", { params: { query }, signal: options?.signal }), "GET /packages/v1");
     },
     /**
-     * Retrieve packages — iterates every item across all pages.
+     * List packages — iterates every item across all pages.
      *
      * Retrieve all packages in the location.
      */

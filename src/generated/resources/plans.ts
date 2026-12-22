@@ -36,9 +36,9 @@ export type UpdatePlanBody = NonNullable<NonNullable<operations["updatePlan"]["r
 export function createPlans(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
     /**
-     * Retrieve plans
+     * List plans
      *
-     * Retrieve all plans. Deprecated: use Retrieve memberships instead. Each membership lists its plans.
+     * Retrieve all plans. Deprecated: use List memberships instead. Each membership lists its plans.
      *
      * @deprecated Marked as deprecated in the OpenAPI spec.
      */
@@ -46,9 +46,9 @@ export function createPlans(client: Client<paths>, defaults: SpacebringDefaults)
       return unwrap(await client.GET("/plans/v1", { params: { query }, signal: options?.signal }), "GET /plans/v1");
     },
     /**
-     * Retrieve plans — iterates every item across all pages.
+     * List plans — iterates every item across all pages.
      *
-     * Retrieve all plans. Deprecated: use Retrieve memberships instead. Each membership lists its plans.
+     * Retrieve all plans. Deprecated: use List memberships instead. Each membership lists its plans.
      *
      * @deprecated Marked as deprecated in the OpenAPI spec.
      */

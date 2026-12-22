@@ -82,7 +82,7 @@ export type UpdateBenefitCategoryBody = NonNullable<NonNullable<operations["upda
 export function createBenefits(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
     /**
-     * Retrieve benefits
+     * List benefits
      *
      * Retrieve all benefits in the location.
      */
@@ -90,7 +90,7 @@ export function createBenefits(client: Client<paths>, defaults: SpacebringDefaul
       return unwrap(await client.GET("/benefits/v1", { params: { query }, signal: options?.signal }), "GET /benefits/v1");
     },
     /**
-     * Retrieve benefits — iterates every item across all pages.
+     * List benefits — iterates every item across all pages.
      *
      * Retrieve all benefits in the location.
      */
@@ -155,7 +155,7 @@ export function createBenefits(client: Client<paths>, defaults: SpacebringDefaul
     },
     applications: {
       /**
-       * Retrieve applications
+       * List applications
        *
        * Retrieve all benefit applications in the location or for certain benefit.
        */
@@ -163,7 +163,7 @@ export function createBenefits(client: Client<paths>, defaults: SpacebringDefaul
         return unwrap(await client.GET("/benefits/applications/v1", { params: { query }, signal: options?.signal }), "GET /benefits/applications/v1");
       },
       /**
-       * Retrieve applications — iterates every item across all pages.
+       * List applications — iterates every item across all pages.
        *
        * Retrieve all benefit applications in the location or for certain benefit.
        */
@@ -192,7 +192,7 @@ export function createBenefits(client: Client<paths>, defaults: SpacebringDefaul
     },
     categories: {
       /**
-       * Retrieve categories
+       * List categories
        *
        * Retrieve all benefit categories in the location.
        */
@@ -200,7 +200,7 @@ export function createBenefits(client: Client<paths>, defaults: SpacebringDefaul
         return unwrapProp(await client.GET("/benefits/categories/v1", { params: { query }, signal: options?.signal }), "categories", "GET /benefits/categories/v1");
       },
       /**
-       * Get a category
+       * Retrieve a category
        *
        * Get a benefit category.
        *

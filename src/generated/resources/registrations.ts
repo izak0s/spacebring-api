@@ -20,7 +20,7 @@ export interface GetRegistrationsQuery {
 export function createRegistrations(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
     /**
-     * Retrieve registrations
+     * List registrations
      *
      * Retrieve all registrations in network.
      */
@@ -28,7 +28,7 @@ export function createRegistrations(client: Client<paths>, defaults: SpacebringD
       return unwrap(await client.GET("/registrations/v1", { params: { query }, signal: options?.signal }), "GET /registrations/v1");
     },
     /**
-     * Retrieve registrations — iterates every item across all pages.
+     * List registrations — iterates every item across all pages.
      *
      * Retrieve all registrations in network.
      */

@@ -16,7 +16,7 @@
         "tags": [
           "Alternative currencies"
         ],
-        "summary": "Retrieve alternative currencies",
+        "summary": "List alternative currencies",
         "description": "Retrieve all alternative currencies in the location. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>",
         "operationId": "getAltCurrencies",
         "parameters": [
@@ -355,7 +355,7 @@
         "tags": [
           "Benefits"
         ],
-        "summary": "Retrieve categories",
+        "summary": "List categories",
         "description": "Retrieve all benefit categories in the location. <h3>OAuth</h3>Required scopes: <code>benefits.readonly</code> or <code>benefits</code>",
         "operationId": "getBenefitCategories",
         "parameters": [
@@ -480,7 +480,7 @@
         "tags": [
           "Benefits"
         ],
-        "summary": "Get a category",
+        "summary": "Retrieve a category",
         "description": "Get a benefit category. <h3>OAuth</h3>Required scopes: <code>benefits.readonly</code> or <code>benefits</code>",
         "operationId": "getBenefitCategory",
         "parameters": [
@@ -670,7 +670,7 @@
         "tags": [
           "Benefits"
         ],
-        "summary": "Retrieve benefits",
+        "summary": "List benefits",
         "description": "Retrieve all benefits in the location. <h3>OAuth</h3>Required scopes: <code>benefits.readonly</code> or <code>benefits</code>",
         "operationId": "getBenefits",
         "parameters": [
@@ -1124,7 +1124,7 @@
         "tags": [
           "Benefits"
         ],
-        "summary": "Retrieve applications",
+        "summary": "List applications",
         "description": "Retrieve all benefit applications in the location or for certain benefit. <h3>OAuth</h3>Required scopes: <code>benefits.readonly</code> or <code>benefits</code>",
         "operationId": "getBenefitApplications",
         "parameters": [
@@ -1391,7 +1391,7 @@
         "tags": [
           "Billing"
         ],
-        "summary": "Retrieve invoices",
+        "summary": "List invoices",
         "description": "Retrieve the invoices of a customer, a location, or the whole network when neither customerRef nor locationRef is set. An administrator limited to some locations needs customerRef or locationRef. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>",
         "operationId": "getInvoices",
         "parameters": [
@@ -2747,7 +2747,7 @@
         "tags": [
           "Billing"
         ],
-        "summary": "Retrieve deposits",
+        "summary": "List deposits",
         "description": "Retrieve the security deposits of a customer, a location, or the whole network when neither customerRef nor locationRef is set. A deposit is charged together with the first invoice of a subscription, held while it lasts, and settled at move-out. An administrator limited to some locations needs locationRef. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>",
         "operationId": "getDeposits",
         "parameters": [
@@ -3151,7 +3151,7 @@
         "tags": [
           "Billing"
         ],
-        "summary": "Retrieve credit notes",
+        "summary": "List credit notes",
         "description": "Retrieve the credit notes of an invoice, a location, or the whole network when neither invoiceRef nor locationRef is set. An administrator limited to some locations needs invoiceRef or locationRef. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>",
         "operationId": "getCreditNotes",
         "parameters": [
@@ -3712,7 +3712,7 @@
         "tags": [
           "Campaigns"
         ],
-        "summary": "Retrieve campaigns",
+        "summary": "List campaigns",
         "description": "Retrieve the campaigns of the network, newest first, or only those whose audience includes a location. A campaign belongs to the network and reaches the members of the locations in its audience. With bearer token authentication, the user must be an administrator, and the list leaves out campaigns in none of whose locations they can view campaigns. <h3>OAuth</h3>Required scopes: <code>campaigns.readonly</code> or <code>campaigns</code>",
         "operationId": "getCampaigns",
         "parameters": [
@@ -3927,7 +3927,7 @@
         "tags": [
           "Campaigns"
         ],
-        "summary": "Get a campaign",
+        "summary": "Retrieve a campaign",
         "description": "Get a campaign by its id, with its delivery statistics once sending starts. With bearer token authentication, the user must be an administrator who can view campaigns in one of the campaign's locations. <h3>OAuth</h3>Required scopes: <code>campaigns.readonly</code> or <code>campaigns</code>",
         "operationId": "getCampaign",
         "parameters": [
@@ -4269,7 +4269,7 @@
         "tags": [
           "Check-ins"
         ],
-        "summary": "Retrieve check-ins",
+        "summary": "List check-ins",
         "description": "Retrieve the check-ins of a location, newest arrival first. With bearer token authentication, the user must be an administrator of the location. <h3>OAuth</h3>Required scopes: <code>checkIns.readonly</code> or <code>checkIns</code>",
         "operationId": "getCheckIns",
         "parameters": [
@@ -4429,7 +4429,7 @@
         "tags": [
           "Check-ins"
         ],
-        "summary": "Get a check-in",
+        "summary": "Retrieve a check-in",
         "description": "Get a check-in by its id. With bearer token authentication, the user must be an administrator of the check-in's location. <h3>OAuth</h3>Required scopes: <code>checkIns.readonly</code> or <code>checkIns</code>",
         "operationId": "getCheckIn",
         "parameters": [
@@ -4756,7 +4756,7 @@
         "tags": [
           "Community"
         ],
-        "summary": "Retrieve companies",
+        "summary": "List companies",
         "description": "Retrieve all companies. <h3>OAuth</h3>Required scopes: <code>community.readonly</code> or <code>community</code>",
         "operationId": "getCompanies",
         "parameters": [
@@ -5221,7 +5221,7 @@
         "tags": [
           "Community"
         ],
-        "summary": "Retrieve memberships",
+        "summary": "List memberships",
         "description": "Retrieve all memberships. <h3>OAuth</h3>Required scopes: <code>memberships.readonly</code> or <code>memberships</code>",
         "operationId": "getCommunityMemberships",
         "parameters": [
@@ -5674,7 +5674,7 @@
         "tags": [
           "Community"
         ],
-        "summary": "Retrieve deleted memberships",
+        "summary": "List deleted memberships",
         "description": "Retrieve all deleted memberships. <h3>OAuth</h3>Required scopes: <code>community.readonly</code> or <code>community</code>",
         "operationId": "getCommunityMembershipsDeleted",
         "parameters": [
@@ -5779,7 +5779,7 @@
         "tags": [
           "Contracts"
         ],
-        "summary": "Retrieve contracts",
+        "summary": "List contracts",
         "description": "Retrieve all contracts in the location. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>",
         "operationId": "getContracts",
         "parameters": [
@@ -5965,7 +5965,7 @@
         "tags": [
           "Contracts"
         ],
-        "summary": "Get a contract",
+        "summary": "Retrieve a contract",
         "description": "Get a contract. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>",
         "operationId": "getContract",
         "parameters": [
@@ -6452,7 +6452,7 @@
         "tags": [
           "Contracts"
         ],
-        "summary": "Retrieve templates",
+        "summary": "List templates",
         "description": "Retrieve all contract templates in the location. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>",
         "operationId": "getTemplates",
         "parameters": [
@@ -6890,7 +6890,7 @@
         "tags": [
           "Deliveries"
         ],
-        "summary": "Retrieve deliveries",
+        "summary": "List deliveries",
         "description": "Retrieve the deliveries of the network, the most recently added first, or only those of a location, a customer, or a user. A delivery is a parcel, letter, or other item kept at a location until its customer picks it up; deleted deliveries are left out. With bearer token authentication, the user must be an administrator, and the list leaves out deliveries at locations where they cannot view deliveries; a user can also list their own with their <code>userRef</code>. <h3>OAuth</h3>Required scopes: <code>deliveries.readonly</code> or <code>deliveries</code>",
         "operationId": "getDeliveries",
         "parameters": [
@@ -7117,7 +7117,7 @@
         "tags": [
           "Deliveries"
         ],
-        "summary": "Get a delivery",
+        "summary": "Retrieve a delivery",
         "description": "Get a delivery by its id. A deleted delivery is not found. With bearer token authentication, the user must be an administrator who can view deliveries in the delivery's location, the person the delivery is for, or a manager of the company it is for. <h3>OAuth</h3>Required scopes: <code>deliveries.readonly</code> or <code>deliveries</code>",
         "operationId": "getDelivery",
         "parameters": [
@@ -7432,7 +7432,7 @@
         "tags": [
           "Discounts"
         ],
-        "summary": "Retrieve coupons",
+        "summary": "List coupons",
         "description": "Retrieve the coupons of a location, or of every location in the network. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>",
         "operationId": "getCoupons",
         "parameters": [
@@ -7600,7 +7600,7 @@
         "tags": [
           "Discounts"
         ],
-        "summary": "Get a coupon",
+        "summary": "Retrieve a coupon",
         "description": "Get a coupon. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>",
         "operationId": "getCoupon",
         "parameters": [
@@ -7783,7 +7783,7 @@
         "tags": [
           "Discounts"
         ],
-        "summary": "Retrieve promocodes",
+        "summary": "List promocodes",
         "description": "Retrieve all promocodes. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>",
         "operationId": "getPromocodes",
         "parameters": [
@@ -7926,7 +7926,7 @@
         "tags": [
           "Discounts"
         ],
-        "summary": "Get a promocode",
+        "summary": "Retrieve a promocode",
         "description": "Get a promocode. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>",
         "operationId": "getPromocode",
         "parameters": [
@@ -8065,7 +8065,7 @@
         "tags": [
           "Discounts"
         ],
-        "summary": "Retrieve redemptions",
+        "summary": "List redemptions",
         "description": "Retrieve all discount redemptions. Either couponRef or promocodeRef is required. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>",
         "operationId": "getDiscountRedemptions",
         "parameters": [
@@ -8244,7 +8244,7 @@
         "tags": [
           "Events"
         ],
-        "summary": "Retrieve events",
+        "summary": "List events",
         "description": "Retrieve events. <h3>OAuth</h3>Required scopes: <code>events</code>",
         "operationId": "getEventsByOrganization",
         "parameters": [
@@ -8977,7 +8977,7 @@
         "tags": [
           "Events"
         ],
-        "summary": "Retrieve tickets",
+        "summary": "List tickets",
         "description": "Retrieve all event tickets. <h3>OAuth</h3>Required scopes: <code>events.readonly</code> or <code>events</code>",
         "operationId": "getEventTickets",
         "parameters": [
@@ -9417,7 +9417,7 @@
         "tags": [
           "Feed"
         ],
-        "summary": "Get posts",
+        "summary": "List posts",
         "description": "Get feed posts. <h3>OAuth</h3>Required scopes: <code>feed.readonly</code> or <code>feed</code>",
         "operationId": "getFeedPosts",
         "parameters": [
@@ -9585,7 +9585,7 @@
         "tags": [
           "Feed"
         ],
-        "summary": "Get a post",
+        "summary": "Retrieve a post",
         "description": "Get a feed post. <h3>OAuth</h3>Required scopes: <code>feed</code> or <code>feed.readonly</code>",
         "operationId": "getFeedPost",
         "parameters": [
@@ -9858,7 +9858,7 @@
         "tags": [
           "Feed"
         ],
-        "summary": "Get comments for a post",
+        "summary": "List post comments",
         "description": "Get comments for a post. <h3>OAuth</h3>Required scopes: <code>feed</code>",
         "operationId": "getPostComments",
         "parameters": [
@@ -9931,7 +9931,7 @@
         "tags": [
           "Feed"
         ],
-        "summary": "Get likes for a post",
+        "summary": "List post likes",
         "description": "Get likes for a post. <h3>OAuth</h3>Required scopes: <code>feed</code> or <code>feed.readonly</code>",
         "operationId": "getLikesForPost",
         "parameters": [
@@ -10002,7 +10002,7 @@
         "tags": [
           "Feed"
         ],
-        "summary": "Create a like for a post",
+        "summary": "Create a post like",
         "description": "Create a like for a post. <h3>OAuth</h3>Required scopes: <code>feed</code>",
         "operationId": "createLikeForPost",
         "parameters": [
@@ -10066,7 +10066,7 @@
         "tags": [
           "Feed"
         ],
-        "summary": "Delete a like for a post",
+        "summary": "Delete a post like",
         "description": "Delete a like for a post. <h3>OAuth</h3>Required scopes: <code>feed</code>",
         "operationId": "deleteLikeForPost",
         "parameters": [
@@ -10229,7 +10229,7 @@
         "tags": [
           "Feed"
         ],
-        "summary": "Create a like for a post comment",
+        "summary": "Create a post comment like",
         "description": "Create a like for a post comment. <h3>OAuth</h3>Required scopes: <code>feed</code>",
         "operationId": "createLikeForPostComment",
         "parameters": [
@@ -10293,7 +10293,7 @@
         "tags": [
           "Feed"
         ],
-        "summary": "Delete a like for a post comment",
+        "summary": "Delete a post comment like",
         "description": "Delete a like for a post comment. <h3>OAuth</h3>Required scopes: <code>feed</code>",
         "operationId": "deleteLikeForPostComment",
         "parameters": [
@@ -10404,7 +10404,7 @@
         "tags": [
           "Floors"
         ],
-        "summary": "Get floors",
+        "summary": "List floors",
         "description": "Get floors. <h3>OAuth</h3>Required scopes: <code>locations.readonly</code> or <code>locations</code>",
         "operationId": "getFloors",
         "parameters": [
@@ -10536,7 +10536,7 @@
         "tags": [
           "Guides"
         ],
-        "summary": "Retrieve guides",
+        "summary": "List guides",
         "description": "Retrieve all guides for an organization. Requires locationRef. When using bearer token (non-basic auth), results are filtered by the user's access. <h3>OAuth</h3>Required scopes: <code>locations.readonly</code>, <code>locations</code>, <code>support.readonly</code> or <code>support</code>",
         "operationId": "getGuides",
         "parameters": [
@@ -11089,19 +11089,19 @@
         "tags": [
           "Locations"
         ],
-        "summary": "Retrieve all locations",
-        "description": "Retrieve all locations. <h3>OAuth</h3>Required scopes: <code>locations.readonly</code> or <code>locations</code>",
+        "summary": "List locations",
+        "description": "Retrieve every live location of the network, oldest first, in one response. This list has no pagination: a network has few locations. <h3>OAuth</h3>Required scopes: <code>locations.readonly</code> or <code>locations</code>",
         "operationId": "getLocations",
         "parameters": [
           {
+            "description": "The id of the network. Required when using bearer token authentication",
             "in": "header",
             "name": "spacebring-network-id",
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            },
             "required": false,
-            "description": "The id of the network. Required when using bearer token authentication"
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
           }
         ],
         "security": [
@@ -11121,15 +11121,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "locations": {
-                      "type": "array",
-                      "items": {
-                        "$ref": "#/components/schemas/location"
-                      }
-                    }
-                  }
+                  "$ref": "#/components/schemas/getLocations"
                 }
               }
             }
@@ -11152,29 +11144,29 @@
         "tags": [
           "Locations"
         ],
-        "summary": "Get a location",
+        "summary": "Retrieve a location",
         "description": "Get a location. <h3>OAuth</h3>Required scopes: <code>locations.readonly</code> or <code>locations</code>",
         "operationId": "getLocation",
         "parameters": [
           {
             "in": "path",
             "name": "locationId",
+            "required": true,
+            "description": "The id of the location.",
             "schema": {
               "type": "string",
               "format": "uuid"
-            },
-            "required": true,
-            "description": "The id of the location."
+            }
           },
           {
+            "description": "The id of the network. Required when using bearer token authentication",
             "in": "header",
             "name": "spacebring-network-id",
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            },
             "required": false,
-            "description": "The id of the network. Required when using bearer token authentication"
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
           }
         ],
         "security": [
@@ -11194,12 +11186,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "location": {
-                      "$ref": "#/components/schemas/location"
-                    }
-                  }
+                  "$ref": "#/components/schemas/getLocation"
                 }
               }
             }
@@ -11222,7 +11209,7 @@
         "tags": [
           "Memberships"
         ],
-        "summary": "Retrieve memberships",
+        "summary": "List memberships",
         "description": "Retrieve the memberships of a location, each with its plans. A membership groups the plans customers subscribe to, such as a monthly and a yearly plan for the same desk. <h3>OAuth</h3>Required scopes: <code>plans.readonly</code> or <code>plans</code>",
         "operationId": "getMemberships",
         "parameters": [
@@ -11604,7 +11591,7 @@
         "tags": [
           "Networks"
         ],
-        "summary": "Retrieve networks",
+        "summary": "List networks",
         "description": "Retrieve all networks you are in.",
         "operationId": "getNetworks",
         "security": [
@@ -11652,7 +11639,7 @@
         "tags": [
           "Packages"
         ],
-        "summary": "Retrieve packages",
+        "summary": "List packages",
         "description": "Retrieve all packages in the location. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>",
         "operationId": "getPackages",
         "parameters": [
@@ -11970,8 +11957,8 @@
         "tags": [
           "Plans"
         ],
-        "summary": "Retrieve plans",
-        "description": "Retrieve all plans. Deprecated: use <a href='/developer/api/memberships/retrieve-memberships'>Retrieve memberships</a> instead. Each membership lists its plans. <h3>OAuth</h3>Required scopes: <code>plans.readonly</code> or <code>plans</code>",
+        "summary": "List plans",
+        "description": "Retrieve all plans. Deprecated: use <a href='/developer/api/memberships/list-memberships'>List memberships</a> instead. Each membership lists its plans. <h3>OAuth</h3>Required scopes: <code>plans.readonly</code> or <code>plans</code>",
         "operationId": "getPlans",
         "deprecated": true,
         "parameters": [
@@ -12365,7 +12352,7 @@
         "tags": [
           "Registrations"
         ],
-        "summary": "Retrieve registrations",
+        "summary": "List registrations",
         "description": "Retrieve all registrations in network.",
         "operationId": "getRegistrations",
         "parameters": [
@@ -12461,7 +12448,7 @@
         "tags": [
           "Resources"
         ],
-        "summary": "Retrieve resources",
+        "summary": "List resources",
         "description": "Retrieve resources in the location. Resources represent all kind of bookable items like rooms, hot desks, dedicated desks, parking lots. <h3>OAuth</h3>Required scopes: <code>resources.readonly</code> or <code>resources</code>",
         "operationId": "getResources",
         "parameters": [
@@ -12650,7 +12637,7 @@
         "tags": [
           "Resources"
         ],
-        "summary": "Retrieve resource assignments",
+        "summary": "List resource assignments",
         "description": "Retrieve resource assignments in the location. An assignment links a resource, or a number of seats in it, to a company or a member for the duration of a subscription. <h3>OAuth</h3>Required scopes: <code>resources.readonly</code> or <code>resources</code>",
         "operationId": "getAssignments",
         "parameters": [
@@ -12830,7 +12817,7 @@
         "tags": [
           "Resources"
         ],
-        "summary": "Get a resource assignment",
+        "summary": "Retrieve a resource assignment",
         "description": "Get a resource assignment. <h3>OAuth</h3>Required scopes: <code>resources.readonly</code> or <code>resources</code>",
         "operationId": "getAssignment",
         "parameters": [
@@ -13125,7 +13112,7 @@
         "tags": [
           "Resources"
         ],
-        "summary": "Get a resource",
+        "summary": "Retrieve a resource",
         "description": "Get a certain resource. <h3>OAuth</h3>Required scopes: <code>resources.readonly</code> or <code>resources</code>",
         "operationId": "getResource",
         "parameters": [
@@ -13188,7 +13175,7 @@
         "tags": [
           "Resources"
         ],
-        "summary": "Patch a resource",
+        "summary": "Update a resource",
         "description": "Patch a certain resource. <h3>OAuth</h3>Required scopes: <code>resources</code>",
         "operationId": "patchResource",
         "parameters": [
@@ -13401,7 +13388,7 @@
         "tags": [
           "Resources"
         ],
-        "summary": "Retrieve bookings",
+        "summary": "List bookings",
         "description": "Retrieve all bookings of resources. <h3>OAuth</h3>Required scopes: <code>resources.readonly</code> or <code>resources</code>",
         "operationId": "getBookings",
         "parameters": [
@@ -13786,7 +13773,7 @@
         "tags": [
           "Resources"
         ],
-        "summary": "Get a booking",
+        "summary": "Retrieve a booking",
         "description": "Get a booking. <h3>OAuth</h3>Required scopes: <code>resources.readonly</code> or <code>resources</code>",
         "operationId": "getBooking",
         "parameters": [
@@ -13968,7 +13955,7 @@
         "tags": [
           "Shop"
         ],
-        "summary": "Retrieve categories",
+        "summary": "List categories",
         "description": "Retrieve the shop categories of a location, or of every location in the network. <h3>OAuth</h3>Required scopes: <code>shop.readonly</code> or <code>shop</code>",
         "operationId": "getShopCategories",
         "parameters": [
@@ -14093,7 +14080,7 @@
         "tags": [
           "Shop"
         ],
-        "summary": "Get a category",
+        "summary": "Retrieve a category",
         "description": "Get a shop category. <h3>OAuth</h3>Required scopes: <code>shop.readonly</code> or <code>shop</code>",
         "operationId": "getShopCategory",
         "parameters": [
@@ -14283,7 +14270,7 @@
         "tags": [
           "Shop"
         ],
-        "summary": "Retrieve products",
+        "summary": "List products",
         "description": "Retrieve products from shop. <h3>OAuth</h3>Required scopes: <code>shop.readonly</code> or <code>shop</code>",
         "operationId": "getProducts",
         "parameters": [
@@ -14445,7 +14432,7 @@
         "tags": [
           "Shop"
         ],
-        "summary": "Get a product",
+        "summary": "Retrieve a product",
         "description": "Get a certain product. <h3>OAuth</h3>Required scopes: <code>shop.readonly</code> or <code>shop</code>",
         "operationId": "getProduct",
         "parameters": [
@@ -14760,7 +14747,7 @@
         "tags": [
           "Shop"
         ],
-        "summary": "Retrieve orders",
+        "summary": "List orders",
         "description": "Retrieve all orders of products from shop. <h3>OAuth</h3>Required scopes: <code>shop.readonly</code> or <code>shop</code>",
         "operationId": "getOrders",
         "parameters": [
@@ -14910,7 +14897,7 @@
         "tags": [
           "Shop"
         ],
-        "summary": "Get an order",
+        "summary": "Retrieve an order",
         "description": "Get a certain order. <h3>OAuth</h3>Required scopes: <code>shop.readonly</code> or <code>shop</code>",
         "operationId": "getOrder",
         "parameters": [
@@ -14975,7 +14962,7 @@
         "tags": [
           "Subscriptions"
         ],
-        "summary": "Retrieve subscriptions",
+        "summary": "List subscriptions",
         "description": "Retrieve subscriptions. <h3>OAuth</h3>Required scopes: <code>subscriptions.readonly</code> or <code>subscriptions</code>",
         "operationId": "getSubscriptions",
         "parameters": [
@@ -15541,7 +15528,7 @@
         "tags": [
           "Support"
         ],
-        "summary": "Retrieve tickets",
+        "summary": "List tickets",
         "description": "Retrieve all support tickets. <h3>OAuth</h3>Required scopes: <code>support.readonly</code> or <code>support</code>",
         "operationId": "getSupportTickets",
         "parameters": [
@@ -16311,7 +16298,7 @@
         "tags": [
           "Transactions"
         ],
-        "summary": "Retrieve scheduled credits transactions",
+        "summary": "List scheduled credit transactions",
         "description": "Retrieve scheduled credits transactions of a subscription or a customer. <h3>OAuth</h3>Required scopes: <code>transactions.readonly</code> or <code>transactions</code>",
         "operationId": "getScheduledCreditsTransactions",
         "parameters": [
@@ -16406,7 +16393,7 @@
         "tags": [
           "Transactions"
         ],
-        "summary": "Retrieve credit transactions",
+        "summary": "List credit transactions",
         "description": "Retrieve credits transactions. <h3>OAuth</h3>Required scopes: <code>transactions.readonly</code> or <code>transactions</code>",
         "operationId": "getCreditsTransactions",
         "parameters": [
@@ -16683,7 +16670,7 @@
         "tags": [
           "Transactions"
         ],
-        "summary": "Retrieve scheduled day pass transactions",
+        "summary": "List scheduled day pass transactions",
         "description": "Retrieve scheduled day passes transactions of a subscription or a customer. <h3>OAuth</h3>Required scopes: <code>transactions.readonly</code> or <code>transactions</code>",
         "operationId": "getScheduledDayPassesTransactions",
         "parameters": [
@@ -16778,7 +16765,7 @@
         "tags": [
           "Transactions"
         ],
-        "summary": "Retrieve day pass transactions",
+        "summary": "List day pass transactions",
         "description": "Retrieve day passes transactions. <h3>OAuth</h3>Required scopes: <code>transactions.readonly</code> or <code>transactions</code>",
         "operationId": "getDayPassesTransactions",
         "parameters": [
@@ -17046,7 +17033,7 @@
         "tags": [
           "Transactions"
         ],
-        "summary": "Retrieve money transactions",
+        "summary": "List money transactions",
         "description": "Retrieve money transactions. <h3>OAuth</h3>Required scopes: <code>transactions.readonly</code> or <code>transactions</code>",
         "operationId": "getMoneyTransactions",
         "parameters": [
@@ -17422,7 +17409,7 @@
         "tags": [
           "Transactions"
         ],
-        "summary": "Retrieve credit balance",
+        "summary": "Retrieve a credit balance",
         "description": "Retrieve credits balance. <h3>OAuth</h3>Required scopes: <code>transactions.readonly</code> or <code>transactions</code>",
         "operationId": "getCreditsBalance",
         "parameters": [
@@ -17495,7 +17482,7 @@
         "tags": [
           "Transactions"
         ],
-        "summary": "Retrieve day passes balance",
+        "summary": "Retrieve a day pass balance",
         "description": "Retrieve day passes balance. <h3>OAuth</h3>Required scopes: <code>transactions.readonly</code> or <code>transactions</code>",
         "operationId": "getDayPassesBalance",
         "parameters": [
@@ -17568,7 +17555,7 @@
         "tags": [
           "Visitors"
         ],
-        "summary": "Get contacts",
+        "summary": "List contacts",
         "description": "Get contacts. <h3>OAuth</h3>Required scopes: <code>visitors</code>",
         "operationId": "getContacts",
         "parameters": [
@@ -17747,7 +17734,7 @@
         "tags": [
           "Visitors"
         ],
-        "summary": "Get a contact",
+        "summary": "Retrieve a contact",
         "description": "Get a contact. <h3>OAuth</h3>Required scopes: <code>visitors</code> or <code>visitors.readonly</code>",
         "operationId": "getContact",
         "parameters": [
@@ -17818,8 +17805,8 @@
         "tags": [
           "Visitors"
         ],
-        "summary": "Get requests",
-        "description": "Get requests. Deprecated: use <a href=\"/developer/api/visitors/retrieve-visits\">Retrieve visits</a> with <code>status=request</code> instead, since a visit request is a visit with the <code>request</code> status. <h3>OAuth</h3>Required scopes: <code>visitors</code> or <code>visitors.readonly</code>",
+        "summary": "List requests",
+        "description": "Get requests. Deprecated: use <a href=\"/developer/api/visitors/list-visits\">List visits</a> with <code>status=request</code> instead, since a visit request is a visit with the <code>request</code> status. <h3>OAuth</h3>Required scopes: <code>visitors</code> or <code>visitors.readonly</code>",
         "operationId": "getRequests",
         "deprecated": true,
         "parameters": [
@@ -18191,7 +18178,7 @@
         "tags": [
           "Visitors"
         ],
-        "summary": "Retrieve visits",
+        "summary": "List visits",
         "description": "Retrieve visits. <h3>OAuth</h3>Required scopes: <code>visitors.readonly</code> or <code>visitors</code>",
         "operationId": "getVisits",
         "parameters": [
@@ -26859,7 +26846,7 @@
                   "description": "Channel the campaign is sent through."
                 },
                 "charge": {
-                  "description": "What sending cost, debited from the network balance when sending started. Present for sent email and SMS campaigns.",
+                  "description": "What sending cost: debited from the network balance when sending started, less what was given back for SMS that never went out. Present for sent email and SMS campaigns.",
                   "type": "object",
                   "properties": {
                     "amount": {
@@ -27314,7 +27301,7 @@
                 "description": "Channel the campaign is sent through."
               },
               "charge": {
-                "description": "What sending cost, debited from the network balance when sending started. Present for sent email and SMS campaigns.",
+                "description": "What sending cost: debited from the network balance when sending started, less what was given back for SMS that never went out. Present for sent email and SMS campaigns.",
                 "type": "object",
                 "properties": {
                   "amount": {
@@ -30963,7 +30950,7 @@
         "type": "object",
         "properties": {
           "applicationType": {
-            "description": "Event application type.",
+            "description": "Whether customers can get tickets, the Joining setting of the event. purchase: they can, and each ticket is paid with the enabled money or credits price, or free when no price is enabled. none: they only see the event and cannot get tickets.",
             "type": "string",
             "enum": [
               "purchase",
@@ -33704,242 +33691,1222 @@
         ],
         "additionalProperties": false
       },
-      "timezoneId": {
-        "type": "string",
-        "description": "Timezone identifier for the location (e.g. 'Europe/Kyiv')"
-      },
-      "location": {
+      "getLocations": {
         "type": "object",
         "properties": {
-          "address": {
-            "type": "string"
-          },
-          "businessAddress": {
-            "description": "Returned only to client credentials and to users with an admin role in the location.",
-            "type": "object",
-            "properties": {
-              "city": {
-                "type": "string"
-              },
-              "countryCode": {
-                "type": "string",
-                "nullable": true
-              },
-              "line1": {
-                "type": "string"
-              },
-              "line2": {
-                "type": "string"
-              },
-              "postalCode": {
-                "type": "string"
-              },
-              "state": {
-                "type": "string"
-              }
-            }
-          },
-          "createDate": {
-            "$ref": "#/components/schemas/dateSchema"
-          },
-          "currencyCode": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "email": {
-            "format": "email",
-            "type": "string"
-          },
-          "id": {
-            "format": "uuid",
-            "type": "string"
-          },
-          "legalName": {
-            "description": "Returned only to client credentials and to users with an admin role in the location.",
-            "type": "string"
-          },
-          "locale": {
-            "type": "string",
-            "enum": [
-              "en",
-              "es",
-              "ko",
-              "uk",
-              "ru"
-            ]
-          },
-          "media": {
-            "description": "Photos and videos of the location in the order administrators arranged them, with any added since first, newest first. The first one is the location's cover.",
+          "locations": {
             "type": "array",
             "items": {
               "type": "object",
+              "additionalProperties": false,
               "properties": {
-                "height": {
-                  "type": "integer"
-                },
-                "key": {
-                  "type": "string",
-                  "description": "Storage key of the image."
-                },
-                "mime": {
+                "address": {
+                  "description": "Street address of the location.",
                   "type": "string"
                 },
-                "url": {
-                  "type": "string",
-                  "description": "Public URL of the image."
-                },
-                "width": {
-                  "type": "integer"
-                }
-              }
-            }
-          },
-          "networkRef": {
-            "format": "uuid",
-            "type": "string"
-          },
-          "schedule": {
-            "description": "Opening hours of the location.",
-            "type": "object",
-            "properties": {
-              "default": {
-                "description": "Opening hours for members. Always applies.",
-                "type": "object",
-                "properties": {
-                  "closedDays": {
-                    "type": "array",
-                    "items": {
-                      "type": "string",
-                      "format": "date"
-                    }
-                  },
-                  "items": {
-                    "type": "array",
-                    "items": {
+                "billingDetails": {
+                  "description": "Legal and billing details of the business that runs the location. Returned to administrators only.",
+                  "type": "object",
+                  "properties": {
+                    "address": {
                       "type": "object",
                       "properties": {
-                        "days": {
-                          "type": "object",
-                          "properties": {
-                            "friday": {
-                              "type": "boolean"
-                            },
-                            "monday": {
-                              "type": "boolean"
-                            },
-                            "saturday": {
-                              "type": "boolean"
-                            },
-                            "sunday": {
-                              "type": "boolean"
-                            },
-                            "thursday": {
-                              "type": "boolean"
-                            },
-                            "tuesday": {
-                              "type": "boolean"
-                            },
-                            "wednesday": {
-                              "type": "boolean"
-                            }
-                          }
+                        "city": {
+                          "type": "string",
+                          "description": "City."
                         },
-                        "hours": {
+                        "countryCode": {
+                          "nullable": true,
+                          "description": "ISO 3166-1 alpha-2 country code, or null when no country is set.",
+                          "type": "string"
+                        },
+                        "line1": {
+                          "type": "string",
+                          "description": "First line of the street address."
+                        },
+                        "line2": {
+                          "type": "string",
+                          "description": "Second line of the street address."
+                        },
+                        "postalCode": {
+                          "type": "string",
+                          "description": "Postal code."
+                        },
+                        "state": {
+                          "type": "string",
+                          "description": "State or province."
+                        }
+                      },
+                      "required": [
+                        "city",
+                        "countryCode",
+                        "line1",
+                        "line2",
+                        "postalCode",
+                        "state"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Registered address of the business."
+                    },
+                    "contact": {
+                      "type": "object",
+                      "properties": {
+                        "email": {
+                          "type": "string",
+                          "description": "Email address printed on invoices and receipts."
+                        },
+                        "phoneNumber": {
+                          "type": "string",
+                          "description": "Phone number printed on invoices and receipts."
+                        }
+                      },
+                      "required": [
+                        "email",
+                        "phoneNumber"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Contact details printed on invoices and receipts."
+                    },
+                    "countrySpecific": {
+                      "description": "Billing details that exist only in some countries. Absent when the location has none.",
+                      "type": "object",
+                      "properties": {
+                        "saudiCommercialRegistrationId": {
+                          "description": "Commercial registration number of the business. Present only for a location in Saudi Arabia.",
+                          "type": "string"
+                        },
+                        "swissQrBill": {
+                          "description": "Swiss QR-bill details. Present only for a location in Switzerland or Liechtenstein that has an IBAN set.",
                           "type": "object",
                           "properties": {
-                            "from": {
-                              "description": "Opening time in 24-hour format.",
+                            "iban": {
+                              "type": "string",
+                              "description": "IBAN or QR-IBAN the QR-bill is paid to."
+                            },
+                            "reference": {
+                              "description": "QR reference or Creditor Reference printed on the QR-bill.",
                               "type": "string"
                             },
-                            "to": {
-                              "description": "Closing time in 24-hour format, counted from the start of the weekday. A day that stays open past midnight closes after 24:00, for example at 26:00 for 2:00 AM the next day, and at most 24 hours after the opening time.",
-                              "type": "string"
+                            "required": {
+                              "type": "boolean",
+                              "description": "Whether an invoice is not issued when its QR-bill cannot be created."
                             }
-                          }
+                          },
+                          "required": [
+                            "iban",
+                            "required"
+                          ],
+                          "additionalProperties": false
                         }
-                      }
+                      },
+                      "additionalProperties": false
+                    },
+                    "legalName": {
+                      "description": "Official name of the business as registered with the authorities.",
+                      "type": "string"
+                    },
+                    "taxId": {
+                      "description": "Tax identification number of the business.",
+                      "type": "string"
                     }
-                  }
+                  },
+                  "required": [
+                    "address",
+                    "contact"
+                  ],
+                  "additionalProperties": false
+                },
+                "businessAddress": {
+                  "deprecated": true,
+                  "description": "Deprecated. Use billingDetails.address instead. Returned to administrators only, outside our apps.",
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string",
+                      "description": "City."
+                    },
+                    "countryCode": {
+                      "nullable": true,
+                      "description": "ISO 3166-1 alpha-2 country code, or null when no country is set.",
+                      "type": "string"
+                    },
+                    "line1": {
+                      "type": "string",
+                      "description": "First line of the street address."
+                    },
+                    "line2": {
+                      "type": "string",
+                      "description": "Second line of the street address."
+                    },
+                    "postalCode": {
+                      "type": "string",
+                      "description": "Postal code."
+                    },
+                    "state": {
+                      "type": "string",
+                      "description": "State or province."
+                    }
+                  },
+                  "required": [
+                    "city",
+                    "countryCode",
+                    "line1",
+                    "line2",
+                    "postalCode",
+                    "state"
+                  ],
+                  "additionalProperties": false
+                },
+                "coordinates": {
+                  "description": "Geographic position of the location. Absent when no position is set.",
+                  "type": "object",
+                  "properties": {
+                    "latitude": {
+                      "type": "number",
+                      "description": "Latitude in decimal degrees."
+                    },
+                    "longitude": {
+                      "type": "number",
+                      "description": "Longitude in decimal degrees."
+                    }
+                  },
+                  "required": [
+                    "latitude",
+                    "longitude"
+                  ],
+                  "additionalProperties": false
+                },
+                "createDate": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "ISO timestamp of when the location was created."
+                },
+                "currencyCode": {
+                  "type": "string",
+                  "description": "ISO 4217 code of the currency the location charges in."
+                },
+                "dataRemovalDate": {
+                  "description": "ISO timestamp of when the data of a deleted location is permanently deleted. Absent for an active location.",
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "defaultAltCurrencyRef": {
+                  "description": "ID of the alternative currency applied to new customers. Absent when none is set. Returned to administrators only.",
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "deleteDate": {
+                  "description": "ISO timestamp of when the location was deleted. Absent for an active location.",
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "description": {
+                  "description": "Description of the location, in Markdown.",
+                  "type": "string"
+                },
+                "email": {
+                  "description": "Contact email address of the location.",
+                  "type": "string",
+                  "format": "email"
+                },
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "Unique identifier of the location."
+                },
+                "legalName": {
+                  "deprecated": true,
+                  "description": "Deprecated. Use billingDetails.legalName instead. Returned to administrators only, outside our apps.",
+                  "type": "string"
+                },
+                "locale": {
+                  "type": "string",
+                  "description": "ISO 639-1 code of the location's language."
+                },
+                "media": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "height": {
+                        "type": "number",
+                        "description": "Height of the photo or video in pixels."
+                      },
+                      "key": {
+                        "type": "string",
+                        "description": "Storage key of the file."
+                      },
+                      "mime": {
+                        "type": "string",
+                        "description": "MIME type of the file."
+                      },
+                      "url": {
+                        "type": "string",
+                        "description": "Public URL of the file."
+                      },
+                      "width": {
+                        "type": "number",
+                        "description": "Width of the photo or video in pixels."
+                      }
+                    },
+                    "required": [
+                      "height",
+                      "key",
+                      "mime",
+                      "url",
+                      "width"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "description": "Photos and videos of the location, in display order."
+                },
+                "networkRef": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "ID of the network the location belongs to."
+                },
+                "phoneNumber": {
+                  "description": "Contact phone number of the location.",
+                  "type": "string"
+                },
+                "resourcePages": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "bookAhead": {
+                        "type": "string",
+                        "enum": [
+                          "oneDay",
+                          "twoDays",
+                          "oneWeek",
+                          "twoWeeks",
+                          "oneMonth",
+                          "threeMonths",
+                          "sixMonths",
+                          "oneYear",
+                          "unlimited"
+                        ],
+                        "description": "How far ahead the page's resources can be booked."
+                      },
+                      "bookingCheckIn": {
+                        "type": "boolean",
+                        "description": "Whether bookings of the page's resources need a check-in."
+                      },
+                      "bookingMinNoticeMinutes": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991,
+                        "description": "How many minutes ahead of its start a booking must be made."
+                      },
+                      "name": {
+                        "description": "Name the location shows the page under. Present only for the rooms and desks pages.",
+                        "type": "string",
+                        "enum": [
+                          "rooms",
+                          "meetingRooms",
+                          "conferenceRooms",
+                          "studios",
+                          "desks",
+                          "stations"
+                        ]
+                      },
+                      "pageRef": {
+                        "type": "string",
+                        "description": "ID of the network's resource page."
+                      }
+                    },
+                    "required": [
+                      "bookAhead",
+                      "bookingCheckIn",
+                      "bookingMinNoticeMinutes",
+                      "pageRef"
+                    ]
+                  },
+                  "description": "Booking rules of each resource page that is turned on at the location."
+                },
+                "schedule": {
+                  "type": "object",
+                  "properties": {
+                    "default": {
+                      "type": "object",
+                      "properties": {
+                        "closedDays": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "Dates the location is closed on, as YYYY-MM-DD."
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "days": {
+                                "type": "object",
+                                "properties": {
+                                  "friday": {
+                                    "type": "boolean",
+                                    "description": "Whether the hours apply on Fridays."
+                                  },
+                                  "monday": {
+                                    "type": "boolean",
+                                    "description": "Whether the hours apply on Mondays."
+                                  },
+                                  "saturday": {
+                                    "type": "boolean",
+                                    "description": "Whether the hours apply on Saturdays."
+                                  },
+                                  "sunday": {
+                                    "type": "boolean",
+                                    "description": "Whether the hours apply on Sundays."
+                                  },
+                                  "thursday": {
+                                    "type": "boolean",
+                                    "description": "Whether the hours apply on Thursdays."
+                                  },
+                                  "tuesday": {
+                                    "type": "boolean",
+                                    "description": "Whether the hours apply on Tuesdays."
+                                  },
+                                  "wednesday": {
+                                    "type": "boolean",
+                                    "description": "Whether the hours apply on Wednesdays."
+                                  }
+                                },
+                                "required": [
+                                  "friday",
+                                  "monday",
+                                  "saturday",
+                                  "sunday",
+                                  "thursday",
+                                  "tuesday",
+                                  "wednesday"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Days of the week the hours apply on."
+                              },
+                              "hours": {
+                                "type": "object",
+                                "properties": {
+                                  "from": {
+                                    "type": "string",
+                                    "description": "Opening time, as HH:mm in the location's time zone."
+                                  },
+                                  "to": {
+                                    "type": "string",
+                                    "description": "Closing time, as HH:mm in the location's time zone."
+                                  }
+                                },
+                                "required": [
+                                  "from",
+                                  "to"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Opening hours on those days."
+                              }
+                            },
+                            "required": [
+                              "days",
+                              "hours"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "description": "Opening hours, one item per group of days that share the same hours."
+                        }
+                      },
+                      "required": [
+                        "closedDays",
+                        "items"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Hours members can use the location."
+                    },
+                    "public": {
+                      "type": "object",
+                      "properties": {
+                        "closedDays": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "Dates the location is closed to the public on, as YYYY-MM-DD."
+                        },
+                        "enabled": {
+                          "type": "boolean",
+                          "description": "Whether the location has separate hours for the public."
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "days": {
+                                "type": "object",
+                                "properties": {
+                                  "friday": {
+                                    "type": "boolean",
+                                    "description": "Whether the hours apply on Fridays."
+                                  },
+                                  "monday": {
+                                    "type": "boolean",
+                                    "description": "Whether the hours apply on Mondays."
+                                  },
+                                  "saturday": {
+                                    "type": "boolean",
+                                    "description": "Whether the hours apply on Saturdays."
+                                  },
+                                  "sunday": {
+                                    "type": "boolean",
+                                    "description": "Whether the hours apply on Sundays."
+                                  },
+                                  "thursday": {
+                                    "type": "boolean",
+                                    "description": "Whether the hours apply on Thursdays."
+                                  },
+                                  "tuesday": {
+                                    "type": "boolean",
+                                    "description": "Whether the hours apply on Tuesdays."
+                                  },
+                                  "wednesday": {
+                                    "type": "boolean",
+                                    "description": "Whether the hours apply on Wednesdays."
+                                  }
+                                },
+                                "required": [
+                                  "friday",
+                                  "monday",
+                                  "saturday",
+                                  "sunday",
+                                  "thursday",
+                                  "tuesday",
+                                  "wednesday"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Days of the week the hours apply on."
+                              },
+                              "hours": {
+                                "type": "object",
+                                "properties": {
+                                  "from": {
+                                    "type": "string",
+                                    "description": "Opening time, as HH:mm in the location's time zone."
+                                  },
+                                  "to": {
+                                    "type": "string",
+                                    "description": "Closing time, as HH:mm in the location's time zone."
+                                  }
+                                },
+                                "required": [
+                                  "from",
+                                  "to"
+                                ],
+                                "additionalProperties": false,
+                                "description": "Opening hours on those days."
+                              }
+                            },
+                            "required": [
+                              "days",
+                              "hours"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "description": "Opening hours, one item per group of days that share the same hours."
+                        }
+                      },
+                      "required": [
+                        "closedDays",
+                        "enabled",
+                        "items"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Hours the location is open to the public."
+                    }
+                  },
+                  "required": [
+                    "default",
+                    "public"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Opening hours of the location."
+                },
+                "taxes": {
+                  "description": "Tax settings of the location. Absent when taxes are turned off.",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "inclusive": {
+                      "type": "boolean",
+                      "description": "Whether the tax is part of the price or added on top of it."
+                    },
+                    "rate": {
+                      "type": "number",
+                      "description": "Tax rate in percent."
+                    },
+                    "type": {
+                      "description": "Name of the tax on invoices and receipts. Returned to administrators only.",
+                      "type": "string",
+                      "enum": [
+                        "tax",
+                        "salesTax",
+                        "vat",
+                        "gst",
+                        "digitalTransactionFee"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "inclusive",
+                    "rate"
+                  ]
+                },
+                "taxId": {
+                  "deprecated": true,
+                  "description": "Deprecated. Use billingDetails.taxId instead. Returned to administrators only, outside our apps.",
+                  "type": "string"
+                },
+                "timezoneId": {
+                  "type": "string",
+                  "description": "IANA time zone of the location."
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Name of the location."
+                },
+                "website": {
+                  "description": "Website of the location.",
+                  "type": "string"
                 }
               },
-              "public": {
-                "description": "Stricter opening hours for non-members. Applies only when enabled; otherwise non-members follow the default schedule.",
+              "required": [
+                "createDate",
+                "currencyCode",
+                "id",
+                "locale",
+                "media",
+                "networkRef",
+                "resourcePages",
+                "schedule",
+                "timezoneId",
+                "title"
+              ]
+            },
+            "description": "Every live location of the network, oldest first."
+          }
+        },
+        "required": [
+          "locations"
+        ],
+        "additionalProperties": false
+      },
+      "getLocation": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "The location.",
+            "properties": {
+              "address": {
+                "description": "Street address of the location.",
+                "type": "string"
+              },
+              "billingDetails": {
+                "description": "Legal and billing details of the business that runs the location. Returned to administrators only.",
                 "type": "object",
                 "properties": {
-                  "closedDays": {
-                    "type": "array",
-                    "items": {
-                      "type": "string",
-                      "format": "date"
-                    }
+                  "address": {
+                    "type": "object",
+                    "properties": {
+                      "city": {
+                        "type": "string",
+                        "description": "City."
+                      },
+                      "countryCode": {
+                        "nullable": true,
+                        "description": "ISO 3166-1 alpha-2 country code, or null when no country is set.",
+                        "type": "string"
+                      },
+                      "line1": {
+                        "type": "string",
+                        "description": "First line of the street address."
+                      },
+                      "line2": {
+                        "type": "string",
+                        "description": "Second line of the street address."
+                      },
+                      "postalCode": {
+                        "type": "string",
+                        "description": "Postal code."
+                      },
+                      "state": {
+                        "type": "string",
+                        "description": "State or province."
+                      }
+                    },
+                    "required": [
+                      "city",
+                      "countryCode",
+                      "line1",
+                      "line2",
+                      "postalCode",
+                      "state"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Registered address of the business."
                   },
-                  "enabled": {
-                    "type": "boolean"
+                  "contact": {
+                    "type": "object",
+                    "properties": {
+                      "email": {
+                        "type": "string",
+                        "description": "Email address printed on invoices and receipts."
+                      },
+                      "phoneNumber": {
+                        "type": "string",
+                        "description": "Phone number printed on invoices and receipts."
+                      }
+                    },
+                    "required": [
+                      "email",
+                      "phoneNumber"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Contact details printed on invoices and receipts."
                   },
-                  "items": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "days": {
-                          "type": "object",
-                          "properties": {
-                            "friday": {
-                              "type": "boolean"
-                            },
-                            "monday": {
-                              "type": "boolean"
-                            },
-                            "saturday": {
-                              "type": "boolean"
-                            },
-                            "sunday": {
-                              "type": "boolean"
-                            },
-                            "thursday": {
-                              "type": "boolean"
-                            },
-                            "tuesday": {
-                              "type": "boolean"
-                            },
-                            "wednesday": {
-                              "type": "boolean"
-                            }
+                  "countrySpecific": {
+                    "description": "Billing details that exist only in some countries. Absent when the location has none.",
+                    "type": "object",
+                    "properties": {
+                      "saudiCommercialRegistrationId": {
+                        "description": "Commercial registration number of the business. Present only for a location in Saudi Arabia.",
+                        "type": "string"
+                      },
+                      "swissQrBill": {
+                        "description": "Swiss QR-bill details. Present only for a location in Switzerland or Liechtenstein that has an IBAN set.",
+                        "type": "object",
+                        "properties": {
+                          "iban": {
+                            "type": "string",
+                            "description": "IBAN or QR-IBAN the QR-bill is paid to."
+                          },
+                          "reference": {
+                            "description": "QR reference or Creditor Reference printed on the QR-bill.",
+                            "type": "string"
+                          },
+                          "required": {
+                            "type": "boolean",
+                            "description": "Whether an invoice is not issued when its QR-bill cannot be created."
                           }
                         },
-                        "hours": {
+                        "required": [
+                          "iban",
+                          "required"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "legalName": {
+                    "description": "Official name of the business as registered with the authorities.",
+                    "type": "string"
+                  },
+                  "taxId": {
+                    "description": "Tax identification number of the business.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "address",
+                  "contact"
+                ],
+                "additionalProperties": false
+              },
+              "businessAddress": {
+                "deprecated": true,
+                "description": "Deprecated. Use billingDetails.address instead. Returned to administrators only, outside our apps.",
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string",
+                    "description": "City."
+                  },
+                  "countryCode": {
+                    "nullable": true,
+                    "description": "ISO 3166-1 alpha-2 country code, or null when no country is set.",
+                    "type": "string"
+                  },
+                  "line1": {
+                    "type": "string",
+                    "description": "First line of the street address."
+                  },
+                  "line2": {
+                    "type": "string",
+                    "description": "Second line of the street address."
+                  },
+                  "postalCode": {
+                    "type": "string",
+                    "description": "Postal code."
+                  },
+                  "state": {
+                    "type": "string",
+                    "description": "State or province."
+                  }
+                },
+                "required": [
+                  "city",
+                  "countryCode",
+                  "line1",
+                  "line2",
+                  "postalCode",
+                  "state"
+                ],
+                "additionalProperties": false
+              },
+              "coordinates": {
+                "description": "Geographic position of the location. Absent when no position is set.",
+                "type": "object",
+                "properties": {
+                  "latitude": {
+                    "type": "number",
+                    "description": "Latitude in decimal degrees."
+                  },
+                  "longitude": {
+                    "type": "number",
+                    "description": "Longitude in decimal degrees."
+                  }
+                },
+                "required": [
+                  "latitude",
+                  "longitude"
+                ],
+                "additionalProperties": false
+              },
+              "createDate": {
+                "type": "string",
+                "format": "date-time",
+                "description": "ISO timestamp of when the location was created."
+              },
+              "currencyCode": {
+                "type": "string",
+                "description": "ISO 4217 code of the currency the location charges in."
+              },
+              "dataRemovalDate": {
+                "description": "ISO timestamp of when the data of a deleted location is permanently deleted. Absent for an active location.",
+                "type": "string",
+                "format": "date-time"
+              },
+              "defaultAltCurrencyRef": {
+                "description": "ID of the alternative currency applied to new customers. Absent when none is set. Returned to administrators only.",
+                "type": "string",
+                "format": "uuid"
+              },
+              "deleteDate": {
+                "description": "ISO timestamp of when the location was deleted. Absent for an active location.",
+                "type": "string",
+                "format": "date-time"
+              },
+              "description": {
+                "description": "Description of the location, in Markdown.",
+                "type": "string"
+              },
+              "email": {
+                "description": "Contact email address of the location.",
+                "type": "string",
+                "format": "email"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "Unique identifier of the location."
+              },
+              "legalName": {
+                "deprecated": true,
+                "description": "Deprecated. Use billingDetails.legalName instead. Returned to administrators only, outside our apps.",
+                "type": "string"
+              },
+              "locale": {
+                "type": "string",
+                "description": "ISO 639-1 code of the location's language."
+              },
+              "media": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "height": {
+                      "type": "number",
+                      "description": "Height of the photo or video in pixels."
+                    },
+                    "key": {
+                      "type": "string",
+                      "description": "Storage key of the file."
+                    },
+                    "mime": {
+                      "type": "string",
+                      "description": "MIME type of the file."
+                    },
+                    "url": {
+                      "type": "string",
+                      "description": "Public URL of the file."
+                    },
+                    "width": {
+                      "type": "number",
+                      "description": "Width of the photo or video in pixels."
+                    }
+                  },
+                  "required": [
+                    "height",
+                    "key",
+                    "mime",
+                    "url",
+                    "width"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "Photos and videos of the location, in display order."
+              },
+              "networkRef": {
+                "type": "string",
+                "format": "uuid",
+                "description": "ID of the network the location belongs to."
+              },
+              "phoneNumber": {
+                "description": "Contact phone number of the location.",
+                "type": "string"
+              },
+              "resourcePages": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "bookAhead": {
+                      "type": "string",
+                      "enum": [
+                        "oneDay",
+                        "twoDays",
+                        "oneWeek",
+                        "twoWeeks",
+                        "oneMonth",
+                        "threeMonths",
+                        "sixMonths",
+                        "oneYear",
+                        "unlimited"
+                      ],
+                      "description": "How far ahead the page's resources can be booked."
+                    },
+                    "bookingCheckIn": {
+                      "type": "boolean",
+                      "description": "Whether bookings of the page's resources need a check-in."
+                    },
+                    "bookingMinNoticeMinutes": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "How many minutes ahead of its start a booking must be made."
+                    },
+                    "name": {
+                      "description": "Name the location shows the page under. Present only for the rooms and desks pages.",
+                      "type": "string",
+                      "enum": [
+                        "rooms",
+                        "meetingRooms",
+                        "conferenceRooms",
+                        "studios",
+                        "desks",
+                        "stations"
+                      ]
+                    },
+                    "pageRef": {
+                      "type": "string",
+                      "description": "ID of the network's resource page."
+                    }
+                  },
+                  "required": [
+                    "bookAhead",
+                    "bookingCheckIn",
+                    "bookingMinNoticeMinutes",
+                    "pageRef"
+                  ]
+                },
+                "description": "Booking rules of each resource page that is turned on at the location."
+              },
+              "schedule": {
+                "type": "object",
+                "properties": {
+                  "default": {
+                    "type": "object",
+                    "properties": {
+                      "closedDays": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Dates the location is closed on, as YYYY-MM-DD."
+                      },
+                      "items": {
+                        "type": "array",
+                        "items": {
                           "type": "object",
                           "properties": {
-                            "from": {
-                              "description": "Opening time in 24-hour format.",
-                              "type": "string"
+                            "days": {
+                              "type": "object",
+                              "properties": {
+                                "friday": {
+                                  "type": "boolean",
+                                  "description": "Whether the hours apply on Fridays."
+                                },
+                                "monday": {
+                                  "type": "boolean",
+                                  "description": "Whether the hours apply on Mondays."
+                                },
+                                "saturday": {
+                                  "type": "boolean",
+                                  "description": "Whether the hours apply on Saturdays."
+                                },
+                                "sunday": {
+                                  "type": "boolean",
+                                  "description": "Whether the hours apply on Sundays."
+                                },
+                                "thursday": {
+                                  "type": "boolean",
+                                  "description": "Whether the hours apply on Thursdays."
+                                },
+                                "tuesday": {
+                                  "type": "boolean",
+                                  "description": "Whether the hours apply on Tuesdays."
+                                },
+                                "wednesday": {
+                                  "type": "boolean",
+                                  "description": "Whether the hours apply on Wednesdays."
+                                }
+                              },
+                              "required": [
+                                "friday",
+                                "monday",
+                                "saturday",
+                                "sunday",
+                                "thursday",
+                                "tuesday",
+                                "wednesday"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Days of the week the hours apply on."
                             },
-                            "to": {
-                              "description": "Closing time in 24-hour format, counted from the start of the weekday. A day that stays open past midnight closes after 24:00, for example at 26:00 for 2:00 AM the next day, and at most 24 hours after the opening time.",
-                              "type": "string"
+                            "hours": {
+                              "type": "object",
+                              "properties": {
+                                "from": {
+                                  "type": "string",
+                                  "description": "Opening time, as HH:mm in the location's time zone."
+                                },
+                                "to": {
+                                  "type": "string",
+                                  "description": "Closing time, as HH:mm in the location's time zone."
+                                }
+                              },
+                              "required": [
+                                "from",
+                                "to"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Opening hours on those days."
                             }
-                          }
-                        }
+                          },
+                          "required": [
+                            "days",
+                            "hours"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "description": "Opening hours, one item per group of days that share the same hours."
                       }
-                    }
+                    },
+                    "required": [
+                      "closedDays",
+                      "items"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Hours members can use the location."
+                  },
+                  "public": {
+                    "type": "object",
+                    "properties": {
+                      "closedDays": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Dates the location is closed to the public on, as YYYY-MM-DD."
+                      },
+                      "enabled": {
+                        "type": "boolean",
+                        "description": "Whether the location has separate hours for the public."
+                      },
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "days": {
+                              "type": "object",
+                              "properties": {
+                                "friday": {
+                                  "type": "boolean",
+                                  "description": "Whether the hours apply on Fridays."
+                                },
+                                "monday": {
+                                  "type": "boolean",
+                                  "description": "Whether the hours apply on Mondays."
+                                },
+                                "saturday": {
+                                  "type": "boolean",
+                                  "description": "Whether the hours apply on Saturdays."
+                                },
+                                "sunday": {
+                                  "type": "boolean",
+                                  "description": "Whether the hours apply on Sundays."
+                                },
+                                "thursday": {
+                                  "type": "boolean",
+                                  "description": "Whether the hours apply on Thursdays."
+                                },
+                                "tuesday": {
+                                  "type": "boolean",
+                                  "description": "Whether the hours apply on Tuesdays."
+                                },
+                                "wednesday": {
+                                  "type": "boolean",
+                                  "description": "Whether the hours apply on Wednesdays."
+                                }
+                              },
+                              "required": [
+                                "friday",
+                                "monday",
+                                "saturday",
+                                "sunday",
+                                "thursday",
+                                "tuesday",
+                                "wednesday"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Days of the week the hours apply on."
+                            },
+                            "hours": {
+                              "type": "object",
+                              "properties": {
+                                "from": {
+                                  "type": "string",
+                                  "description": "Opening time, as HH:mm in the location's time zone."
+                                },
+                                "to": {
+                                  "type": "string",
+                                  "description": "Closing time, as HH:mm in the location's time zone."
+                                }
+                              },
+                              "required": [
+                                "from",
+                                "to"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Opening hours on those days."
+                            }
+                          },
+                          "required": [
+                            "days",
+                            "hours"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "description": "Opening hours, one item per group of days that share the same hours."
+                      }
+                    },
+                    "required": [
+                      "closedDays",
+                      "enabled",
+                      "items"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Hours the location is open to the public."
                   }
-                }
+                },
+                "required": [
+                  "default",
+                  "public"
+                ],
+                "additionalProperties": false,
+                "description": "Opening hours of the location."
+              },
+              "taxes": {
+                "description": "Tax settings of the location. Absent when taxes are turned off.",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "inclusive": {
+                    "type": "boolean",
+                    "description": "Whether the tax is part of the price or added on top of it."
+                  },
+                  "rate": {
+                    "type": "number",
+                    "description": "Tax rate in percent."
+                  },
+                  "type": {
+                    "description": "Name of the tax on invoices and receipts. Returned to administrators only.",
+                    "type": "string",
+                    "enum": [
+                      "tax",
+                      "salesTax",
+                      "vat",
+                      "gst",
+                      "digitalTransactionFee"
+                    ]
+                  }
+                },
+                "required": [
+                  "inclusive",
+                  "rate"
+                ]
+              },
+              "taxId": {
+                "deprecated": true,
+                "description": "Deprecated. Use billingDetails.taxId instead. Returned to administrators only, outside our apps.",
+                "type": "string"
+              },
+              "timezoneId": {
+                "type": "string",
+                "description": "IANA time zone of the location."
+              },
+              "title": {
+                "type": "string",
+                "description": "Name of the location."
+              },
+              "website": {
+                "description": "Website of the location.",
+                "type": "string"
               }
-            }
-          },
-          "taxId": {
-            "description": "Returned only to client credentials and to users with an admin role in the location.",
-            "type": "string"
-          },
-          "timezoneId": {
-            "$ref": "#/components/schemas/timezoneId"
-          },
-          "title": {
-            "type": "string"
+            },
+            "required": [
+              "createDate",
+              "currencyCode",
+              "id",
+              "locale",
+              "media",
+              "networkRef",
+              "resourcePages",
+              "schedule",
+              "timezoneId",
+              "title"
+            ]
           }
-        }
+        },
+        "required": [
+          "location"
+        ],
+        "additionalProperties": false
       },
       "getMemberships": {
         "type": "object",
@@ -35231,7 +36198,7 @@
                 "list"
               ]
             },
-            "description": "Ways the page can show its resources. It opens with the first one."
+            "description": "Ways the page can show its resources. It opens with the first one. Only the list while a type on the page is not always booked whole."
           }
         },
         "required": [
@@ -68985,7 +69952,7 @@
                         "purchase",
                         "none"
                       ],
-                      "description": "Event application type. purchase: paid signup (requires price). none: free/RSVP-style."
+                      "description": "Whether customers can get tickets, the Joining setting of the event. purchase: they can, and each ticket is paid with the enabled money or credits price, or free when no price is enabled. none: they only see the event and cannot get tickets."
                     },
                     "confirmationEmail": {
                       "description": "Confirmation email settings.",
@@ -69257,7 +70224,7 @@
                         "purchase",
                         "none"
                       ],
-                      "description": "Event application type. purchase: paid signup (requires price). none: free/RSVP-style."
+                      "description": "Whether customers can get tickets, the Joining setting of the event. purchase: they can, and each ticket is paid with the enabled money or credits price, or free when no price is enabled. none: they only see the event and cannot get tickets."
                     },
                     "confirmationEmail": {
                       "description": "Confirmation email settings.",
@@ -69523,7 +70490,7 @@
                   "type": "object",
                   "properties": {
                     "applicationType": {
-                      "description": "Event application type. purchase: paid signup (requires price). none: free/RSVP-style.",
+                      "description": "Whether customers can get tickets, the Joining setting of the event. purchase: they can, and each ticket is paid with the enabled money or credits price, or free when no price is enabled. none: they only see the event and cannot get tickets.",
                       "type": "string",
                       "enum": [
                         "purchase",

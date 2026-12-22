@@ -570,7 +570,7 @@ export function createGuides(client: Client<paths>, defaults: SpacebringDefaults
 }
 
 // locations.ts
-export type Location = NonNullable<components["schemas"]["location"]>;
+export type Location = NonNullable<operations["getLocation"]["responses"][200]["content"]["application/json"]["location"]>;
 export function createLocations(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
     async list(options?: SpacebringRequestOptions): Promise<Location[]>

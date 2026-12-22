@@ -41,7 +41,7 @@ export type PatchCheckInBody = NonNullable<NonNullable<operations["patchCheckIn"
 export function createCheckins(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
     /**
-     * Retrieve check-ins
+     * List check-ins
      *
      * Retrieve the check-ins of a location, newest arrival first. With bearer token authentication, the user must be an administrator of the location.
      */
@@ -49,7 +49,7 @@ export function createCheckins(client: Client<paths>, defaults: SpacebringDefaul
       return unwrap(await client.GET("/check_ins/v1", { params: { query }, signal: options?.signal }), "GET /check_ins/v1");
     },
     /**
-     * Retrieve check-ins — iterates every item across all pages.
+     * List check-ins — iterates every item across all pages.
      *
      * Retrieve the check-ins of a location, newest arrival first. With bearer token authentication, the user must be an administrator of the location.
      */
@@ -61,7 +61,7 @@ export function createCheckins(client: Client<paths>, defaults: SpacebringDefaul
       );
     },
     /**
-     * Get a check-in
+     * Retrieve a check-in
      *
      * Get a check-in by its id. With bearer token authentication, the user must be an administrator of the check-in's location.
      *

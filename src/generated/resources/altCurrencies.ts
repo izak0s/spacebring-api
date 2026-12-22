@@ -26,7 +26,7 @@ export type UpdateAltCurrencyBody = NonNullable<NonNullable<operations["updateAl
 export function createAltcurrencies(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
     /**
-     * Retrieve alternative currencies
+     * List alternative currencies
      *
      * Retrieve all alternative currencies in the location.
      */
@@ -34,7 +34,7 @@ export function createAltcurrencies(client: Client<paths>, defaults: SpacebringD
       return unwrap(await client.GET("/alt_currencies/v1", { params: { query }, signal: options?.signal }), "GET /alt_currencies/v1");
     },
     /**
-     * Retrieve alternative currencies — iterates every item across all pages.
+     * List alternative currencies — iterates every item across all pages.
      *
      * Retrieve all alternative currencies in the location.
      */

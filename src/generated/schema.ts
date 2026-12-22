@@ -12,7 +12,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve alternative currencies
+         * List alternative currencies
          * @description Retrieve all alternative currencies in the location. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>
          */
         get: operations["getAltCurrencies"];
@@ -64,7 +64,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve categories
+         * List categories
          * @description Retrieve all benefit categories in the location. <h3>OAuth</h3>Required scopes: <code>benefits.readonly</code> or <code>benefits</code>
          */
         get: operations["getBenefitCategories"];
@@ -88,7 +88,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get a category
+         * Retrieve a category
          * @description Get a benefit category. <h3>OAuth</h3>Required scopes: <code>benefits.readonly</code> or <code>benefits</code>
          */
         get: operations["getBenefitCategory"];
@@ -116,7 +116,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve benefits
+         * List benefits
          * @description Retrieve all benefits in the location. <h3>OAuth</h3>Required scopes: <code>benefits.readonly</code> or <code>benefits</code>
          */
         get: operations["getBenefits"];
@@ -192,7 +192,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve applications
+         * List applications
          * @description Retrieve all benefit applications in the location or for certain benefit. <h3>OAuth</h3>Required scopes: <code>benefits.readonly</code> or <code>benefits</code>
          */
         get: operations["getBenefitApplications"];
@@ -236,7 +236,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve invoices
+         * List invoices
          * @description Retrieve the invoices of a customer, a location, or the whole network when neither customerRef nor locationRef is set. An administrator limited to some locations needs customerRef or locationRef. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>
          */
         get: operations["getInvoices"];
@@ -501,7 +501,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve deposits
+         * List deposits
          * @description Retrieve the security deposits of a customer, a location, or the whole network when neither customerRef nor locationRef is set. A deposit is charged together with the first invoice of a subscription, held while it lasts, and settled at move-out. An administrator limited to some locations needs locationRef. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>
          */
         get: operations["getDeposits"];
@@ -581,7 +581,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve credit notes
+         * List credit notes
          * @description Retrieve the credit notes of an invoice, a location, or the whole network when neither invoiceRef nor locationRef is set. An administrator limited to some locations needs invoiceRef or locationRef. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>
          */
         get: operations["getCreditNotes"];
@@ -669,7 +669,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve campaigns
+         * List campaigns
          * @description Retrieve the campaigns of the network, newest first, or only those whose audience includes a location. A campaign belongs to the network and reaches the members of the locations in its audience. With bearer token authentication, the user must be an administrator, and the list leaves out campaigns in none of whose locations they can view campaigns. <h3>OAuth</h3>Required scopes: <code>campaigns.readonly</code> or <code>campaigns</code>
          */
         get: operations["getCampaigns"];
@@ -693,7 +693,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get a campaign
+         * Retrieve a campaign
          * @description Get a campaign by its id, with its delivery statistics once sending starts. With bearer token authentication, the user must be an administrator who can view campaigns in one of the campaign's locations. <h3>OAuth</h3>Required scopes: <code>campaigns.readonly</code> or <code>campaigns</code>
          */
         get: operations["getCampaign"];
@@ -741,7 +741,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve check-ins
+         * List check-ins
          * @description Retrieve the check-ins of a location, newest arrival first. With bearer token authentication, the user must be an administrator of the location. <h3>OAuth</h3>Required scopes: <code>checkIns.readonly</code> or <code>checkIns</code>
          */
         get: operations["getCheckIns"];
@@ -761,7 +761,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get a check-in
+         * Retrieve a check-in
          * @description Get a check-in by its id. With bearer token authentication, the user must be an administrator of the check-in's location. <h3>OAuth</h3>Required scopes: <code>checkIns.readonly</code> or <code>checkIns</code>
          */
         get: operations["getCheckIn"];
@@ -825,7 +825,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve companies
+         * List companies
          * @description Retrieve all companies. <h3>OAuth</h3>Required scopes: <code>community.readonly</code> or <code>community</code>
          */
         get: operations["getCompanies"];
@@ -893,7 +893,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve memberships
+         * List memberships
          * @description Retrieve all memberships. <h3>OAuth</h3>Required scopes: <code>memberships.readonly</code> or <code>memberships</code>
          */
         get: operations["getCommunityMemberships"];
@@ -945,7 +945,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve deleted memberships
+         * List deleted memberships
          * @description Retrieve all deleted memberships. <h3>OAuth</h3>Required scopes: <code>community.readonly</code> or <code>community</code>
          */
         get: operations["getCommunityMembershipsDeleted"];
@@ -965,7 +965,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve contracts
+         * List contracts
          * @description Retrieve all contracts in the location. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>
          */
         get: operations["getContracts"];
@@ -989,7 +989,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get a contract
+         * Retrieve a contract
          * @description Get a contract. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>
          */
         get: operations["getContract"];
@@ -1117,7 +1117,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve templates
+         * List templates
          * @description Retrieve all contract templates in the location. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>
          */
         get: operations["getTemplates"];
@@ -1209,7 +1209,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve deliveries
+         * List deliveries
          * @description Retrieve the deliveries of the network, the most recently added first, or only those of a location, a customer, or a user. A delivery is a parcel, letter, or other item kept at a location until its customer picks it up; deleted deliveries are left out. With bearer token authentication, the user must be an administrator, and the list leaves out deliveries at locations where they cannot view deliveries; a user can also list their own with their <code>userRef</code>. <h3>OAuth</h3>Required scopes: <code>deliveries.readonly</code> or <code>deliveries</code>
          */
         get: operations["getDeliveries"];
@@ -1233,7 +1233,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get a delivery
+         * Retrieve a delivery
          * @description Get a delivery by its id. A deleted delivery is not found. With bearer token authentication, the user must be an administrator who can view deliveries in the delivery's location, the person the delivery is for, or a manager of the company it is for. <h3>OAuth</h3>Required scopes: <code>deliveries.readonly</code> or <code>deliveries</code>
          */
         get: operations["getDelivery"];
@@ -1281,7 +1281,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve coupons
+         * List coupons
          * @description Retrieve the coupons of a location, or of every location in the network. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>
          */
         get: operations["getCoupons"];
@@ -1305,7 +1305,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get a coupon
+         * Retrieve a coupon
          * @description Get a coupon. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>
          */
         get: operations["getCoupon"];
@@ -1333,7 +1333,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve promocodes
+         * List promocodes
          * @description Retrieve all promocodes. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>
          */
         get: operations["getPromocodes"];
@@ -1357,7 +1357,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get a promocode
+         * Retrieve a promocode
          * @description Get a promocode. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>
          */
         get: operations["getPromocode"];
@@ -1397,7 +1397,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve redemptions
+         * List redemptions
          * @description Retrieve all discount redemptions. Either couponRef or promocodeRef is required. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>
          */
         get: operations["getDiscountRedemptions"];
@@ -1417,7 +1417,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve events
+         * List events
          * @description Retrieve events. <h3>OAuth</h3>Required scopes: <code>events</code>
          */
         get: operations["getEventsByOrganization"];
@@ -1553,7 +1553,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve tickets
+         * List tickets
          * @description Retrieve all event tickets. <h3>OAuth</h3>Required scopes: <code>events.readonly</code> or <code>events</code>
          */
         get: operations["getEventTickets"];
@@ -1622,7 +1622,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get posts
+         * List posts
          * @description Get feed posts. <h3>OAuth</h3>Required scopes: <code>feed.readonly</code> or <code>feed</code>
          */
         get: operations["getFeedPosts"];
@@ -1646,7 +1646,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get a post
+         * Retrieve a post
          * @description Get a feed post. <h3>OAuth</h3>Required scopes: <code>feed</code> or <code>feed.readonly</code>
          */
         get: operations["getFeedPost"];
@@ -1678,7 +1678,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get comments for a post
+         * List post comments
          * @description Get comments for a post. <h3>OAuth</h3>Required scopes: <code>feed</code>
          */
         get: operations["getPostComments"];
@@ -1698,18 +1698,18 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get likes for a post
+         * List post likes
          * @description Get likes for a post. <h3>OAuth</h3>Required scopes: <code>feed</code> or <code>feed.readonly</code>
          */
         get: operations["getLikesForPost"];
         put?: never;
         /**
-         * Create a like for a post
+         * Create a post like
          * @description Create a like for a post. <h3>OAuth</h3>Required scopes: <code>feed</code>
          */
         post: operations["createLikeForPost"];
         /**
-         * Delete a like for a post
+         * Delete a post like
          * @description Delete a like for a post. <h3>OAuth</h3>Required scopes: <code>feed</code>
          */
         delete: operations["deleteLikeForPost"];
@@ -1768,12 +1768,12 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Create a like for a post comment
+         * Create a post comment like
          * @description Create a like for a post comment. <h3>OAuth</h3>Required scopes: <code>feed</code>
          */
         post: operations["createLikeForPostComment"];
         /**
-         * Delete a like for a post comment
+         * Delete a post comment like
          * @description Delete a like for a post comment. <h3>OAuth</h3>Required scopes: <code>feed</code>
          */
         delete: operations["deleteLikeForPostComment"];
@@ -1810,7 +1810,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get floors
+         * List floors
          * @description Get floors. <h3>OAuth</h3>Required scopes: <code>locations.readonly</code> or <code>locations</code>
          */
         get: operations["getFloors"];
@@ -1850,7 +1850,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve guides
+         * List guides
          * @description Retrieve all guides for an organization. Requires locationRef. When using bearer token (non-basic auth), results are filtered by the user's access. <h3>OAuth</h3>Required scopes: <code>locations.readonly</code>, <code>locations</code>, <code>support.readonly</code> or <code>support</code>
          */
         get: operations["getGuides"];
@@ -1942,8 +1942,8 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve all locations
-         * @description Retrieve all locations. <h3>OAuth</h3>Required scopes: <code>locations.readonly</code> or <code>locations</code>
+         * List locations
+         * @description Retrieve every live location of the network, oldest first, in one response. This list has no pagination: a network has few locations. <h3>OAuth</h3>Required scopes: <code>locations.readonly</code> or <code>locations</code>
          */
         get: operations["getLocations"];
         put?: never;
@@ -1962,7 +1962,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get a location
+         * Retrieve a location
          * @description Get a location. <h3>OAuth</h3>Required scopes: <code>locations.readonly</code> or <code>locations</code>
          */
         get: operations["getLocation"];
@@ -1982,7 +1982,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve memberships
+         * List memberships
          * @description Retrieve the memberships of a location, each with its plans. A membership groups the plans customers subscribe to, such as a monthly and a yearly plan for the same desk. <h3>OAuth</h3>Required scopes: <code>plans.readonly</code> or <code>plans</code>
          */
         get: operations["getMemberships"];
@@ -2054,7 +2054,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve networks
+         * List networks
          * @description Retrieve all networks you are in.
          */
         get: operations["getNetworks"];
@@ -2074,7 +2074,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve packages
+         * List packages
          * @description Retrieve all packages in the location. <h3>OAuth</h3>Required scopes: <code>invoices.readonly</code> or <code>invoices</code>
          */
         get: operations["getPackages"];
@@ -2126,9 +2126,9 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve plans
+         * List plans
          * @deprecated
-         * @description Retrieve all plans. Deprecated: use <a href='/developer/api/memberships/retrieve-memberships'>Retrieve memberships</a> instead. Each membership lists its plans. <h3>OAuth</h3>Required scopes: <code>plans.readonly</code> or <code>plans</code>
+         * @description Retrieve all plans. Deprecated: use <a href='/developer/api/memberships/list-memberships'>List memberships</a> instead. Each membership lists its plans. <h3>OAuth</h3>Required scopes: <code>plans.readonly</code> or <code>plans</code>
          */
         get: operations["getPlans"];
         put?: never;
@@ -2204,7 +2204,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve registrations
+         * List registrations
          * @description Retrieve all registrations in network.
          */
         get: operations["getRegistrations"];
@@ -2224,7 +2224,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve resources
+         * List resources
          * @description Retrieve resources in the location. Resources represent all kind of bookable items like rooms, hot desks, dedicated desks, parking lots. <h3>OAuth</h3>Required scopes: <code>resources.readonly</code> or <code>resources</code>
          */
         get: operations["getResources"];
@@ -2248,7 +2248,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve resource assignments
+         * List resource assignments
          * @description Retrieve resource assignments in the location. An assignment links a resource, or a number of seats in it, to a company or a member for the duration of a subscription. <h3>OAuth</h3>Required scopes: <code>resources.readonly</code> or <code>resources</code>
          */
         get: operations["getAssignments"];
@@ -2272,7 +2272,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get a resource assignment
+         * Retrieve a resource assignment
          * @description Get a resource assignment. <h3>OAuth</h3>Required scopes: <code>resources.readonly</code> or <code>resources</code>
          */
         get: operations["getAssignment"];
@@ -2320,7 +2320,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get a resource
+         * Retrieve a resource
          * @description Get a certain resource. <h3>OAuth</h3>Required scopes: <code>resources.readonly</code> or <code>resources</code>
          */
         get: operations["getResource"];
@@ -2334,7 +2334,7 @@ export interface paths {
         options?: never;
         head?: never;
         /**
-         * Patch a resource
+         * Update a resource
          * @description Patch a certain resource. <h3>OAuth</h3>Required scopes: <code>resources</code>
          */
         patch: operations["patchResource"];
@@ -2368,7 +2368,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve bookings
+         * List bookings
          * @description Retrieve all bookings of resources. <h3>OAuth</h3>Required scopes: <code>resources.readonly</code> or <code>resources</code>
          */
         get: operations["getBookings"];
@@ -2392,7 +2392,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get a booking
+         * Retrieve a booking
          * @description Get a booking. <h3>OAuth</h3>Required scopes: <code>resources.readonly</code> or <code>resources</code>
          */
         get: operations["getBooking"];
@@ -2420,7 +2420,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve categories
+         * List categories
          * @description Retrieve the shop categories of a location, or of every location in the network. <h3>OAuth</h3>Required scopes: <code>shop.readonly</code> or <code>shop</code>
          */
         get: operations["getShopCategories"];
@@ -2444,7 +2444,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get a category
+         * Retrieve a category
          * @description Get a shop category. <h3>OAuth</h3>Required scopes: <code>shop.readonly</code> or <code>shop</code>
          */
         get: operations["getShopCategory"];
@@ -2472,7 +2472,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve products
+         * List products
          * @description Retrieve products from shop. <h3>OAuth</h3>Required scopes: <code>shop.readonly</code> or <code>shop</code>
          */
         get: operations["getProducts"];
@@ -2496,7 +2496,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get a product
+         * Retrieve a product
          * @description Get a certain product. <h3>OAuth</h3>Required scopes: <code>shop.readonly</code> or <code>shop</code>
          */
         get: operations["getProduct"];
@@ -2548,7 +2548,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve orders
+         * List orders
          * @description Retrieve all orders of products from shop. <h3>OAuth</h3>Required scopes: <code>shop.readonly</code> or <code>shop</code>
          */
         get: operations["getOrders"];
@@ -2568,7 +2568,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get an order
+         * Retrieve an order
          * @description Get a certain order. <h3>OAuth</h3>Required scopes: <code>shop.readonly</code> or <code>shop</code>
          */
         get: operations["getOrder"];
@@ -2588,7 +2588,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve subscriptions
+         * List subscriptions
          * @description Retrieve subscriptions. <h3>OAuth</h3>Required scopes: <code>subscriptions.readonly</code> or <code>subscriptions</code>
          */
         get: operations["getSubscriptions"];
@@ -2684,7 +2684,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve tickets
+         * List tickets
          * @description Retrieve all support tickets. <h3>OAuth</h3>Required scopes: <code>support.readonly</code> or <code>support</code>
          */
         get: operations["getSupportTickets"];
@@ -2852,7 +2852,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve scheduled credits transactions
+         * List scheduled credit transactions
          * @description Retrieve scheduled credits transactions of a subscription or a customer. <h3>OAuth</h3>Required scopes: <code>transactions.readonly</code> or <code>transactions</code>
          */
         get: operations["getScheduledCreditsTransactions"];
@@ -2872,7 +2872,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve credit transactions
+         * List credit transactions
          * @description Retrieve credits transactions. <h3>OAuth</h3>Required scopes: <code>transactions.readonly</code> or <code>transactions</code>
          */
         get: operations["getCreditsTransactions"];
@@ -2916,7 +2916,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve scheduled day pass transactions
+         * List scheduled day pass transactions
          * @description Retrieve scheduled day passes transactions of a subscription or a customer. <h3>OAuth</h3>Required scopes: <code>transactions.readonly</code> or <code>transactions</code>
          */
         get: operations["getScheduledDayPassesTransactions"];
@@ -2936,7 +2936,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve day pass transactions
+         * List day pass transactions
          * @description Retrieve day passes transactions. <h3>OAuth</h3>Required scopes: <code>transactions.readonly</code> or <code>transactions</code>
          */
         get: operations["getDayPassesTransactions"];
@@ -2980,7 +2980,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve money transactions
+         * List money transactions
          * @description Retrieve money transactions. <h3>OAuth</h3>Required scopes: <code>transactions.readonly</code> or <code>transactions</code>
          */
         get: operations["getMoneyTransactions"];
@@ -3048,7 +3048,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve credit balance
+         * Retrieve a credit balance
          * @description Retrieve credits balance. <h3>OAuth</h3>Required scopes: <code>transactions.readonly</code> or <code>transactions</code>
          */
         get: operations["getCreditsBalance"];
@@ -3068,7 +3068,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve day passes balance
+         * Retrieve a day pass balance
          * @description Retrieve day passes balance. <h3>OAuth</h3>Required scopes: <code>transactions.readonly</code> or <code>transactions</code>
          */
         get: operations["getDayPassesBalance"];
@@ -3088,7 +3088,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get contacts
+         * List contacts
          * @description Get contacts. <h3>OAuth</h3>Required scopes: <code>visitors</code>
          */
         get: operations["getContacts"];
@@ -3112,7 +3112,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get a contact
+         * Retrieve a contact
          * @description Get a contact. <h3>OAuth</h3>Required scopes: <code>visitors</code> or <code>visitors.readonly</code>
          */
         get: operations["getContact"];
@@ -3132,9 +3132,9 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get requests
+         * List requests
          * @deprecated
-         * @description Get requests. Deprecated: use <a href="/developer/api/visitors/retrieve-visits">Retrieve visits</a> with <code>status=request</code> instead, since a visit request is a visit with the <code>request</code> status. <h3>OAuth</h3>Required scopes: <code>visitors</code> or <code>visitors.readonly</code>
+         * @description Get requests. Deprecated: use <a href="/developer/api/visitors/list-visits">List visits</a> with <code>status=request</code> instead, since a visit request is a visit with the <code>request</code> status. <h3>OAuth</h3>Required scopes: <code>visitors</code> or <code>visitors.readonly</code>
          */
         get: operations["getRequests"];
         put?: never;
@@ -3218,7 +3218,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Retrieve visits
+         * List visits
          * @description Retrieve visits. <h3>OAuth</h3>Required scopes: <code>visitors.readonly</code> or <code>visitors</code>
          */
         get: operations["getVisits"];
@@ -7190,7 +7190,7 @@ export interface components {
                  * @enum {string}
                  */
                 channel: "email" | "push" | "sms";
-                /** @description What sending cost, debited from the network balance when sending started. Present for sent email and SMS campaigns. */
+                /** @description What sending cost: debited from the network balance when sending started, less what was given back for SMS that never went out. Present for sent email and SMS campaigns. */
                 charge?: {
                     /** @description Amount debited, in minor units of the currency. */
                     amount: number;
@@ -7358,7 +7358,7 @@ export interface components {
                  * @enum {string}
                  */
                 channel: "email" | "push" | "sms";
-                /** @description What sending cost, debited from the network balance when sending started. Present for sent email and SMS campaigns. */
+                /** @description What sending cost: debited from the network balance when sending started, less what was given back for SMS that never went out. Present for sent email and SMS campaigns. */
                 charge?: {
                     /** @description Amount debited, in minor units of the currency. */
                     amount: number;
@@ -9132,7 +9132,7 @@ export interface components {
         };
         event: {
             /**
-             * @description Event application type.
+             * @description Whether customers can get tickets, the Joining setting of the event. purchase: they can, and each ticket is paid with the enabled money or credits price, or free when no price is enabled. none: they only see the event and cannot get tickets.
              * @enum {string}
              */
             applicationType?: "purchase" | "none";
@@ -10394,92 +10394,499 @@ export interface components {
                 url: string;
             };
         };
-        /** @description Timezone identifier for the location (e.g. 'Europe/Kyiv') */
-        timezoneId: string;
-        location: {
-            address?: string;
-            /** @description Returned only to client credentials and to users with an admin role in the location. */
-            businessAddress?: {
-                city?: string;
-                countryCode?: string | null;
-                line1?: string;
-                line2?: string;
-                postalCode?: string;
-                state?: string;
-            };
-            createDate?: components["schemas"]["dateSchema"];
-            currencyCode?: string;
-            description?: string;
-            /** Format: email */
-            email?: string;
-            /** Format: uuid */
-            id?: string;
-            /** @description Returned only to client credentials and to users with an admin role in the location. */
-            legalName?: string;
-            /** @enum {string} */
-            locale?: "en" | "es" | "ko" | "uk" | "ru";
-            /** @description Photos and videos of the location in the order administrators arranged them, with any added since first, newest first. The first one is the location's cover. */
-            media?: {
-                height?: number;
-                /** @description Storage key of the image. */
-                key?: string;
-                mime?: string;
-                /** @description Public URL of the image. */
-                url?: string;
-                width?: number;
+        getLocations: {
+            /** @description Every live location of the network, oldest first. */
+            locations: {
+                /** @description Street address of the location. */
+                address?: string;
+                /** @description Legal and billing details of the business that runs the location. Returned to administrators only. */
+                billingDetails?: {
+                    /** @description Registered address of the business. */
+                    address: {
+                        /** @description City. */
+                        city: string;
+                        /** @description ISO 3166-1 alpha-2 country code, or null when no country is set. */
+                        countryCode: string | null;
+                        /** @description First line of the street address. */
+                        line1: string;
+                        /** @description Second line of the street address. */
+                        line2: string;
+                        /** @description Postal code. */
+                        postalCode: string;
+                        /** @description State or province. */
+                        state: string;
+                    };
+                    /** @description Contact details printed on invoices and receipts. */
+                    contact: {
+                        /** @description Email address printed on invoices and receipts. */
+                        email: string;
+                        /** @description Phone number printed on invoices and receipts. */
+                        phoneNumber: string;
+                    };
+                    /** @description Billing details that exist only in some countries. Absent when the location has none. */
+                    countrySpecific?: {
+                        /** @description Commercial registration number of the business. Present only for a location in Saudi Arabia. */
+                        saudiCommercialRegistrationId?: string;
+                        /** @description Swiss QR-bill details. Present only for a location in Switzerland or Liechtenstein that has an IBAN set. */
+                        swissQrBill?: {
+                            /** @description IBAN or QR-IBAN the QR-bill is paid to. */
+                            iban: string;
+                            /** @description QR reference or Creditor Reference printed on the QR-bill. */
+                            reference?: string;
+                            /** @description Whether an invoice is not issued when its QR-bill cannot be created. */
+                            required: boolean;
+                        };
+                    };
+                    /** @description Official name of the business as registered with the authorities. */
+                    legalName?: string;
+                    /** @description Tax identification number of the business. */
+                    taxId?: string;
+                };
+                /**
+                 * @deprecated
+                 * @description Deprecated. Use billingDetails.address instead. Returned to administrators only, outside our apps.
+                 */
+                businessAddress?: {
+                    /** @description City. */
+                    city: string;
+                    /** @description ISO 3166-1 alpha-2 country code, or null when no country is set. */
+                    countryCode: string | null;
+                    /** @description First line of the street address. */
+                    line1: string;
+                    /** @description Second line of the street address. */
+                    line2: string;
+                    /** @description Postal code. */
+                    postalCode: string;
+                    /** @description State or province. */
+                    state: string;
+                };
+                /** @description Geographic position of the location. Absent when no position is set. */
+                coordinates?: {
+                    /** @description Latitude in decimal degrees. */
+                    latitude: number;
+                    /** @description Longitude in decimal degrees. */
+                    longitude: number;
+                };
+                /**
+                 * Format: date-time
+                 * @description ISO timestamp of when the location was created.
+                 */
+                createDate: string;
+                /** @description ISO 4217 code of the currency the location charges in. */
+                currencyCode: string;
+                /**
+                 * Format: date-time
+                 * @description ISO timestamp of when the data of a deleted location is permanently deleted. Absent for an active location.
+                 */
+                dataRemovalDate?: string;
+                /**
+                 * Format: uuid
+                 * @description ID of the alternative currency applied to new customers. Absent when none is set. Returned to administrators only.
+                 */
+                defaultAltCurrencyRef?: string;
+                /**
+                 * Format: date-time
+                 * @description ISO timestamp of when the location was deleted. Absent for an active location.
+                 */
+                deleteDate?: string;
+                /** @description Description of the location, in Markdown. */
+                description?: string;
+                /**
+                 * Format: email
+                 * @description Contact email address of the location.
+                 */
+                email?: string;
+                /**
+                 * Format: uuid
+                 * @description Unique identifier of the location.
+                 */
+                id: string;
+                /**
+                 * @deprecated
+                 * @description Deprecated. Use billingDetails.legalName instead. Returned to administrators only, outside our apps.
+                 */
+                legalName?: string;
+                /** @description ISO 639-1 code of the location's language. */
+                locale: string;
+                /** @description Photos and videos of the location, in display order. */
+                media: {
+                    /** @description Height of the photo or video in pixels. */
+                    height: number;
+                    /** @description Storage key of the file. */
+                    key: string;
+                    /** @description MIME type of the file. */
+                    mime: string;
+                    /** @description Public URL of the file. */
+                    url: string;
+                    /** @description Width of the photo or video in pixels. */
+                    width: number;
+                }[];
+                /**
+                 * Format: uuid
+                 * @description ID of the network the location belongs to.
+                 */
+                networkRef: string;
+                /** @description Contact phone number of the location. */
+                phoneNumber?: string;
+                /** @description Booking rules of each resource page that is turned on at the location. */
+                resourcePages: {
+                    /**
+                     * @description How far ahead the page's resources can be booked.
+                     * @enum {string}
+                     */
+                    bookAhead: "oneDay" | "twoDays" | "oneWeek" | "twoWeeks" | "oneMonth" | "threeMonths" | "sixMonths" | "oneYear" | "unlimited";
+                    /** @description Whether bookings of the page's resources need a check-in. */
+                    bookingCheckIn: boolean;
+                    /** @description How many minutes ahead of its start a booking must be made. */
+                    bookingMinNoticeMinutes: number;
+                    /**
+                     * @description Name the location shows the page under. Present only for the rooms and desks pages.
+                     * @enum {string}
+                     */
+                    name?: "rooms" | "meetingRooms" | "conferenceRooms" | "studios" | "desks" | "stations";
+                    /** @description ID of the network's resource page. */
+                    pageRef: string;
+                }[];
+                /** @description Opening hours of the location. */
+                schedule: {
+                    /** @description Hours members can use the location. */
+                    default: {
+                        /** @description Dates the location is closed on, as YYYY-MM-DD. */
+                        closedDays: string[];
+                        /** @description Opening hours, one item per group of days that share the same hours. */
+                        items: {
+                            /** @description Days of the week the hours apply on. */
+                            days: {
+                                /** @description Whether the hours apply on Fridays. */
+                                friday: boolean;
+                                /** @description Whether the hours apply on Mondays. */
+                                monday: boolean;
+                                /** @description Whether the hours apply on Saturdays. */
+                                saturday: boolean;
+                                /** @description Whether the hours apply on Sundays. */
+                                sunday: boolean;
+                                /** @description Whether the hours apply on Thursdays. */
+                                thursday: boolean;
+                                /** @description Whether the hours apply on Tuesdays. */
+                                tuesday: boolean;
+                                /** @description Whether the hours apply on Wednesdays. */
+                                wednesday: boolean;
+                            };
+                            /** @description Opening hours on those days. */
+                            hours: {
+                                /** @description Opening time, as HH:mm in the location's time zone. */
+                                from: string;
+                                /** @description Closing time, as HH:mm in the location's time zone. */
+                                to: string;
+                            };
+                        }[];
+                    };
+                    /** @description Hours the location is open to the public. */
+                    public: {
+                        /** @description Dates the location is closed to the public on, as YYYY-MM-DD. */
+                        closedDays: string[];
+                        /** @description Whether the location has separate hours for the public. */
+                        enabled: boolean;
+                        /** @description Opening hours, one item per group of days that share the same hours. */
+                        items: {
+                            /** @description Days of the week the hours apply on. */
+                            days: {
+                                /** @description Whether the hours apply on Fridays. */
+                                friday: boolean;
+                                /** @description Whether the hours apply on Mondays. */
+                                monday: boolean;
+                                /** @description Whether the hours apply on Saturdays. */
+                                saturday: boolean;
+                                /** @description Whether the hours apply on Sundays. */
+                                sunday: boolean;
+                                /** @description Whether the hours apply on Thursdays. */
+                                thursday: boolean;
+                                /** @description Whether the hours apply on Tuesdays. */
+                                tuesday: boolean;
+                                /** @description Whether the hours apply on Wednesdays. */
+                                wednesday: boolean;
+                            };
+                            /** @description Opening hours on those days. */
+                            hours: {
+                                /** @description Opening time, as HH:mm in the location's time zone. */
+                                from: string;
+                                /** @description Closing time, as HH:mm in the location's time zone. */
+                                to: string;
+                            };
+                        }[];
+                    };
+                };
+                /** @description Tax settings of the location. Absent when taxes are turned off. */
+                taxes?: {
+                    /** @description Whether the tax is part of the price or added on top of it. */
+                    inclusive: boolean;
+                    /** @description Tax rate in percent. */
+                    rate: number;
+                    /**
+                     * @description Name of the tax on invoices and receipts. Returned to administrators only.
+                     * @enum {string}
+                     */
+                    type?: "tax" | "salesTax" | "vat" | "gst" | "digitalTransactionFee";
+                };
+                /**
+                 * @deprecated
+                 * @description Deprecated. Use billingDetails.taxId instead. Returned to administrators only, outside our apps.
+                 */
+                taxId?: string;
+                /** @description IANA time zone of the location. */
+                timezoneId: string;
+                /** @description Name of the location. */
+                title: string;
+                /** @description Website of the location. */
+                website?: string;
             }[];
-            /** Format: uuid */
-            networkRef?: string;
-            /** @description Opening hours of the location. */
-            schedule?: {
-                /** @description Opening hours for members. Always applies. */
-                default?: {
-                    closedDays?: string[];
-                    items?: {
-                        days?: {
-                            friday?: boolean;
-                            monday?: boolean;
-                            saturday?: boolean;
-                            sunday?: boolean;
-                            thursday?: boolean;
-                            tuesday?: boolean;
-                            wednesday?: boolean;
+        };
+        getLocation: {
+            /** @description The location. */
+            location: {
+                /** @description Street address of the location. */
+                address?: string;
+                /** @description Legal and billing details of the business that runs the location. Returned to administrators only. */
+                billingDetails?: {
+                    /** @description Registered address of the business. */
+                    address: {
+                        /** @description City. */
+                        city: string;
+                        /** @description ISO 3166-1 alpha-2 country code, or null when no country is set. */
+                        countryCode: string | null;
+                        /** @description First line of the street address. */
+                        line1: string;
+                        /** @description Second line of the street address. */
+                        line2: string;
+                        /** @description Postal code. */
+                        postalCode: string;
+                        /** @description State or province. */
+                        state: string;
+                    };
+                    /** @description Contact details printed on invoices and receipts. */
+                    contact: {
+                        /** @description Email address printed on invoices and receipts. */
+                        email: string;
+                        /** @description Phone number printed on invoices and receipts. */
+                        phoneNumber: string;
+                    };
+                    /** @description Billing details that exist only in some countries. Absent when the location has none. */
+                    countrySpecific?: {
+                        /** @description Commercial registration number of the business. Present only for a location in Saudi Arabia. */
+                        saudiCommercialRegistrationId?: string;
+                        /** @description Swiss QR-bill details. Present only for a location in Switzerland or Liechtenstein that has an IBAN set. */
+                        swissQrBill?: {
+                            /** @description IBAN or QR-IBAN the QR-bill is paid to. */
+                            iban: string;
+                            /** @description QR reference or Creditor Reference printed on the QR-bill. */
+                            reference?: string;
+                            /** @description Whether an invoice is not issued when its QR-bill cannot be created. */
+                            required: boolean;
                         };
-                        hours?: {
-                            /** @description Opening time in 24-hour format. */
-                            from?: string;
-                            /** @description Closing time in 24-hour format, counted from the start of the weekday. A day that stays open past midnight closes after 24:00, for example at 26:00 for 2:00 AM the next day, and at most 24 hours after the opening time. */
-                            to?: string;
-                        };
-                    }[];
+                    };
+                    /** @description Official name of the business as registered with the authorities. */
+                    legalName?: string;
+                    /** @description Tax identification number of the business. */
+                    taxId?: string;
                 };
-                /** @description Stricter opening hours for non-members. Applies only when enabled; otherwise non-members follow the default schedule. */
-                public?: {
-                    closedDays?: string[];
-                    enabled?: boolean;
-                    items?: {
-                        days?: {
-                            friday?: boolean;
-                            monday?: boolean;
-                            saturday?: boolean;
-                            sunday?: boolean;
-                            thursday?: boolean;
-                            tuesday?: boolean;
-                            wednesday?: boolean;
-                        };
-                        hours?: {
-                            /** @description Opening time in 24-hour format. */
-                            from?: string;
-                            /** @description Closing time in 24-hour format, counted from the start of the weekday. A day that stays open past midnight closes after 24:00, for example at 26:00 for 2:00 AM the next day, and at most 24 hours after the opening time. */
-                            to?: string;
-                        };
-                    }[];
+                /**
+                 * @deprecated
+                 * @description Deprecated. Use billingDetails.address instead. Returned to administrators only, outside our apps.
+                 */
+                businessAddress?: {
+                    /** @description City. */
+                    city: string;
+                    /** @description ISO 3166-1 alpha-2 country code, or null when no country is set. */
+                    countryCode: string | null;
+                    /** @description First line of the street address. */
+                    line1: string;
+                    /** @description Second line of the street address. */
+                    line2: string;
+                    /** @description Postal code. */
+                    postalCode: string;
+                    /** @description State or province. */
+                    state: string;
                 };
+                /** @description Geographic position of the location. Absent when no position is set. */
+                coordinates?: {
+                    /** @description Latitude in decimal degrees. */
+                    latitude: number;
+                    /** @description Longitude in decimal degrees. */
+                    longitude: number;
+                };
+                /**
+                 * Format: date-time
+                 * @description ISO timestamp of when the location was created.
+                 */
+                createDate: string;
+                /** @description ISO 4217 code of the currency the location charges in. */
+                currencyCode: string;
+                /**
+                 * Format: date-time
+                 * @description ISO timestamp of when the data of a deleted location is permanently deleted. Absent for an active location.
+                 */
+                dataRemovalDate?: string;
+                /**
+                 * Format: uuid
+                 * @description ID of the alternative currency applied to new customers. Absent when none is set. Returned to administrators only.
+                 */
+                defaultAltCurrencyRef?: string;
+                /**
+                 * Format: date-time
+                 * @description ISO timestamp of when the location was deleted. Absent for an active location.
+                 */
+                deleteDate?: string;
+                /** @description Description of the location, in Markdown. */
+                description?: string;
+                /**
+                 * Format: email
+                 * @description Contact email address of the location.
+                 */
+                email?: string;
+                /**
+                 * Format: uuid
+                 * @description Unique identifier of the location.
+                 */
+                id: string;
+                /**
+                 * @deprecated
+                 * @description Deprecated. Use billingDetails.legalName instead. Returned to administrators only, outside our apps.
+                 */
+                legalName?: string;
+                /** @description ISO 639-1 code of the location's language. */
+                locale: string;
+                /** @description Photos and videos of the location, in display order. */
+                media: {
+                    /** @description Height of the photo or video in pixels. */
+                    height: number;
+                    /** @description Storage key of the file. */
+                    key: string;
+                    /** @description MIME type of the file. */
+                    mime: string;
+                    /** @description Public URL of the file. */
+                    url: string;
+                    /** @description Width of the photo or video in pixels. */
+                    width: number;
+                }[];
+                /**
+                 * Format: uuid
+                 * @description ID of the network the location belongs to.
+                 */
+                networkRef: string;
+                /** @description Contact phone number of the location. */
+                phoneNumber?: string;
+                /** @description Booking rules of each resource page that is turned on at the location. */
+                resourcePages: {
+                    /**
+                     * @description How far ahead the page's resources can be booked.
+                     * @enum {string}
+                     */
+                    bookAhead: "oneDay" | "twoDays" | "oneWeek" | "twoWeeks" | "oneMonth" | "threeMonths" | "sixMonths" | "oneYear" | "unlimited";
+                    /** @description Whether bookings of the page's resources need a check-in. */
+                    bookingCheckIn: boolean;
+                    /** @description How many minutes ahead of its start a booking must be made. */
+                    bookingMinNoticeMinutes: number;
+                    /**
+                     * @description Name the location shows the page under. Present only for the rooms and desks pages.
+                     * @enum {string}
+                     */
+                    name?: "rooms" | "meetingRooms" | "conferenceRooms" | "studios" | "desks" | "stations";
+                    /** @description ID of the network's resource page. */
+                    pageRef: string;
+                }[];
+                /** @description Opening hours of the location. */
+                schedule: {
+                    /** @description Hours members can use the location. */
+                    default: {
+                        /** @description Dates the location is closed on, as YYYY-MM-DD. */
+                        closedDays: string[];
+                        /** @description Opening hours, one item per group of days that share the same hours. */
+                        items: {
+                            /** @description Days of the week the hours apply on. */
+                            days: {
+                                /** @description Whether the hours apply on Fridays. */
+                                friday: boolean;
+                                /** @description Whether the hours apply on Mondays. */
+                                monday: boolean;
+                                /** @description Whether the hours apply on Saturdays. */
+                                saturday: boolean;
+                                /** @description Whether the hours apply on Sundays. */
+                                sunday: boolean;
+                                /** @description Whether the hours apply on Thursdays. */
+                                thursday: boolean;
+                                /** @description Whether the hours apply on Tuesdays. */
+                                tuesday: boolean;
+                                /** @description Whether the hours apply on Wednesdays. */
+                                wednesday: boolean;
+                            };
+                            /** @description Opening hours on those days. */
+                            hours: {
+                                /** @description Opening time, as HH:mm in the location's time zone. */
+                                from: string;
+                                /** @description Closing time, as HH:mm in the location's time zone. */
+                                to: string;
+                            };
+                        }[];
+                    };
+                    /** @description Hours the location is open to the public. */
+                    public: {
+                        /** @description Dates the location is closed to the public on, as YYYY-MM-DD. */
+                        closedDays: string[];
+                        /** @description Whether the location has separate hours for the public. */
+                        enabled: boolean;
+                        /** @description Opening hours, one item per group of days that share the same hours. */
+                        items: {
+                            /** @description Days of the week the hours apply on. */
+                            days: {
+                                /** @description Whether the hours apply on Fridays. */
+                                friday: boolean;
+                                /** @description Whether the hours apply on Mondays. */
+                                monday: boolean;
+                                /** @description Whether the hours apply on Saturdays. */
+                                saturday: boolean;
+                                /** @description Whether the hours apply on Sundays. */
+                                sunday: boolean;
+                                /** @description Whether the hours apply on Thursdays. */
+                                thursday: boolean;
+                                /** @description Whether the hours apply on Tuesdays. */
+                                tuesday: boolean;
+                                /** @description Whether the hours apply on Wednesdays. */
+                                wednesday: boolean;
+                            };
+                            /** @description Opening hours on those days. */
+                            hours: {
+                                /** @description Opening time, as HH:mm in the location's time zone. */
+                                from: string;
+                                /** @description Closing time, as HH:mm in the location's time zone. */
+                                to: string;
+                            };
+                        }[];
+                    };
+                };
+                /** @description Tax settings of the location. Absent when taxes are turned off. */
+                taxes?: {
+                    /** @description Whether the tax is part of the price or added on top of it. */
+                    inclusive: boolean;
+                    /** @description Tax rate in percent. */
+                    rate: number;
+                    /**
+                     * @description Name of the tax on invoices and receipts. Returned to administrators only.
+                     * @enum {string}
+                     */
+                    type?: "tax" | "salesTax" | "vat" | "gst" | "digitalTransactionFee";
+                };
+                /**
+                 * @deprecated
+                 * @description Deprecated. Use billingDetails.taxId instead. Returned to administrators only, outside our apps.
+                 */
+                taxId?: string;
+                /** @description IANA time zone of the location. */
+                timezoneId: string;
+                /** @description Name of the location. */
+                title: string;
+                /** @description Website of the location. */
+                website?: string;
             };
-            /** @description Returned only to client credentials and to users with an admin role in the location. */
-            taxId?: string;
-            timezoneId?: components["schemas"]["timezoneId"];
-            title?: string;
         };
         getMemberships: {
             /** @description The location's memberships. */
@@ -10960,7 +11367,7 @@ export interface components {
             slug: string;
             /** @description Resource types whose resources the page lists. */
             types: ("room" | "conferenceRoom" | "eventSpace" | "meetingRoom" | "phoneBooth" | "studio" | "dedicatedDesk" | "hotDesk" | "station" | "office" | "parkingLot" | "equipment")[];
-            /** @description Ways the page can show its resources. It opens with the first one. */
+            /** @description Ways the page can show its resources. It opens with the first one. Only the list while a type on the page is not always booked whole. */
             views: ("calendar" | "list")[];
         };
         network: {
@@ -26850,7 +27257,7 @@ export interface components {
                     /** @description Event to create. */
                     event: {
                         /**
-                         * @description Event application type. purchase: paid signup (requires price). none: free/RSVP-style.
+                         * @description Whether customers can get tickets, the Joining setting of the event. purchase: they can, and each ticket is paid with the enabled money or credits price, or free when no price is enabled. none: they only see the event and cannot get tickets.
                          * @enum {string}
                          */
                         applicationType: "purchase" | "none";
@@ -26969,7 +27376,7 @@ export interface components {
                     /** @description Event to update. */
                     event: {
                         /**
-                         * @description Event application type. purchase: paid signup (requires price). none: free/RSVP-style.
+                         * @description Whether customers can get tickets, the Joining setting of the event. purchase: they can, and each ticket is paid with the enabled money or credits price, or free when no price is enabled. none: they only see the event and cannot get tickets.
                          * @enum {string}
                          */
                         applicationType: "purchase" | "none";
@@ -27085,7 +27492,7 @@ export interface components {
                     /** @description Event fields to change. Omitted fields keep their current values. */
                     event: {
                         /**
-                         * @description Event application type. purchase: paid signup (requires price). none: free/RSVP-style.
+                         * @description Whether customers can get tickets, the Joining setting of the event. purchase: they can, and each ticket is paid with the enabled money or credits price, or free when no price is enabled. none: they only see the event and cannot get tickets.
                          * @enum {string}
                          */
                         applicationType?: "purchase" | "none";
@@ -37221,9 +37628,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        locations?: components["schemas"]["location"][];
-                    };
+                    "application/json": components["schemas"]["getLocations"];
                 };
             };
             /** @description Bad Request */
@@ -37258,9 +37663,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        location?: components["schemas"]["location"];
-                    };
+                    "application/json": components["schemas"]["getLocation"];
                 };
             };
             /** @description Bad Request */

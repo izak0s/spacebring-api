@@ -82,7 +82,7 @@ export function createShop(client: Client<paths>, defaults: SpacebringDefaults) 
   return {
     categories: {
       /**
-       * Retrieve categories
+       * List categories
        *
        * Retrieve the shop categories of a location, or of every location in the network.
        */
@@ -90,7 +90,7 @@ export function createShop(client: Client<paths>, defaults: SpacebringDefaults) 
         return unwrapProp(await client.GET("/shop/categories/v1", { params: { query }, signal: options?.signal }), "categories", "GET /shop/categories/v1");
       },
       /**
-       * Get a category
+       * Retrieve a category
        *
        * Get a shop category.
        *
@@ -134,7 +134,7 @@ export function createShop(client: Client<paths>, defaults: SpacebringDefaults) 
     },
     orders: {
       /**
-       * Retrieve orders
+       * List orders
        *
        * Retrieve all orders of products from shop.
        */
@@ -142,7 +142,7 @@ export function createShop(client: Client<paths>, defaults: SpacebringDefaults) 
         return unwrap(await client.GET("/shop/orders/v1", { params: { query }, signal: options?.signal }), "GET /shop/orders/v1");
       },
       /**
-       * Retrieve orders — iterates every item across all pages.
+       * List orders — iterates every item across all pages.
        *
        * Retrieve all orders of products from shop.
        */
@@ -154,7 +154,7 @@ export function createShop(client: Client<paths>, defaults: SpacebringDefaults) 
         );
       },
       /**
-       * Get an order
+       * Retrieve an order
        *
        * Get a certain order.
        *
@@ -167,7 +167,7 @@ export function createShop(client: Client<paths>, defaults: SpacebringDefaults) 
     },
     products: {
       /**
-       * Retrieve products
+       * List products
        *
        * Retrieve products from shop.
        */
@@ -175,7 +175,7 @@ export function createShop(client: Client<paths>, defaults: SpacebringDefaults) 
         return unwrap(await client.GET("/shop/products/v1", { params: { query }, signal: options?.signal }), "GET /shop/products/v1");
       },
       /**
-       * Retrieve products — iterates every item across all pages.
+       * List products — iterates every item across all pages.
        *
        * Retrieve products from shop.
        */
@@ -187,7 +187,7 @@ export function createShop(client: Client<paths>, defaults: SpacebringDefaults) 
         );
       },
       /**
-       * Get a product
+       * Retrieve a product
        *
        * Get a certain product.
        *

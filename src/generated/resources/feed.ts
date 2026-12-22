@@ -70,7 +70,9 @@ export function createFeed(client: Client<paths>, defaults: SpacebringDefaults) 
         return unwrap(await client.DELETE("/feed/comments/v1/{id}", { params: { path: { id } }, signal: options?.signal }), "DELETE /feed/comments/v1/{id}");
       },
       /**
-       * Create a like for a post comment
+       * Create a post comment like
+       *
+       * Create a like for a post comment.
        *
        * @param id The id of the post comment.
        * @param options Request options (abort signal).
@@ -79,7 +81,9 @@ export function createFeed(client: Client<paths>, defaults: SpacebringDefaults) 
         return unwrapProp(await client.POST("/feed/comments/v1/{id}/likes", { params: { path: { id } }, signal: options?.signal }), "like", "POST /feed/comments/v1/{id}/likes");
       },
       /**
-       * Delete a like for a post comment
+       * Delete a post comment like
+       *
+       * Delete a like for a post comment.
        *
        * @param id The id of the post comment.
        * @param options Request options (abort signal).
@@ -90,7 +94,7 @@ export function createFeed(client: Client<paths>, defaults: SpacebringDefaults) 
     },
     posts: {
       /**
-       * Get posts
+       * List posts
        *
        * Get feed posts.
        */
@@ -98,7 +102,7 @@ export function createFeed(client: Client<paths>, defaults: SpacebringDefaults) 
         return unwrap(await client.GET("/feed/posts/v1", { params: { query }, signal: options?.signal }), "GET /feed/posts/v1");
       },
       /**
-       * Get posts — iterates every item across all pages.
+       * List posts — iterates every item across all pages.
        *
        * Get feed posts.
        */
@@ -110,7 +114,7 @@ export function createFeed(client: Client<paths>, defaults: SpacebringDefaults) 
         );
       },
       /**
-       * Get a post
+       * Retrieve a post
        *
        * Get a feed post.
        *
@@ -152,7 +156,9 @@ export function createFeed(client: Client<paths>, defaults: SpacebringDefaults) 
         return unwrap(await client.DELETE("/feed/posts/v1/{id}", { params: { path: { id } }, signal: options?.signal }), "DELETE /feed/posts/v1/{id}");
       },
       /**
-       * Create a like for a post
+       * Create a post like
+       *
+       * Create a like for a post.
        *
        * @param id The id of the post.
        * @param options Request options (abort signal).
@@ -161,7 +167,9 @@ export function createFeed(client: Client<paths>, defaults: SpacebringDefaults) 
         return unwrapProp(await client.POST("/feed/posts/v1/{id}/likes", { params: { path: { id } }, signal: options?.signal }), "like", "POST /feed/posts/v1/{id}/likes");
       },
       /**
-       * Delete a like for a post
+       * Delete a post like
+       *
+       * Delete a like for a post.
        *
        * @param id The id of the post.
        * @param options Request options (abort signal).
@@ -170,7 +178,9 @@ export function createFeed(client: Client<paths>, defaults: SpacebringDefaults) 
         return unwrap(await client.DELETE("/feed/posts/v1/{id}/likes", { params: { path: { id } }, signal: options?.signal }), "DELETE /feed/posts/v1/{id}/likes");
       },
       /**
-       * Get comments for a post
+       * List post comments
+       *
+       * Get comments for a post.
        *
        * @param id The id of the post.
        * @param options Request options (abort signal).
@@ -179,7 +189,9 @@ export function createFeed(client: Client<paths>, defaults: SpacebringDefaults) 
         return unwrapProp(await client.GET("/feed/posts/v1/{id}/comments", { params: { path: { id } }, signal: options?.signal }), "comments", "GET /feed/posts/v1/{id}/comments");
       },
       /**
-       * Get likes for a post
+       * List post likes
+       *
+       * Get likes for a post.
        *
        * @param id The id of the post.
        * @param options Request options (abort signal).

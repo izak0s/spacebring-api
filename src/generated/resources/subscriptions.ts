@@ -43,11 +43,19 @@ export type UpdateSubscriptionItemBody = NonNullable<NonNullable<operations["upd
 
 export function createSubscriptions(client: Client<paths>, defaults: SpacebringDefaults) {
   return {
-    /** Retrieve subscriptions */
+    /**
+     * List subscriptions
+     *
+     * Retrieve subscriptions.
+     */
     async list(query?: GetSubscriptionsQuery, options?: SpacebringRequestOptions): Promise<{ nextPageToken?: string; searchQueryNext?: string; subscriptions: Subscription[] }> {
       return unwrap(await client.GET("/subscriptions/v1", { params: { query }, signal: options?.signal }), "GET /subscriptions/v1");
     },
-    /** Retrieve subscriptions — iterates every item across all pages. */
+    /**
+     * List subscriptions — iterates every item across all pages.
+     *
+     * Retrieve subscriptions.
+     */
     iterate(query?: Omit<GetSubscriptionsQuery, "nextPageToken">, options?: SpacebringRequestOptions): AsyncGenerator<Subscription, void, undefined> {
       return paginate(
         async (nextPageToken: string | undefined) =>
