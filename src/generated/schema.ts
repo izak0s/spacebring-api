@@ -30018,7 +30018,7 @@ export interface components {
                          */
                         seats?: number;
                         /**
-                         * @description Whether to notify the owner and the attendees about the update. Defaults to the value stored on the booking.
+                         * @description Whether to notify the owner and the attendees about the update. An update that changes only the attendees notifies only the people it adds. Defaults to the value stored on the booking.
                          * @enum {string}
                          */
                         sendUpdates?: "none" | "all";
